@@ -1777,6 +1777,10 @@ const LynxCoreIDB = (() => {
       };
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
+      r.onblocked = () => {
+        rej(new Error("idb_blocked"));
+        r.onsuccess = () => r.result.close();
+      };
     });
   }
   async function put(k, v) {
@@ -1808,6 +1812,7 @@ const LynxCoreIDB = (() => {
 })();
 
 // LAW 6: INTERNAL DEBUG LOGGER (RING BUFFER + REDACTION + GLOBAL ERROR TRAPS)
+let lynxReportOptionalError = () => {};
 const LynxLogger = (() => {
   const MAX_LOGS = 250;
   let _logs = [];
@@ -1841,6 +1846,7 @@ const LynxLogger = (() => {
     _logs.unshift(entry);
     if (_logs.length > MAX_LOGS) _logs.length = MAX_LOGS;
     persist();
+    lynxReportOptionalError(entry);
     return entry;
   }
   function list(filterLevel) {
@@ -1853,6 +1859,45 @@ const LynxLogger = (() => {
   window.addEventListener("unhandledrejection", (ev) => { add("ERROR", "PROMISE", String(ev.reason && ev.reason.message || ev.reason || "Unhandled rejection")); });
   return { add, list, clear, redact };
 })();
+
+const LYNX_FEATURE_FLAGS = (() => {
+  const flags = { payments: false, sms: false, webhooks: false, errorReporting: false };
+  const apiBase = LYNX_ARCH_ROLE === "master" ? "./api" : "../api";
+  const ready = /^https?:$/i.test(location.protocol)
+    ? fetch(`${apiBase}/feature-flags`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Feature flag endpoint returned ${response.status}`);
+        return response.json();
+      })
+      .then((received) => {
+        for (const key of Object.keys(flags)) flags[key] = received[key] === true;
+        return flags;
+      })
+      .catch((error) => {
+        LynxLogger.add("WARN", "CONFIG", "Feature flags unavailable; sensitive integrations remain disabled", error.message);
+        return flags;
+      })
+    : Promise.resolve(flags);
+
+  return {
+    ready,
+    isEnabled(name) { return flags[name] === true; },
+    async enabled(name) { await ready; return flags[name] === true; },
+    reportError(entry) {
+      if (!flags.errorReporting || entry.level !== "ERROR") return;
+      fetch(`${apiBase}/error-report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tag: entry.tag === "RUNTIME" || entry.tag === "PROMISE" ? entry.tag : "APP" }),
+        keepalive: true
+      }).catch(() => {
+        flags.errorReporting = false;
+        LynxLogger.add("WARN", "SENTRY", "Optional error reporting endpoint is unavailable");
+      });
+    }
+  };
+})();
+lynxReportOptionalError = LYNX_FEATURE_FLAGS.reportError;
 
 // LAW 2: OPTIMISTIC UI + BACKGROUND FIFO SYNC QUEUE
 const LynxFifoQueue = (() => {
@@ -2391,6 +2436,9 @@ const LynxCloudDeploy = (() => {
 
   async function triggerDeploy(reason) {
     const hook = String(_cfg.deployHook || "").trim();
+    if (!(await LYNX_FEATURE_FLAGS.enabled("webhooks"))) {
+      return { ok: false, msg: "Webhook integrations are disabled by the ENABLE_WEBHOOKS deployment flag." };
+    }
     if (!hook || !/^https:\/\/api\.cloudflare\.com\/client\/v4\/pages\/webhooks\/deploy_hooks\//i.test(hook)) {
       if (typeof LynxLogger !== "undefined") LynxLogger.add("WARN", "CF", "Deploy hook not configured — opening Cloudflare Dashboard");
       return { ok: false, needsHook: true, msg: "לא הוגדר Cloudflare Deploy Hook. הזן את קישור ה-Deploy Hook או פתח את Cloudflare Dashboard להעלאת ZIP." };
@@ -3308,7 +3356,7 @@ const LynxUtils = (() => {
   
   window.__lynxFifoExecutor = async (job) => {
     await LynxCoreIDB.put("master_db", mdb);
-    if (isRealOnlineMode() && mdb.webhookUrl && /^https?:\/\//i.test(mdb.webhookUrl)) {
+    if (isRealOnlineMode() && await LYNX_FEATURE_FLAGS.enabled("webhooks") && mdb.webhookUrl && /^https?:\/\//i.test(mdb.webhookUrl)) {
       try {
         await fetch(mdb.webhookUrl, {
           method: "POST",
@@ -3362,10 +3410,17 @@ const LynxUtils = (() => {
     el.textContent = `🌐 ${dom} • 📞 ${ph}`;
   }
 
-  window.saveMasterMeta = () => {
+  window.saveMasterMeta = async () => {
     mdb.baseUrl = document.getElementById("liveBaseUrl").value.trim();
     mdb.ownerPhone = document.getElementById("ownerPhone").value.trim();
-    mdb.smsMode = document.getElementById("smsMode").value;
+    const requestedSmsMode = document.getElementById("smsMode").value;
+    if (requestedSmsMode !== "device" && !(await LYNX_FEATURE_FLAGS.enabled("sms"))) {
+      mdb.smsMode = "device";
+      document.getElementById("smsMode").value = "device";
+      if (typeof LynxUtils !== "undefined") LynxUtils.showToast("ספק SMS חיצוני מושבת עד להפעלת ENABLE_SMS ב-Vercel.");
+    } else {
+      mdb.smsMode = requestedSmsMode;
+    }
     mdb.smsSender = document.getElementById("smsSender").value.trim();
     mdb.webhookUrl = document.getElementById("webhookUrl").value.trim();
     mdb.webhookToken = document.getElementById("webhookToken").value.trim();

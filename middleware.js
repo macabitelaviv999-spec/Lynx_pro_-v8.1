@@ -6,6 +6,16 @@ export const config = {
   matcher: ['/app/', '/app/index.html', '/r/:path*', '/t/:path*', '/i/:path*'],
 };
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[char]);
+}
+
 export default async function middleware(request) {
   const ua = (request.headers.get('user-agent') || '').toLowerCase();
   const isCrawler = /whatsapp|facebookexternalhit|telegrambot|twitterbot|linkedinbot|discordbot|slackbot/i.test(ua);
@@ -30,26 +40,30 @@ export default async function middleware(request) {
   }
 
   const origin = url.origin;
+  const safeTitle = escapeHtml(dynamicTitle);
+  const safeDesc = escapeHtml(dynamicDesc);
+  const safeUrl = escapeHtml(url.href);
+  const safeOrigin = escapeHtml(origin);
   const html = `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>${dynamicTitle}</title>
+  <title>${safeTitle}</title>
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:site_name" content="פרונט טכנו קאר • LYNX PRO" />
-  <meta property="og:title" content="${dynamicTitle}" />
-  <meta property="og:description" content="${dynamicDesc}" />
-  <meta property="og:url" content="${url.href}" />
-  <meta property="og:image" content="${origin}/app-preview.jpg" />
-  <meta property="og:image:secure_url" content="${origin}/app-preview.jpg" />
+  <meta property="og:title" content="${safeTitle}" />
+  <meta property="og:description" content="${safeDesc}" />
+  <meta property="og:url" content="${safeUrl}" />
+  <meta property="og:image" content="${safeOrigin}/app-preview.jpg" />
+  <meta property="og:image:secure_url" content="${safeOrigin}/app-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${dynamicTitle}" />
-  <meta name="twitter:description" content="${dynamicDesc}" />
-  <meta name="twitter:image" content="${origin}/app-preview.jpg" />
+  <meta name="twitter:title" content="${safeTitle}" />
+  <meta name="twitter:description" content="${safeDesc}" />
+  <meta name="twitter:image" content="${safeOrigin}/app-preview.jpg" />
 </head>
 <body></body>
 </html>`;

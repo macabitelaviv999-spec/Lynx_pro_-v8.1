@@ -21,15 +21,15 @@
 <meta property="og:url" content="https://cool-bar-82b7.macabitelaviv999.workers.dev/app/">
 <meta property="og:title" content="פרונט טכנו קאר • קבלה דיגיטלית והטבת VIP">
 <meta property="og:description" content="קבלה מאומתת, תעודת אחריות מלאה והטבת VIP אישית • המלאכה 3, עפולה">
-<meta property="og:image" content="https://cool-bar-82b7.macabitelaviv999.workers.dev/app/preview.jpg">
-<meta property="og:image:secure_url" content="https://cool-bar-82b7.macabitelaviv999.workers.dev/app/preview.jpg">
+<meta property="og:image" content="./preview.jpg">
+<meta property="og:image:secure_url" content="./preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="פרונט טכנו קאר • קבלה דיגיטלית והטבת VIP">
 <meta name="twitter:description" content="קבלה מאומתת, תעודת אחריות מלאה והטבת VIP אישית">
-<meta name="twitter:image" content="https://cool-bar-82b7.macabitelaviv999.workers.dev/app/preview.jpg">
+<meta name="twitter:image" content="./preview.jpg">
 <title>מערכת קבלות דיגיטליות</title>
 <!-- OFFICIAL iLYNX PRO HOME-SCREEN ICON & WEB APP MANIFEST (SINGLE-FILE PWA) -->
 <link id="dynIcon" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -291,10 +291,22 @@
   .modal-card { width: calc(100% - 26px); max-width: 430px; max-height: 90dvh; overflow-y: auto; background: #0d1d38; color: #f8fafc; border: 2px solid #38bdf8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
   .tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
   .tab-btn { padding: 8px 3px; border-radius: 9px; border: 1px solid rgba(148,184,235,0.26); background: rgba(255,255,255,0.06); color: #cbd5e1; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+  .tabs-row .editor-tab-wrap { position: relative; min-width: 0; }
+  .editor-tab-wrap > .tab-btn { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 3px; padding-inline-start: 21px; padding-inline-end: 2px; white-space: nowrap; }
+  .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: 2px; top: calc(50% - 9px); width: 17px !important; height: 17px !important; font-size: 10px !important; border-width: 1px !important; }
   .tab-btn.active { background: #2563eb; border-color: #93c5fd; color: #fff; }
   .pane { display: none; flex-direction: column; gap: 9px; }
   .pane.active { display: flex; }
   .box-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(147,197,253,0.28); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; text-align: right; }
+  #partnersEdList .box-card, #partnersEdList .eye-field-wrap { overflow: visible; }
+  #partnersEdList .partner-help-field { padding-inline-start: 42px !important; }
+  #partnersEdList .eye-field-wrap.is-ltr > .partner-help-field { padding-left: 42px !important; padding-right: 42px !important; }
+  #partnersEdList .partner-field-help { position: absolute; z-index: 5; top: 50%; inset-inline-start: 5px; width: 34px !important; height: 34px !important; font-size: 16px !important; transform: translateY(-50%); }
+  #partnersEdList .eye-field-wrap.is-ltr > .partner-field-help { left: 5px; right: auto; inset-inline-start: auto; }
+  .partner-section-heading, .partner-add-group { display: flex; align-items: center; gap: 6px; }
+  .partner-section-heading { min-width: 0; }
+  .partner-add-group { flex-shrink: 0; }
+  .partner-section-help, .partner-add-help { width: 18px !important; height: 18px !important; font-size: 10.5px !important; }
   .sms-preview { background: #061021; border: 1.5px solid rgba(56,189,248,0.5); border-radius: 12px; padding: 10px 12px; text-align: right; font-size: 13px; line-height: 1.5; white-space: pre-line; word-break: break-word; color: #e2e8f0; }
   .hist-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(147,197,253,0.22); border-radius: 11px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; text-align: right; gap: 8px; }
   .step-card { display: flex; align-items: flex-start; gap: 11px; padding: 11px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(56,189,248,0.35); border-radius: 14px; text-align: right; }
@@ -309,23 +321,162 @@
   .pin-dot.filled { background: #38bdf8; }
 
   /* CLIENT OVERLAY */
-  .client-overlay { position: fixed; inset: 0; z-index: 85; display: none; background: var(--bg-desktop); flex-direction: column; align-items: center; padding: 8px 10px 14px; overflow: hidden; }
+  .client-overlay { position: fixed; inset: 0; z-index: 85; display: none; background: var(--bg-desktop); flex-direction: column; align-items: center; padding: 0 14px; overflow: visible; }
   .client-overlay.show { display: flex; }
   .client-overlay.no-copy { user-select: none; -webkit-user-select: none; }
-  .client-frame { width: 100%; max-width: 420px; flex: 1; min-height: 0; background: var(--client-bg); border-radius: 24px; border: 3px solid #1e293b; display: flex; flex-direction: column; overflow: hidden; }
-  .geo-hero { background: var(--top-grad); color: #fff; padding: 16px 14px 20px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%); }
+  .client-overlay:not(.customer-edge-to-edge) #clientTopCtrl { height: 5vh; flex: 0 0 5vh; margin: 0 !important; }
+  .client-frame { position: relative; isolation: isolate; width: auto; height: 95vh; max-width: 100%; aspect-ratio: 9 / 20; flex: 0 0 auto; min-height: 0; padding: 4px; background: linear-gradient(145deg, #f8fafc 0%, #94a3b8 18%, #64748b 48%, #e2e8f0 76%, #64748b 100%); border-radius: 32px; border: 1px solid #dbe3ec; box-shadow: 0 0 0 1px rgba(248,250,252,.7), 0 12px 28px rgba(0,0,0,.38), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -2px 4px rgba(15,23,42,.35); display: flex; flex-direction: column; overflow: visible; }
+  @media (max-aspect-ratio: 9 / 20) {
+    .client-overlay:not(.customer-edge-to-edge) .client-frame { width: 100%; height: auto; max-height: 95vh; }
+  }
+  .phone-earpiece { position: absolute; z-index: 4; top: 7px; left: 50%; transform: translateX(-50%); width: 64px; height: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; pointer-events: none; }
+  .phone-speaker-slot { width: 42px; height: 5px; border: 1px solid #475569; border-radius: 5px; background: linear-gradient(180deg, #0f172a, #334155); box-shadow: inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.8); }
+  .phone-camera-dot { width: 6px; height: 6px; border: 1px solid #64748b; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #93c5fd, #0f172a 68%); box-shadow: 0 0 0 1px rgba(255,255,255,.65); }
+  .phone-side-button { position: absolute; z-index: 3; width: 5px; border: 1px solid #64748b; border-radius: 3px; background: linear-gradient(90deg, #64748b, #f8fafc 48%, #94a3b8); box-shadow: 0 1px 3px rgba(0,0,0,.4), inset 0 0 1px rgba(255,255,255,.9); pointer-events: none; }
+  .phone-volume-up { left: -5px; top: 112px; height: 32px; }
+  .phone-volume-down { left: -5px; top: 151px; height: 32px; }
+  .phone-power { right: -5px; top: 132px; height: 54px; }
+  .client-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 27px; background: var(--client-bg); }
+  .geo-hero { background: var(--top-grad); color: #fff; padding: max(36px, calc(env(safe-area-inset-top, 0px) + 28px)) 14px 8px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%); }
+  .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
+  .geo-hero.has-header-photo::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,12,28,.68) 0%, rgba(4,12,28,.44) 46%, rgba(4,12,28,.78) 100%), radial-gradient(ellipse at center 40%, rgba(4,12,28,.12) 0%, rgba(4,12,28,.46) 82%); }
+  .geo-hero.has-header-photo > * { position: relative; z-index: 1; }
+  .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.65); }
+  .geo-hero.has-header-photo .banner-road { background: rgba(5,14,30,.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1.5px solid rgba(255,255,255,.34); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
   .client-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
   .geo-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 12px; border: 1.5px solid #cbd5e1; border-right: 4px solid var(--client-accent); }
-  .rec-banner { display: none; background: #fef3c7; border: 2px solid #d97706; border-radius: 14px; padding: 10px 12px; justify-content: space-between; align-items: center; color: #78350f; }
+  .rec-banner { display: none; background: linear-gradient(135deg, #fef08a 0%, #fde047 62%, #fcd34d 100%); border: 1.5px solid #d97706; border-radius: 14px; padding: 6px 7px; justify-content: space-between; align-items: center; gap: 4px; color: #451a03; white-space: nowrap; box-shadow: 0 2px 6px rgba(120,53,15,.16), inset 0 1px 0 rgba(255,255,255,.62); }
   .rec-banner.show { display: flex; }
-  .qr-live-box { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 14px; padding: 10px; }
-  .qr-anim-wrap { position: relative; padding: 5px; background: #fff; border-radius: 10px; border: 2px solid #38bdf8; flex-shrink: 0; }
+  .rec-banner strong { min-width: 0; font-size: clamp(9px, 2.6vw, 10.5px); line-height: 1.05; font-weight: 900; white-space: nowrap; }
+  .rec-reference { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; white-space: nowrap; }
+  .rec-reference-label { color: #451a03; font-size: clamp(7.5px, 2.2vw, 9.5px); font-weight: 900; }
+  #cRecNum { color: #1c1917; font-size: clamp(9px, 2.7vw, 11.5px); font-weight: 900; white-space: nowrap; }
+  .client-overlay.customer-edge-to-edge { align-items: stretch; padding: 0; background: var(--client-bg); }
+  .client-overlay.customer-edge-to-edge .client-frame { width: 100%; height: auto; max-width: none; max-height: none; aspect-ratio: auto; flex: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .client-overlay.customer-edge-to-edge .phone-earpiece,
+  .client-overlay.customer-edge-to-edge .phone-side-button { display: none; }
+  .client-overlay.customer-edge-to-edge .client-screen { border-radius: 0; }
+  .client-overlay.customer-edge-to-edge .geo-hero { padding-top: max(12px, env(safe-area-inset-top, 0px)); }
+  .qr-live-box { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 2px solid #2563eb; border-radius: 14px; padding: 8px 10px; }
+  @property --qr-led-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes qr-led-flow { to { --qr-led-angle: 360deg; } }
+  .qr-anim-wrap { --qr-led-angle: 0deg; position: relative; padding: 5px; background: #fff; border-radius: 10px; border: 2px solid #38bdf8; flex-shrink: 0; }
+  .qr-anim-wrap::before, .qr-anim-wrap::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 13px; padding: 2px;
+    background: conic-gradient(from var(--qr-led-angle), #ff3b30, #ffcc00, #34c759, #00d4ff, #ff3b30);
+    animation: qr-led-flow 6s linear infinite; pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  .qr-anim-wrap::before { z-index: 2; }
+  .qr-anim-wrap::after { inset: -6px; padding: 4px; z-index: 0; filter: blur(5px); opacity: .58; }
+  .qr-anim-wrap > div { position: relative; z-index: 1; }
   .c-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
-  .c-nav { display: flex; align-items: center; justify-content: center; padding: 9px 6px; border-radius: 10px; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; }
+  .c-nav { display: flex; align-items: center; justify-content: center; padding: 9px 6px; border-radius: 10px; color: #fff; text-decoration: none; font-size: 12px; font-weight: 800; box-shadow: 3px 4px 8px rgba(0,0,0,.18), 0 2px 0 rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.28); }
   .c-waze { background: #0284c7; } .c-maps { background: #2563eb; }
-  .c-call { margin-top: 7px; display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 11px; background: #16a34a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 900; }
+  .c-call { margin-top: 7px; display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 11px; background: #16a34a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 900; box-shadow: 3px 4px 8px rgba(0,0,0,.18), 0 2px 0 rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.28); }
+  .c-btn-row .c-call { gap: 4px; padding-right: 4px; padding-left: 4px; font-size: clamp(11px, 3.8vw, 13px); white-space: nowrap; }
   .c-pay { margin-top: 7px; display: none; align-items: center; justify-content: center; padding: 10px; border-radius: 11px; background: #7c3aed; color: #fff; text-decoration: none; font-size: 13px; font-weight: 900; }
   .c-pay.show { display: flex; }
+  .warranty-statement { margin: 0 0 9px; padding: 10px 11px; border: 1.5px solid #bfdbfe; border-right: 4px solid #1d4ed8; border-radius: 11px; background: linear-gradient(135deg, #f8fbff 0%, #eaf3ff 100%); box-shadow: 0 2px 6px rgba(30,64,175,.09), inset 0 1px 2px rgba(255,255,255,.9); color: #0b1f3a; font-size: 14px; font-weight: 800; line-height: 1.42; text-align: right; }
+  .warranty-statement:empty { display: none; }
+  .partner-offer { display: flex; align-items: center; gap: 8px; direction: rtl; margin-bottom: 8px; padding: 8px 5px 8px 10px; border: 1.5px solid #fbbf24; border-radius: 12px; background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 58%, #172554 100%); color: #fff; font-size: 14px; font-weight: 800; line-height: 1.3; text-shadow: 0 1px 2px rgba(15,23,42,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 8px rgba(30,64,175,.24); }
+  .partner-offer-icon { width: 48px; height: 48px; flex: 0 0 48px; overflow: visible; }
+  .partner-offer-text { min-width: 0; color: #fff; }
+  .partner-offer-highlight { color: #fde047; font-weight: 900; text-shadow: 0 1px 2px rgba(15,23,42,.55); }
+  @media (max-width: 360px) {
+    .client-overlay:not(.customer-edge-to-edge) .geo-hero { padding: 26px 8px 5px; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopName { font-size: 16px !important; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopSub { font-size: 9.5px !important; }
+    .client-overlay:not(.customer-edge-to-edge) .banner-road { margin-top: 5px; padding: 3px 5px; }
+    .client-overlay:not(.customer-edge-to-edge) .banner-road .lane { height: 18px; }
+    .client-overlay:not(.customer-edge-to-edge) .exhaust-txt { font-size: 10px; }
+    .client-overlay:not(.customer-edge-to-edge) .client-scroll { padding: 6px 8px 12px; gap: 5px; }
+    .client-overlay:not(.customer-edge-to-edge) .geo-card { padding: 8px; }
+    .client-overlay:not(.customer-edge-to-edge) .rec-banner { padding: 4px 5px; }
+    .client-overlay:not(.customer-edge-to-edge) .warranty-statement { font-size: 11px !important; line-height: 1.25; padding: 6px 7px; margin-bottom: 5px; }
+    .client-overlay:not(.customer-edge-to-edge) .c-btn-row { gap: 4px; margin-top: 4px; }
+    .client-overlay:not(.customer-edge-to-edge) .c-nav { font-size: 10px; padding: 5px 3px; }
+    .client-overlay:not(.customer-edge-to-edge) .c-call { font-size: 10.5px !important; padding: 6px; margin-top: 4px; }
+    .client-overlay:not(.customer-edge-to-edge) .partner-offer { font-size: 11.5px !important; line-height: 1.2; gap: 5px; padding: 5px 3px 5px 7px; margin-bottom: 5px; }
+    .client-overlay:not(.customer-edge-to-edge) .partner-offer-icon { width: 42px; height: 42px; flex-basis: 42px; }
+  }
+  .partner-offer-icon .gift-lid { transform-box: view-box; transform-origin: 32px 27px; animation: gift-lid-open 4s ease-in-out infinite; will-change: transform; }
+  .partner-offer-icon .gift-inner-glow { opacity: 0; animation: gift-inner-glow 4s ease-in-out infinite; will-change: opacity; }
+  .partner-offer-icon .gift-star { opacity: 0; transform-box: fill-box; transform-origin: center; animation: gift-star-rise 4s ease-out infinite; will-change: transform, opacity; }
+  .partner-offer-icon .gift-star-2 { animation-delay: -.14s; }
+  .partner-offer-icon .gift-star-3 { animation-delay: -.28s; }
+  .partner-offer-icon .gift-star-4 { animation-delay: -.42s; }
+  .partner-offer-icon .gift-star-5 { animation-delay: -.56s; }
+  @keyframes gift-lid-open {
+    0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+    63% { transform: translateY(-3px) rotate(-4deg); }
+    70% { transform: translateY(-4.5px) rotate(-8deg); }
+    78% { transform: translateY(-2px) rotate(-3deg); }
+    86% { transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes gift-inner-glow {
+    0%, 55%, 100% { opacity: 0; }
+    64%, 72% { opacity: .8; }
+    84% { opacity: 0; }
+  }
+  @keyframes gift-star-rise {
+    0%, 55%, 100% { opacity: 0; transform: translate3d(0,0,0) scale(.15); }
+    62% { opacity: 1; transform: translate3d(0,-3px,0) scale(1); }
+    77% { opacity: .85; transform: translate3d(2px,-10px,0) scale(.8); }
+    88% { opacity: 0; transform: translate3d(4px,-14px,0) scale(.25); }
+  }
+  html[data-lx-motion="reduced"] .partner-offer-icon .gift-lid { animation: none !important; transform: none !important; }
+  html[data-lx-motion="reduced"] .partner-offer-icon .gift-inner-glow,
+  html[data-lx-motion="reduced"] .partner-offer-icon .gift-stars,
+  html[data-lx-motion="reduced"] .partner-offer-icon .gift-star { animation: none !important; opacity: 0 !important; visibility: hidden !important; }
+  .header-photo-config { display: flex; flex-direction: column; gap: 7px; padding: 9px; border: 1px solid rgba(56,189,248,.35); border-radius: 11px; background: rgba(6,16,33,.3); }
+  .header-photo-config .in-field, .header-banner-config .in-field { min-width: 0; }
+  .header-photo-demo-label { display: flex; align-items: flex-start; gap: 7px; color: #dbeafe; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .header-photo-demo-label input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: #38bdf8; }
+  .header-photo-status { color: #93c5fd; font-size: 11px; font-weight: 700; }
+  .header-photo-demo-note { color: #fde68a; font-size: 10.5px; font-weight: 800; }
+  .header-banner-config { display: flex; flex-direction: column; gap: 7px; padding: 9px; border: 1px solid rgba(56,189,248,.28); border-radius: 11px; background: rgba(6,16,33,.24); }
+  .header-banner-config label { color: #dbeafe; font-size: 11px; font-weight: 800; }
+  .header-banner-config input[type="range"] { width: 100%; accent-color: #38bdf8; }
+  .header-banner-range { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 3px 8px; }
+  .header-banner-range input[type="range"] { grid-column: 1 / -1; }
+  .header-banner-range output { min-width: 48px; color: #fde68a; font-size: 11px; font-weight: 900; text-align: left; direction: ltr; }
+  .gift-config { display: flex; flex-direction: column; gap: 7px; padding: 8px; border: 1px solid rgba(56,189,248,.35); border-radius: 11px; background: rgba(6,16,33,.3); }
+  .gift-config.is-off { border-color: rgba(148,163,184,.24); }
+  .gift-toggle-label { display: flex; align-items: center; gap: 8px; color: #dbeafe; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .gift-toggle-label input { width: 17px; height: 17px; flex: 0 0 17px; margin: 0; accent-color: #22c55e; }
+  .gift-config.is-off .gift-input { opacity: .48; filter: grayscale(.5); }
+  .gift-card-disabled { display: none !important; }
+  .banner-road { --banner-travel-distance: 65%; --banner-duration: 1.15s; width: 100%; margin-top: 8px; padding: 5px 9px; overflow: hidden; border: 1.5px solid rgba(56,189,248,.48); border-radius: 12px; background: rgba(6,16,33,.42); text-align: right; }
+  .banner-road .lane { position: relative; display: flex; align-items: center; width: 100%; height: 23px; overflow: hidden; white-space: nowrap; }
+  .banner-road .lane:not(:last-child) { border-bottom: 1px dashed rgba(255,255,255,.22); }
+  .banner-road .lane:nth-child(1) .exhaust-txt { color: #f0f9ff; }
+  .banner-road .lane:nth-child(2) .exhaust-txt { color: #fde68a; }
+  .banner-road .lane:nth-child(3) .exhaust-txt { color: #86efac; }
+  .banner-runner { position: absolute; top: 0; right: 0; display: flex; align-items: center; justify-content: flex-start; direction: rtl; width: 100%; height: 100%; font-size: 18px; line-height: 1; z-index: 2; pointer-events: none; transform: translate3d(0,0,0); animation: none; }
+  .banner-road[data-element-style="metallic"] .banner-runner { filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+  .banner-road[data-element-style="kites"] .banner-runner { filter: drop-shadow(0 1px 2px rgba(14,165,233,.8)); }
+  .banner-road[data-element-style="rockets"] .banner-runner { filter: drop-shadow(0 1px 2px rgba(251,146,60,.75)); }
+  .banner-road[data-element-style="sailboats"] .banner-runner { filter: drop-shadow(0 1px 2px rgba(45,212,191,.8)); }
+  .exhaust-txt { display: block; flex: 1; min-width: 0; width: 100%; overflow: hidden; color: #f0f9ff; font-size: 11.5px; font-weight: 800; padding-right: 4px; opacity: 0; transform: translateX(16px); white-space: nowrap; text-overflow: ellipsis; animation: none; }
+  .banner-road.is-animating .banner-runner { animation: driveRTL var(--banner-duration, 1.15s) ease-out forwards; }
+  .banner-road.is-animating .exhaust-txt { animation: puffIn .5s ease-out forwards; }
+  .banner-road.is-animating .lane:nth-child(2) .banner-runner { animation-delay: .70s; }
+  .banner-road.is-animating .lane:nth-child(3) .banner-runner { animation-delay: 1.40s; }
+  .banner-road.is-animating .lane:nth-child(1) .exhaust-txt { animation-delay: .30s; }
+  .banner-road.is-animating .lane:nth-child(2) .exhaust-txt { animation-delay: 1.00s; }
+  .banner-road.is-animating .lane:nth-child(3) .exhaust-txt { animation-delay: 1.70s; }
+  @keyframes driveRTL {
+    0% { transform: translate3d(0,0,0); opacity: 1; }
+    84% { transform: translate3d(calc(0% - var(--banner-travel-distance, 65%)),0,0); opacity: 1; }
+    100% { transform: translate3d(calc(0% - var(--banner-travel-distance, 65%)),0,0); opacity: 0; }
+  }
+  @keyframes puffIn { to { opacity: 1; transform: translateX(0); } }
+  html[data-lx-motion="reduced"] .banner-road .banner-runner { display: none; }
+  html[data-lx-motion="reduced"] .banner-road .exhaust-txt { opacity: 1 !important; transform: none !important; animation: none !important; }
 
   /* FIELD HELP POPUP */
   .fhelp-modal { position: fixed; inset: 0; z-index: 140; display: none; background: rgba(2,6,23,0.78); align-items: center; justify-content: center; padding: 18px; }
@@ -578,6 +729,10 @@
     50% { box-shadow: 0 0 14px rgba(0, 245, 160, 0.95), 0 0 20px rgba(0, 217, 245, 0.45), inset 0 0 9px rgba(0, 255, 213, 0.5); }
   }
   .oled-i-pulse { animation: oledPulse 2.4s ease-in-out infinite; }
+  .tabs-row .editor-tab-wrap > .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: 2px; top: calc(50% - 9px); width: 17px !important; height: 17px !important; font-size: 10px !important; }
+  .partner-section-help, .partner-add-help { width: 18px !important; height: 18px !important; font-size: 10.5px !important; }
+  #partnersEdList .partner-field-help { position: absolute; z-index: 5; top: 50%; inset-inline-start: 5px; width: 34px !important; height: 34px !important; font-size: 16px !important; transform: translateY(-50%); }
+  #partnersEdList .partner-field-help:hover, #partnersEdList .partner-field-help:active { transform: translateY(-50%) scale(1.1); }
 
   /* V8.5 SMART SEARCH HIGHLIGHT & MATCH BAR */
   mark.ls-hit {
@@ -695,6 +850,8 @@
   html[data-lx-motion="reduced"] *, html[data-lx-motion="reduced"] *::before, html[data-lx-motion="reduced"] *::after {
     animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
   }
+  html[data-lx-motion="reduced"] .qr-anim-wrap::before,
+  html[data-lx-motion="reduced"] .qr-anim-wrap::after { animation: none !important; }
   html[data-lx-scale="lg"] body { font-size: 112%; }
   html[data-lx-scale="xl"] body { font-size: 122%; }
   html[data-lx-scale="lg"] button, html[data-lx-scale="lg"] .btn, html[data-lx-scale="lg"] .big-action { min-height: 54px; }
@@ -1491,11 +1648,11 @@
       <button class="t-btn t-btn-green" onclick="saveAllEdits()">שמור ✓</button>
     </div>
     <div class="tabs-row">
-      <button class="tab-btn active" id="edTabBiz" onclick="switchEdTab('biz')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-car"/></svg> עסק</button>
-      <button class="tab-btn" id="edTabSms" onclick="switchEdTab('sms')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-sms"/></svg> SMS</button>
-      <button class="tab-btn" id="edTabPartners" onclick="switchEdTab('partners')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-gift"/></svg> שותפים</button>
-      <button class="tab-btn" id="edTabStaff" onclick="switchEdTab('staff')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-users"/></svg> עובדים</button>
-      <button class="tab-btn" id="edTabSec" onclick="switchEdTab('sec')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-lock"/></svg> אבטחה</button>
+      <div class="editor-tab-wrap"><button class="tab-btn active" id="edTabBiz" onclick="switchEdTab('biz')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-car"/></svg> עסק</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית עסק" title="הסבר על לשונית עסק" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtBiz')">i</button></div>
+      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabSms" onclick="switchEdTab('sms')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-sms"/></svg> SMS</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית SMS" title="הסבר על לשונית SMS" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSms')">i</button></div>
+      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabPartners" onclick="switchEdTab('partners')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-gift"/></svg> שותפים</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית שותפים" title="הסבר על לשונית שותפים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtPartners')">i</button></div>
+      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabStaff" onclick="switchEdTab('staff')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-users"/></svg> עובדים</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית עובדים" title="הסבר על לשונית עובדים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtStaff')">i</button></div>
+      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabSec" onclick="switchEdTab('sec')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-lock"/></svg> אבטחה</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית אבטחה" title="הסבר על לשונית אבטחה" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSecurity')">i</button></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">
       <button type="button" class="nav-step-btn" id="edPrevTabBtn" onclick="stepEdTab(-1)">◀ דף קודם</button>
@@ -1510,6 +1667,53 @@
         <div><div class="f-head"><span class="f-lbl">טלפון עסק</span><button type="button" class="fh-btn" onclick="showFieldHelp('bizPhone')">i</button></div><input class="in-field" id="edBizPhone" style="direction:ltr;"></div>
       </div>
       <div><div class="f-head"><span class="f-lbl">כתובת ותת-כותרת</span><button type="button" class="fh-btn" onclick="showFieldHelp('bizSub')">i</button></div><input class="in-field" id="edBizSub"></div>
+      <div class="header-photo-config">
+        <div class="f-head"><span class="f-lbl">העלה תמונת רקע לכותרת (אופציונלי)</span></div>
+        <input class="in-field" id="edHeaderPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="העלה תמונת רקע לכותרת" onchange="loadHeaderPhotoFile(this)">
+        <label class="f-lbl" for="edHeaderGallery">גלריית נופים מובנית (100% אופליין)</label>
+        <select class="in-field" id="edHeaderGallery" onchange="setHeaderGallerySelection(this.value)">
+          <option value="">כחול ברירת מחדל / תמונה שהועלתה</option>
+          <optgroup label="נופים אמנותיים בקווי מתכת">
+            <option value="metal-alpine">רכס אלפיני — כסף וכחול</option>
+            <option value="metal-coast">חוף — טורקיז וכרום</option>
+            <option value="metal-desert">דיונות — זהב וגרפיט</option>
+            <option value="metal-forest">יער — נחושת וירקן</option>
+            <option value="metal-fjord">פיורד — כסף וספיר</option>
+          </optgroup>
+          <optgroup label="נופים ריאליסטיים בסגנון צילום">
+            <option value="real-alpine">אגם אלפיני באור בוקר</option>
+            <option value="real-coast">מפרץ טורקיז ומצוקים</option>
+            <option value="real-desert">מדבר בשעת זהב</option>
+            <option value="real-forest">נהר ביער ירוק</option>
+            <option value="real-fjord">פיורד עם פסגות מושלגות</option>
+          </optgroup>
+        </select>
+        <button type="button" class="t-btn" id="edHeaderPhotoClear" onclick="clearHeaderPhoto()">הסר תמונה (חזרה לכחול)</button>
+        <label class="header-photo-demo-label"><input id="edHeaderDemoToggle" type="checkbox" onchange="setHeaderPhotoDemoPreview(this.checked)"><span>הצג תמונת נוף לדוגמה (בדיקת קריאות)</span></label>
+        <div class="header-photo-demo-note" id="edHeaderPhotoDemoNote" style="display:none;">תצוגת הדגמה בלבד — לא נשמרת ולא נכללת בייצוא.</div>
+        <div class="header-photo-status" id="edHeaderPhotoStatus"></div>
+      </div>
+      <div class="header-banner-config">
+        <div class="f-lbl">התאמה אישית של האנימציה בכותרת</div>
+        <label for="edBannerElementStyle">אלמנטים נעים (3 פריטים)</label>
+        <select class="in-field" id="edBannerElementStyle" onchange="commitBannerCustomization()">
+          <option value="cars">מכוניות</option>
+          <option value="kites">עפיפונים</option>
+          <option value="metallic">רובוטים מתכתיים</option>
+          <option value="rockets">רקטות</option>
+          <option value="sailboats">סירות מפרש</option>
+        </select>
+        <div class="header-banner-range">
+          <label for="edBannerTravelRange">מרחק תנועה מרבי</label>
+          <output id="edBannerTravelValue" for="edBannerTravelRange">65%</output>
+          <input id="edBannerTravelRange" type="range" min="15" max="75" step="5" value="65" oninput="previewBannerCustomization()" onchange="commitBannerCustomization()">
+        </div>
+        <div class="header-banner-range">
+          <label for="edBannerDurationRange">משך תנועה</label>
+          <output id="edBannerDurationValue" for="edBannerDurationRange">1.2 שנ׳</output>
+          <input id="edBannerDurationRange" type="range" min="0.8" max="3" step="0.1" value="1.15" oninput="previewBannerCustomization()" onchange="commitBannerCustomization()">
+        </div>
+      </div>
       <div><div class="f-head"><span class="f-lbl">משפט אחריות בדף הלקוח</span><button type="button" class="fh-btn" onclick="showFieldHelp('warranty')">i</button></div><input class="in-field" id="edWarranty"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
         <div><div class="f-head"><span class="f-lbl">יעד Waze / Maps</span><button type="button" class="fh-btn" onclick="showFieldHelp('bizQuery')">i</button></div><input class="in-field" id="edBizQuery"></div>
@@ -1532,9 +1736,9 @@
     </div>
 
     <div class="pane" id="edPanePartners">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:#bfdbfe;">שותפי הפניה:</span>
-        <button class="t-btn t-btn-blue" onclick="addNewPartner()">+ שותף חדש</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div class="partner-section-heading"><span style="font-size:12px;color:#bfdbfe;white-space:nowrap;">שותפי הפניה והטבות:</span><button type="button" class="oled-i-btn oled-i-pulse partner-section-help" aria-label="הסבר על שותפי הפניה והטבות" title="הסבר על שותפי הפניה והטבות" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('partnerList')">i</button></div>
+        <div class="partner-add-group"><button type="button" class="t-btn t-btn-blue" onclick="addNewPartner()">+ שותף חדש</button><button type="button" class="oled-i-btn oled-i-pulse partner-add-help" aria-label="הסבר על הוספת שותף חדש" title="הסבר על הוספת שותף חדש" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('partnerAdd')">i</button></div>
       </div>
       <div id="partnersEdList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
@@ -1706,46 +1910,143 @@
     <span class="sys-badge" id="cHeadCode"></span>
   </div>
   <div class="client-frame">
-    <div class="geo-hero">
-      <div style="font-size:20px;font-weight:900;" id="cShopName">פרונט טכנו קאר</div>
-      <div style="font-size:11.5px;color:#bfdbfe;" id="cShopSub"></div>
-    </div>
-    <div class="client-scroll">
-      <div class="rec-banner" id="cRecCard"><strong>קבלה מאומתת</strong><span id="cRecNum" style="direction:ltr;font-weight:900;"></span></div>
-      <div class="geo-card">
-        <div style="font-size:13.5px;font-weight:900;color:#1e3a8a;" id="cWarrantyBox"></div>
-        <div id="cPlateBox" style="display:none;text-align:center;font-weight:900;background:#fde047;border:2px solid #0f172a;border-radius:7px;padding:4px;margin:6px 0;direction:ltr;"></div>
-        <div class="c-btn-row">
-          <a class="c-nav c-waze" id="cShopWaze" target="_blank" rel="noopener" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-waze"/></svg> Waze</a>
-          <a class="c-nav c-maps" id="cShopMaps" target="_blank" rel="noopener" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-maps"/></svg> Google Maps</a>
+    <div class="phone-earpiece" aria-hidden="true"><span class="phone-speaker-slot"></span><span class="phone-camera-dot"></span></div>
+    <span class="phone-side-button phone-volume-up" aria-hidden="true"></span>
+    <span class="phone-side-button phone-volume-down" aria-hidden="true"></span>
+    <span class="phone-side-button phone-power" aria-hidden="true"></span>
+    <div class="client-screen">
+      <div class="geo-hero" id="cGeoHero">
+        <div style="font-size:20px;font-weight:900;" id="cShopName">פרונט טכנו קאר</div>
+        <div style="font-size:11.5px;color:#bfdbfe;" id="cShopSub"></div>
+        <div class="banner-road" id="cRoadBanner" aria-live="polite">
+          <div class="lane"><span class="banner-runner" aria-hidden="true">🚗</span><span class="exhaust-txt" id="cLine1">💨 ארזנו לכם את הפרטים בנייד</span></div>
+          <div class="lane"><span class="banner-runner" aria-hidden="true">🚗</span><span class="exhaust-txt" id="cLine2">💨 שמחנו לתת לכם שירות</span></div>
+          <div class="lane"><span class="banner-runner" aria-hidden="true">🚗</span><span class="exhaust-txt" id="cLine3">💨 נשמח לעמוד לרשותכם גם בהמשך</span></div>
         </div>
-        <div class="c-btn-row" style="margin-top:6px;">
-          <a class="c-call" id="cShopCall" style="margin-top:0;flex:1;" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-phone"/></svg> חייג לעסק</a>
-          <a class="c-call" id="cShopWa" target="_blank" rel="noopener" style="margin-top:0;flex:1;background:#16a34a;" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-whatsapp"/></svg> WhatsApp</a>
-        </div>
-        <a class="c-pay" id="cShopPay" target="_blank" rel="noopener" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-card"/></svg> לתשלום מאובטח</a>
       </div>
-      <div class="geo-card" style="border-right-color:#0d9488;">
-        <div style="font-size:15px;font-weight:900;margin-bottom:8px;" id="cVipOffer"></div>
-        <div class="qr-live-box">
-          <div class="qr-anim-wrap"><div id="cQrThumb"></div></div>
-          <div>
-            <div style="font-size:16px;font-weight:900;direction:ltr;" id="cQrCodeTxt"></div>
-            <div style="font-size:11px;color:#475569;">להצגה אצל <strong id="cQrPartnerLbl"></strong></div>
-            <div style="font-size:11px;color:#166534;font-weight:900;direction:ltr;" id="cLiveSecBadge">LIVE</div>
+      <div class="client-scroll">
+        <div class="rec-banner" id="cRecCard"><strong>תעודת שירות ואחריות מאומתת</strong><span class="rec-reference"><span class="rec-reference-label">אסמכתא</span><span id="cRecNum" style="direction:ltr;font-weight:900;"></span></span></div>
+        <div class="geo-card">
+          <div class="warranty-statement" id="cWarrantyBox"></div>
+          <div id="cPlateBox" style="display:none;text-align:center;font-weight:900;background:#fde047;border:2px solid #0f172a;border-radius:7px;padding:4px;margin:6px 0;direction:ltr;"></div>
+          <div class="c-btn-row">
+            <a class="c-nav c-waze" id="cShopWaze" target="_blank" rel="noopener noreferrer" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-waze"/></svg> Waze</a>
+            <a class="c-nav c-maps" id="cShopMaps" target="_blank" rel="noopener noreferrer" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-maps"/></svg> Google Maps</a>
+          </div>
+          <div class="c-btn-row" style="margin-top:6px;">
+            <a class="c-call" id="cShopCall" style="margin-top:0;flex:1;" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-phone"/></svg> חייג לעסק</a>
+            <a class="c-call" id="cShopWa" target="_blank" rel="noopener" style="margin-top:0;flex:1;background:#16a34a;" href="#"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-whatsapp"/></svg> WhatsApp</a>
           </div>
         </div>
-        <div class="c-btn-row">
-          <a class="c-nav c-waze" id="cPartWaze" target="_blank" rel="noopener" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-waze"/></svg> Waze לשותף</a>
-          <a class="c-nav c-maps" id="cPartMaps" target="_blank" rel="noopener" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-maps"/></svg> Maps לשותף</a>
+        <div class="geo-card" id="cGiftCard" style="border-right-color:#0d9488;">
+          <div class="partner-offer" id="cVipOffer">
+            <svg class="partner-offer-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="lx-customer-gift-aura" cx="50%" cy="55%" r="52%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity=".72"/>
+                  <stop offset="58%" stop-color="#fbbf24" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="lx-customer-gift-shadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#0f172a" stop-opacity=".42"/>
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="lx-customer-gift-red-front" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff7777"/>
+                  <stop offset="48%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#b91c1c"/>
+                </linearGradient>
+                <linearGradient id="lx-customer-gift-red-side" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#dc2626"/>
+                  <stop offset="100%" stop-color="#7f1d1d"/>
+                </linearGradient>
+                <linearGradient id="lx-customer-gift-lid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff8b8b"/>
+                  <stop offset="52%" stop-color="#ef4444"/>
+                  <stop offset="100%" stop-color="#b91c1c"/>
+                </linearGradient>
+                <linearGradient id="lx-customer-gift-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff7c2"/>
+                  <stop offset="24%" stop-color="#facc15"/>
+                  <stop offset="58%" stop-color="#d97706"/>
+                  <stop offset="82%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#a16207"/>
+                </linearGradient>
+                <linearGradient id="lx-customer-gift-gold-loop" x1="0" y1="0" x2="0.9" y2="1">
+                  <stop offset="0%" stop-color="#fff9d6"/>
+                  <stop offset="38%" stop-color="#fbbf24"/>
+                  <stop offset="74%" stop-color="#d97706"/>
+                  <stop offset="100%" stop-color="#fef08a"/>
+                </linearGradient>
+                <linearGradient id="lx-customer-gift-highlight" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fff" stop-opacity=".72"/>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="lx-customer-gift-inner-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7ae" stop-opacity=".98"/>
+                  <stop offset="48%" stop-color="#fbbf24" stop-opacity=".76"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="31" r="30" fill="url(#lx-customer-gift-aura)"/>
+              <g class="gift-base">
+                <ellipse cx="32" cy="57" rx="22" ry="5" fill="url(#lx-customer-gift-shadow)"/>
+                <path d="M12 25 32 34 52 25v23L32 58 12 48Z" fill="#991b1b" stroke="#7f1d1d" stroke-width="1"/>
+                <path d="M12 25 32 34v24L12 48Z" fill="url(#lx-customer-gift-red-front)"/>
+                <path d="M32 34 52 25v23L32 58Z" fill="url(#lx-customer-gift-red-side)"/>
+                <path d="M12 25 32 34 52 25v4L32 38 12 29Z" fill="#450a0a" opacity=".62"/>
+                <path d="M15 28 28 34v19L15 47Z" fill="url(#lx-customer-gift-highlight)" opacity=".34"/>
+                <path d="M28 32 32 34l4-2v24l-4 2-4-2Z" fill="url(#lx-customer-gift-gold)"/>
+                <path d="M12 36 32 45l20-9v5L32 55 12 45Z" fill="url(#lx-customer-gift-gold)"/>
+                <path d="M16 46 28 52" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M47 29 47 45" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1" stroke-linecap="round"/>
+              </g>
+              <ellipse class="gift-inner-glow" cx="32" cy="29" rx="13" ry="7" fill="url(#lx-customer-gift-inner-glow)"/>
+              <g class="gift-lid">
+                <path d="M7 16 32 5l25 11v8L32 36 7 24Z" fill="#7f1d1d" opacity=".62"/>
+                <path d="M7 14 32 25v9L7 23Z" fill="url(#lx-customer-gift-lid)" stroke="#991b1b" stroke-width=".8"/>
+                <path d="M32 25 57 14v9L32 34Z" fill="url(#lx-customer-gift-red-side)" stroke="#991b1b" stroke-width=".8"/>
+                <path d="M7 14 32 3l25 11-25 11Z" fill="url(#lx-customer-gift-lid)" stroke="#7f1d1d" stroke-width="1" stroke-linejoin="round"/>
+                <path d="M28 5 32 3l4 2v29l-4 2-4-2Z" fill="url(#lx-customer-gift-gold)"/>
+                <path d="M11 14 31 5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.25" stroke-linecap="round"/>
+                <path d="M10 19 29 28" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1" stroke-linecap="round"/>
+                <path d="M31 12C25 3 17 3 16 8c-1 5 6 8 15 8l2-2Z" fill="url(#lx-customer-gift-gold-loop)" stroke="#854d0e" stroke-width=".9"/>
+                <path d="M33 12c6-9 14-9 15-4 1 5-6 8-15 8l-2-2Z" fill="url(#lx-customer-gift-gold-loop)" stroke="#854d0e" stroke-width=".9"/>
+                <path d="M19 7c3-1 7 1 10 5" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M45 7c-3-1-7 1-10 5" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="M29 13 32 10l4 3-1 5h-5Z" fill="url(#lx-customer-gift-gold)" stroke="#854d0e" stroke-width=".9"/>
+                <path d="M30 13 32 11" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width=".8" stroke-linecap="round"/>
+              </g>
+              <g class="gift-stars">
+                <path class="gift-star gift-star-1" d="m32 23 1.35 3.7L37 28.2l-3.65 1.55L32 34l-1.35-4.25L27 28.2l3.65-1.5Z" fill="#fde047" stroke="#fff" stroke-width=".65"/>
+                <path class="gift-star gift-star-2" d="m19 21 1 2.7 2.7 1.15-2.7 1.15-1 2.7-1-2.7-2.7-1.15 2.7-1.15Z" fill="#fff" stroke="#fbbf24" stroke-width=".65"/>
+                <path class="gift-star gift-star-3" d="m46 20 1.1 2.9 2.9 1.2-2.9 1.2-1.1 2.9-1.2-2.9-2.8-1.2 2.8-1.2Z" fill="#fde047" stroke="#fff" stroke-width=".65"/>
+                <path class="gift-star gift-star-4" d="m25 14 .85 2.1 2.15.9-2.15.9-.85 2.1-.9-2.1-2.1-.9 2.1-.9Z" fill="#fff" stroke="#fbbf24" stroke-width=".6"/>
+                <path class="gift-star gift-star-5" d="m40 13 .9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9Z" fill="#fde047" stroke="#fff" stroke-width=".6"/>
+              </g>
+            </svg>
+            <span class="partner-offer-text" id="cVipOfferText"></span>
+          </div>
+          <div class="qr-live-box">
+            <div class="qr-anim-wrap"><div id="cQrThumb"></div></div>
+            <div>
+              <div style="font-size:16px;font-weight:900;direction:ltr;" id="cQrCodeTxt"></div>
+              <div style="font-size:11px;color:#475569;">להצגה אצל <strong id="cQrPartnerLbl"></strong></div>
+              <div style="font-size:11px;color:#166534;font-weight:900;direction:ltr;" id="cLiveSecBadge">LIVE</div>
+            </div>
+          </div>
+          <div class="c-btn-row">
+            <a class="c-nav c-waze" id="cPartWaze" target="_blank" rel="noopener noreferrer" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-waze"/></svg> Waze לשותף</a>
+            <a class="c-nav c-maps" id="cPartMaps" target="_blank" rel="noopener noreferrer" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-maps"/></svg> Maps לשותף</a>
+          </div>
+          <a class="c-call" id="cPartCall" style="background:#1d4ed8;" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-phone"/></svg> חייג לשותף</a>
         </div>
-        <a class="c-call" id="cPartCall" style="background:#1d4ed8;" href="#"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-phone"/></svg> חייג לשותף</a>
+        <div style="display:flex;gap:6px;">
+          <button style="flex:1;padding:9px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;;display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="window.print()"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-printer"/></svg> שמור / הדפס קבלה</button>
+          <button id="cOwnerReturnBtn" style="display:none;padding:9px 12px;border-radius:10px;border:1px solid #1d4ed8;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:800;cursor:pointer;" onclick="exitExternalClientPreview()">↩ למערכת</button>
+        </div>
+        <button style="padding:8px;border-radius:10px;border:1px dashed #64748b;background:transparent;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer;" id="cUnsubBtn" onclick="requestOptOut()">להסרה מקבלת הודעות שיווקיות (חוק הספאם) לחץ כאן</button>
       </div>
-      <div style="display:flex;gap:6px;">
-        <button style="flex:1;padding:9px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer;;display:inline-flex;align-items:center;justify-content:center;gap:6px;" onclick="window.print()"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-printer"/></svg> שמור / הדפס קבלה</button>
-        <button id="cOwnerReturnBtn" style="display:none;padding:9px 12px;border-radius:10px;border:1px solid #1d4ed8;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:800;cursor:pointer;" onclick="exitExternalClientPreview()">↩ למערכת</button>
-      </div>
-      <button style="padding:8px;border-radius:10px;border:1px dashed #64748b;background:transparent;color:#475569;font-size:11.5px;font-weight:700;cursor:pointer;" id="cUnsubBtn" onclick="requestOptOut()">להסרה מקבלת הודעות שיווקיות (חוק הספאם) לחץ כאן</button>
     </div>
   </div>
 </div>
@@ -2076,6 +2377,10 @@ const LynxCoreIDB = (() => {
       };
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
+      r.onblocked = () => {
+        rej(new Error("idb_blocked"));
+        r.onsuccess = () => r.result.close();
+      };
     });
   }
   async function put(k, v) {
@@ -2107,6 +2412,7 @@ const LynxCoreIDB = (() => {
 })();
 
 // LAW 6: INTERNAL DEBUG LOGGER (RING BUFFER + REDACTION + GLOBAL ERROR TRAPS)
+let lynxReportOptionalError = () => {};
 const LynxLogger = (() => {
   const MAX_LOGS = 250;
   let _logs = [];
@@ -2140,6 +2446,7 @@ const LynxLogger = (() => {
     _logs.unshift(entry);
     if (_logs.length > MAX_LOGS) _logs.length = MAX_LOGS;
     persist();
+    lynxReportOptionalError(entry);
     return entry;
   }
   function list(filterLevel) {
@@ -2152,6 +2459,45 @@ const LynxLogger = (() => {
   window.addEventListener("unhandledrejection", (ev) => { add("ERROR", "PROMISE", String(ev.reason && ev.reason.message || ev.reason || "Unhandled rejection")); });
   return { add, list, clear, redact };
 })();
+
+const LYNX_FEATURE_FLAGS = (() => {
+  const flags = { payments: false, sms: false, webhooks: false, errorReporting: false };
+  const apiBase = LYNX_ARCH_ROLE === "master" ? "./api" : "../api";
+  const ready = /^https?:$/i.test(location.protocol)
+    ? fetch(`${apiBase}/feature-flags`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Feature flag endpoint returned ${response.status}`);
+        return response.json();
+      })
+      .then((received) => {
+        for (const key of Object.keys(flags)) flags[key] = received[key] === true;
+        return flags;
+      })
+      .catch((error) => {
+        LynxLogger.add("WARN", "CONFIG", "Feature flags unavailable; sensitive integrations remain disabled", error.message);
+        return flags;
+      })
+    : Promise.resolve(flags);
+
+  return {
+    ready,
+    isEnabled(name) { return flags[name] === true; },
+    async enabled(name) { await ready; return flags[name] === true; },
+    reportError(entry) {
+      if (!flags.errorReporting || entry.level !== "ERROR") return;
+      fetch(`${apiBase}/error-report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tag: entry.tag === "RUNTIME" || entry.tag === "PROMISE" ? entry.tag : "APP" }),
+        keepalive: true
+      }).catch(() => {
+        flags.errorReporting = false;
+        LynxLogger.add("WARN", "SENTRY", "Optional error reporting endpoint is unavailable");
+      });
+    }
+  };
+})();
+lynxReportOptionalError = LYNX_FEATURE_FLAGS.reportError;
 
 // LAW 2: OPTIMISTIC UI + BACKGROUND FIFO SYNC QUEUE
 const LynxFifoQueue = (() => {
@@ -2690,6 +3036,9 @@ const LynxCloudDeploy = (() => {
 
   async function triggerDeploy(reason) {
     const hook = String(_cfg.deployHook || "").trim();
+    if (!(await LYNX_FEATURE_FLAGS.enabled("webhooks"))) {
+      return { ok: false, msg: "Webhook integrations are disabled by the ENABLE_WEBHOOKS deployment flag." };
+    }
     if (!hook || !/^https:\/\/api\.cloudflare\.com\/client\/v4\/pages\/webhooks\/deploy_hooks\//i.test(hook)) {
       if (typeof LynxLogger !== "undefined") LynxLogger.add("WARN", "CF", "Deploy hook not configured — opening Cloudflare Dashboard");
       return { ok: false, needsHook: true, msg: "לא הוגדר Cloudflare Deploy Hook. הזן את קישור ה-Deploy Hook או פתח את Cloudflare Dashboard להעלאת ZIP." };
@@ -2714,18 +3063,6 @@ const LynxCloudDeploy = (() => {
   load();
   return { getConfig, setConfig, verifyEdge, triggerDeploy };
 })();
-
-let _fontLoadedOnline = false;
-function loadOnlineFontOnce() {
-  if (_fontLoadedOnline || !isRealOnlineMode()) return;
-  _fontLoadedOnline = true;
-  try {
-    const lk = document.createElement("link");
-    lk.rel = "stylesheet";
-    lk.href = "https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap";
-    document.head.appendChild(lk);
-  } catch(_) {}
-}
 
 function loadConnGemState() {
   try {
@@ -2792,7 +3129,6 @@ function confirmSwitchToOnline() {
   connGemState.mode = "online";
   saveConnGemState();
   syncConnModeUI();
-  loadOnlineFontOnce();
   if (typeof publishAppToUnityBus === "function") publishAppToUnityBus();
   const cb = _pendingOnlineAction;
   closeOnlineConfirmModal();
@@ -3079,6 +3415,17 @@ const FIELD_HELP = {
   receiptNum: ["מספר קבלה עריך", "הקלד כאן את מספר החשבונית/קבלה של הלקוח כדי שיופיע בהודעת ה-SMS ובדף הלקוח.", "דוגמה: 84520"],
   plate: ["מספר רכב (אופציונלי)", "אם תזין מספר רכב, הוא יוצג בלוחית צהובה בדף הלקוח לצורך תיעוד ואחריות.", "דוגמה: 123-45-678"],
   bizName: ["שם העסק", "השם שמוצג ללקוחות בראש הדף ובהודעות ה-SMS.", "דוגמה: פרונט טכנו קאר"],
+  mgmtBiz: ["עסק", "כאן מעדכנים את פרטי העסק הראשיים שלך (שם, טלפון ופרטים בסיסיים) כפי שיוצגו ללקוחות.", ""],
+  mgmtSms: ["SMS", "כאן מגדירים את הודעות ה-SMS ואת הנוסח שנשלח אוטומטית ללקוח.", ""],
+  mgmtPartners: ["שותפים", "כאן מוסיפים עסקים שותפים והטבות מיוחדות שיופיעו ללקוחות שלך בדף הלקוח והקבלה.", ""],
+  mgmtStaff: ["עובדים", "כאן מוסיפים ומנהלים עובדים שיכולים להתחבר למערכת ולהנפיק קבלות.", ""],
+  mgmtSecurity: ["אבטחה", "כאן מגדירים קוד גישה, סיסמאות והגנה על חשבון העסק.", ""],
+  partnerList: ["שותפי הפניה והטבות", "רשימת העסקים השותפים וההטבות שהלקוחות שלך רואים ומקבלים דרכך.", ""],
+  partnerAdd: ["הוספת שותף חדש", "לחיצה כאן פותחת כרטיס חדש להוספת עסק שותף והטבה חדשה ללקוחות.", ""],
+  partnerName: ["שם השותף", "שם העסק השותף שיוצג ללקוח. לחיצה על העין קובעת אם השדה יוצג או יוסתר.", ""],
+  partnerOffer: ["הטבה או הנחה", "פירוט ההטבה או ההנחה שהלקוח מקבל אצל השותף. לחיצה על העין קובעת אם להציג או להסתיר אותה.", ""],
+  partnerLocation: ["סניף או מיקום", "כתובת, עיר או שם הסניף של השותף כדי שהלקוח ידע לאן להגיע. העין שולטת בהצגה.", ""],
+  partnerPhone: ["טלפון השותף", "מספר הטלפון של השותף לחיוג מהיר מדף הלקוח. העין שולטת אם המספר יוצג או יוסתר.", ""],
   bizPhone: ["טלפון העסק", "המספר שאליו הלקוח יחייג בלחיצה על כפתור 'חייג לעסק'.", "דוגמה: 04-6590000"],
   bizSub: ["כתובת ותת-כותרת", "שורת הסבר קצרה עם כתובת העסק והתמחותו.", "דוגמה: כיוון פרונט בבור • המלאכה 3, עפולה"],
   warranty: ["משפט אחריות", "הטקסט שמדגיש את האחריות והמקצועיות שלך בדף הלקוח.", "דוגמה: אחריות מלאה • מורשה צה\"ל ומשטרה"],
@@ -3140,7 +3487,11 @@ const LocalIDB = (function() {
         if (!d.objectStoreNames.contains("kv")) d.createObjectStore("kv", { keyPath: "k" });
         if (!d.objectStoreNames.contains("queue")) d.createObjectStore("queue", { keyPath: "id", autoIncrement: true });
       };
-      r.onsuccess = () => res(r.result); r.onerror = () => rej();
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      r.onblocked = () => {
+        rej(new Error("idb_blocked"));
+        r.onsuccess = () => r.result.close();
+      };
     });
   }
   return {
@@ -3160,8 +3511,324 @@ if (!db.businesses[db.activeBizId]) db.activeBizId = Object.keys(db.businesses)[
 
 let appMode = "check", smsType = "end", phone = "", capturedReceipt = "";
 let camStream = null, scanLoop = null, facing = "environment", torchOn = false, liveClock = null;
+let roadBannerReplayTimer = null;
+const HEADER_PHOTO_DEMO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="demo-sky" x2="0" y2="1"><stop stop-color="#03a9f4"/><stop offset=".48" stop-color="#7dd3fc"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient>
+    <radialGradient id="demo-sun"><stop stop-color="#fffde7"/><stop offset=".45" stop-color="#fde047"/><stop offset="1" stop-color="#fb923c" stop-opacity=".18"/></radialGradient>
+    <linearGradient id="demo-mountain-a" x2=".8" y2="1"><stop stop-color="#a7f3d0"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="demo-mountain-b" x2=".8" y2="1"><stop stop-color="#34d399"/><stop offset="1" stop-color="#065f46"/></linearGradient>
+    <linearGradient id="demo-lake" x2="0" y2="1"><stop stop-color="#5eead4"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#164e63"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#demo-sky)"/>
+  <circle cx="890" cy="170" r="118" fill="url(#demo-sun)"/>
+  <circle cx="890" cy="170" r="57" fill="#fff3a3"/>
+  <g fill="#fff" opacity=".96">
+    <path d="M66 172c-3-31 22-55 54-53 16-45 82-48 103-5 35-6 63 18 62 51 35 4 47 49 17 70H91c-33-8-43-42-25-63z"/>
+    <path d="M435 105c-2-22 17-39 39-38 12-33 59-35 74-4 25-4 45 13 44 37 25 3 34 35 12 50H454c-24-6-31-30-19-45z"/>
+    <path d="M972 288c-2-20 15-35 35-34 11-29 53-31 66-4 22-4 40 11 39 33 22 3 30 31 11 44h-136c-21-5-27-27-15-39z"/>
+  </g>
+  <g fill="#dbeafe" opacity=".78">
+    <path d="M91 170c14-20 36-26 57-18 20-30 58-26 73 0 19-4 37 4 47 19H91z"/>
+    <path d="M456 106c11-15 28-19 43-12 14-22 42-19 53 0 14-3 27 3 34 12H456z"/>
+  </g>
+  <path d="M0 416 174 253l106 99 167-213 179 231 154-174 130 151 126-102 164 161v294H0Z" fill="url(#demo-mountain-a)"/>
+  <path d="m447 139 63 82-48-17-33 19zM780 196l51 65-42-14-26 16zM1036 244l42 48-36-8-22 13z" fill="#f8fafc" opacity=".92"/>
+  <path d="M0 440 202 326l154 103 181-177 181 183 150-120 145 120 187-144v289H0Z" fill="url(#demo-mountain-b)"/>
+  <path d="M0 490c148-35 231-20 347 2s196 12 316-10 237-13 341 7 151 17 196 8v203H0Z" fill="url(#demo-lake)"/>
+  <path d="M0 514c145-26 248-12 362 7m75 11c124 15 215-22 332-18m106 14c113-7 190 6 325 23" fill="none" stroke="#ccfbf1" stroke-width="9" stroke-linecap="round" opacity=".62"/>
+  <path d="M80 572c124-20 206-11 294 2m276 2c107-15 179-10 256 6m77 17c67-7 120-2 176 9" fill="none" stroke="#a5f3fc" stroke-width="6" stroke-linecap="round" opacity=".72"/>
+  <path d="M0 632c178-22 308-7 456 12m181-2c128-19 242-12 375 7" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" opacity=".72"/>
+  <g fill="#064e3b" opacity=".9">
+    <path d="m86 420 24-74 24 74h-15v25h-18v-25zM143 432l20-61 20 61h-12v20h-16v-20zM1082 422l25-78 25 78h-15v25h-19v-25zM1130 440l19-58 19 58h-11v19h-16v-19z"/>
+  </g>
+  <g fill="#fde68a" opacity=".9"><circle cx="270" cy="477" r="5"/><circle cx="295" cy="482" r="3"/><circle cx="934" cy="469" r="4"/><circle cx="958" cy="477" r="3"/></g>
+</svg>`;
+const HEADER_PHOTO_DEMO_DATA_URL = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(HEADER_PHOTO_DEMO_SVG);
+const HEADER_LANDSCAPE_SCENES = {
+  alpine: {
+    far: "M0 405 112 318 207 356 348 148 469 299 572 222 711 371 845 172 970 318 1084 235 1200 339V700H0Z",
+    middle: "M0 437 160 341 289 421 433 302 566 410 729 285 878 422 1031 316 1200 420V700H0Z",
+    foreground: "M0 535 169 474 300 521 432 453 577 520 716 451 876 527 1038 460 1200 520V700H0Z",
+    water: "M0 520c180-26 281 20 428 0s246-43 391-5 245 28 381-10v195H0Z",
+    snow: "M286 242l62-94 57 78-42-17-24 23-22-17zM785 252l60-80 51 84-41-22-23 23-18-15z"
+  },
+  coast: {
+    far: "M0 329 138 284 254 310 355 254 488 289 590 238 706 288 824 253 935 300 1055 251 1200 281V700H0Z",
+    middle: "M0 407 120 359 238 391 317 332 430 373 526 315 625 357 751 310 870 376 982 330 1095 370 1200 335V700H0Z",
+    foreground: "M0 500 93 465 186 476 274 445 361 476 453 440 551 474 643 439 735 477 833 442 923 478 1015 441 1111 479 1200 453V700H0Z",
+    water: "M0 448c155 12 231-9 370 4s257 25 391 6 267-11 439 2v240H0Z",
+    snow: ""
+  },
+  desert: {
+    far: "M0 397c142-105 239-93 363-9s183 86 302 2 213-124 337-60 133 91 198 61v309H0Z",
+    middle: "M0 452c172-60 262-28 389 34s215 31 347-32 283-64 464 11v235H0Z",
+    foreground: "M0 530c146-53 258-30 409 22s250 62 394 6 247-50 397-3v145H0Z",
+    water: "M0 530c146-53 258-30 409 22s250 62 394 6 247-50 397-3v145H0Z",
+    snow: ""
+  },
+  forest: {
+    far: "M0 371 121 300 252 348 371 263 489 326 622 245 749 328 861 270 987 334 1106 278 1200 326V700H0Z",
+    middle: "M0 436 119 380 247 430 363 354 493 424 626 346 754 425 864 364 987 429 1109 365 1200 411V700H0Z",
+    foreground: "M0 490 150 451 264 502 394 448 518 505 650 444 771 506 906 447 1030 500 1140 450 1200 472V700H0Z",
+    water: "M0 530c176-54 272 33 405 6s175-88 302-38 219 84 346 33 86-24 147-21v190H0Z",
+    snow: ""
+  },
+  fjord: {
+    far: "M0 391 150 301 270 346 393 175 510 298 618 225 741 362 861 144 983 301 1087 206 1200 328V700H0Z",
+    middle: "M0 446 151 360 282 407 404 290 526 411 653 316 777 418 901 304 1022 407 1119 339 1200 394V700H0Z",
+    foreground: "M0 505 140 451 280 500 425 430 552 493 685 433 817 496 959 430 1084 492 1200 455V700H0Z",
+    water: "M0 486c134 15 266-10 386 10s228 36 357 9 271-14 457 3v192H0Z",
+    snow: "M329 269l64-94 64 92-47-19-20 21-26-18zM796 228l65-84 53 89-39-21-26 23-18-16z"
+  }
+};
+const HEADER_LANDSCAPE_GALLERY = [
+  { id: "metal-alpine", label: "רכס אלפיני — כסף וכחול", style: "metal", scene: "alpine", sky: ["#071426", "#173c59"], far: "#173d56", middle: "#12616b", foreground: "#0d293c", water: "#071d32", accent: "#b8ecf1", sun: "#f8d889" },
+  { id: "metal-coast", label: "חוף — טורקיז וכרום", style: "metal", scene: "coast", sky: ["#08172a", "#164f60"], far: "#12394a", middle: "#0d5962", foreground: "#082c3c", water: "#06263d", accent: "#a7f3e5", sun: "#e9c889" },
+  { id: "metal-desert", label: "דיונות — זהב וגרפיט", style: "metal", scene: "desert", sky: ["#17172b", "#593d43"], far: "#58413d", middle: "#9b6845", foreground: "#613d3b", water: "#35283a", accent: "#f7d58a", sun: "#ffe6a1" },
+  { id: "metal-forest", label: "יער — נחושת וירקן", style: "metal", scene: "forest", sky: ["#081b20", "#174c4a"], far: "#17413c", middle: "#176554", foreground: "#103d36", water: "#092d35", accent: "#a8f0cf", sun: "#e4c990" },
+  { id: "metal-fjord", label: "פיורד — כסף וספיר", style: "metal", scene: "fjord", sky: ["#09172c", "#1a4260"], far: "#183b58", middle: "#1a6875", foreground: "#10384b", water: "#071f39", accent: "#c5eaff", sun: "#f1d59d" },
+  { id: "real-alpine", label: "אגם אלפיני באור בוקר", style: "real", scene: "alpine", sky: ["#38a9dc", "#f7c991"], far: "#779daf", middle: "#4b786d", foreground: "#183f3b", water: "#168a9d", accent: "#d8f6f5", sun: "#fff2bd" },
+  { id: "real-coast", label: "מפרץ טורקיז ומצוקים", style: "real", scene: "coast", sky: ["#32b6e8", "#f8d39b"], far: "#b8795b", middle: "#755347", foreground: "#d49a62", water: "#087f9d", accent: "#e6ffff", sun: "#fff0bc" },
+  { id: "real-desert", label: "מדבר בשעת זהב", style: "real", scene: "desert", sky: ["#e9754d", "#ffd38a"], far: "#9a5542", middle: "#c77a46", foreground: "#854632", water: "#aa633c", accent: "#ffe3ad", sun: "#fff0b0" },
+  { id: "real-forest", label: "נהר ביער ירוק", style: "real", scene: "forest", sky: ["#47a9bd", "#efd39a"], far: "#577665", middle: "#32624b", foreground: "#173e32", water: "#148a92", accent: "#d4fff0", sun: "#fff1bd" },
+  { id: "real-fjord", label: "פיורד עם פסגות מושלגות", style: "real", scene: "fjord", sky: ["#55b6e2", "#f4d6aa"], far: "#8aa9ba", middle: "#496b73", foreground: "#234c56", water: "#1b91a5", accent: "#e6fbff", sun: "#fff2c5" }
+];
+function createHeaderLandscapeDataUrl(landscape) {
+  const scene = HEADER_LANDSCAPE_SCENES[landscape.scene];
+  const id = landscape.id;
+  const skyTop = landscape.sky[0];
+  const skyBottom = landscape.sky[1];
+  const clouds = landscape.style === "real"
+    ? `<g fill="#fff" opacity=".58"><path d="M75 143c0-23 19-40 42-38 13-34 61-35 77-3 27-4 49 14 48 40 27 3 35 37 10 51H99c-25-7-34-33-24-50z"/><path d="M820 111c0-17 14-30 31-29 10-25 46-26 58-2 20-3 36 10 36 30 20 2 27 28 8 39H838c-19-5-25-25-18-38z"/></g>`
+    : "";
+  const trees = landscape.style === "real" && ["alpine", "forest", "fjord"].includes(landscape.scene)
+    ? `<g fill="#102f33" opacity=".82"><path d="m80 511 27-93 27 93h-17v32h-20v-32zM136 523l22-75 22 75h-14v27h-16v-27zM1051 514l29-98 29 98h-18v34h-21v-34zM1112 528l21-72 21 72h-13v27h-16v-27zM235 526l19-65 19 65h-12v24h-14v-24zM935 522l20-68 20 68h-12v24h-16v-24z"/></g>`
+    : "";
+  const realisticDetails = landscape.style !== "real" ? "" : ({
+    alpine: `<g fill="none" stroke="#effcff" stroke-linecap="round" opacity=".62"><path d="M300 226l47-72 39 52m398 56 50-67 34 55" stroke-width="5"/><path d="M86 575c125-13 218-2 302 12m366 0c115-17 203-9 331 13" stroke="#baf5f3" stroke-width="4"/></g>`,
+    coast: `<g fill="none" stroke-linecap="round"><path d="M0 380c82-23 142-18 210 9m-80 31c73-17 120-15 177 5" stroke="#f5c780" stroke-width="7" opacity=".62"/><path d="M505 493c110-12 168 5 248 18m76-10c90-15 161-7 231 7M567 544c70-9 126 2 190 11" stroke="#cffafe" stroke-width="5" opacity=".58"/></g>`,
+    desert: `<g fill="none" stroke="#ffdda0" stroke-linecap="round" opacity=".55"><path d="M76 457c161-73 260-23 373 26m315-37c132-60 247-50 348-10" stroke-width="7"/><path d="M174 515c111-25 202 20 293 45m280-63c125-40 232-35 340-3" stroke-width="4"/></g><g fill="#573b32"><path d="M1000 492h12v-44l-18-15 7-8 11 9v-29h11v40l15-14 7 8-22 20v33h12v10h-35zM105 524h9v-32l-14-12 6-7 8 7v-22h9v31l12-11 6 7-18 16v23h10v8h-28z"/></g>`,
+    forest: `<g fill="none" stroke-linecap="round" opacity=".58"><path d="M0 459c109-23 186-6 270 16m654-9c99-20 177-12 276 14" stroke="#b7e7b5" stroke-width="6"/><path d="M430 594c87-17 139-11 202 7m-93 27c49-8 82-6 123 5" stroke="#d7ffec" stroke-width="5"/></g><g fill="#0b302b" opacity=".84"><path d="M314 500h8v-45l-20-15 5-7 15 11v-34h9v48l18-16 5 7-23 21v30h10v8h-27zM852 494h8v-44l-18-14 5-7 13 10v-31h9v45l17-15 5 7-22 19v30h10v8h-27z"/></g>`,
+    fjord: `<g fill="none" stroke-linecap="round" opacity=".68"><path d="M387 196l31 54m389-27 39 62" stroke="#f4fdff" stroke-width="6"/><path d="M414 370c-8 46 12 70 3 111m-16-77 16 15 14-22m374-64c-10 42 13 64 3 103m-17-69 17 17 14-23" stroke="#d6fbff" stroke-width="5"/><path d="M70 557c138-13 239 12 342 24m403-13c117-20 211-4 320 12" stroke="#b9f4f7" stroke-width="5"/></g>`
+  })[landscape.scene] || "";
+  const metallicLines = landscape.style === "metal"
+    ? `<g fill="none" stroke="url(#${id}-metal)" stroke-width="2.4" opacity=".92">
+      <path d="${scene.far}" stroke-width="3"/><path d="${scene.middle}"/><path d="${scene.foreground}"/>
+      <path d="M40 435c190-74 299-60 450-8s300 75 662-22M0 500c230-42 374-18 522 24s375 37 678-24M105 578c221-31 390-7 543 20s326 13 472-18"/>
+      <path d="M0 612 400 472M150 700 505 486M1200 600 817 468M1050 700 750 484" opacity=".48"/>
+      <path d="M225 175c78 35 121 68 158 111m410-89c54 42 95 78 132 122" opacity=".54"/>
+    </g><g fill="${landscape.accent}" opacity=".95"><circle cx="181" cy="353" r="3"/><circle cx="1018" cy="381" r="3"/><circle cx="625" cy="464" r="2.5"/><circle cx="338" cy="575" r="2.5"/><circle cx="890" cy="548" r="2.5"/></g>`
+    : `<g fill="none" stroke="${landscape.accent}" stroke-width="5" stroke-linecap="round" opacity=".43">
+      <path d="M80 565c145-22 237-8 353 10m91-1c130 15 212-18 331-14m90 15c87-5 143 1 199 13"/>
+      <path d="M153 602c94-13 147-7 230 9m441-6c102-14 173-9 247 7"/>
+    </g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">
+    <defs>
+      <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="${skyTop}"/><stop offset="1" stop-color="${skyBottom}"/></linearGradient>
+      <linearGradient id="${id}-far" x2=".7" y2="1"><stop stop-color="${landscape.far}"/><stop offset="1" stop-color="${landscape.middle}"/></linearGradient>
+      <linearGradient id="${id}-middle" x2=".6" y2="1"><stop stop-color="${landscape.middle}"/><stop offset="1" stop-color="${landscape.foreground}"/></linearGradient>
+      <linearGradient id="${id}-front" x2="0" y2="1"><stop stop-color="${landscape.foreground}"/><stop offset="1" stop-color="${landscape.water}"/></linearGradient>
+      <linearGradient id="${id}-water" x2="0" y2="1"><stop stop-color="${landscape.water}"/><stop offset="1" stop-color="${landscape.foreground}"/></linearGradient>
+      <linearGradient id="${id}-metal" x2="1" y2="0"><stop stop-color="${landscape.accent}" stop-opacity=".2"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="${landscape.accent}" stop-opacity=".32"/></linearGradient>
+      <radialGradient id="${id}-sun"><stop stop-color="${landscape.sun}" stop-opacity=".92"/><stop offset=".52" stop-color="${landscape.sun}" stop-opacity=".42"/><stop offset="1" stop-color="${landscape.sun}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#${id}-sky)"/>
+    <circle cx="890" cy="175" r="190" fill="url(#${id}-sun)"/><circle cx="890" cy="175" r="48" fill="${landscape.sun}" opacity=".88"/>
+    ${clouds}
+    <path d="${scene.far}" fill="url(#${id}-far)"/>
+    ${scene.snow ? `<path d="${scene.snow}" fill="${landscape.style === "real" ? "#f2fbff" : landscape.accent}" opacity=".9"/>` : ""}
+    <path d="${scene.middle}" fill="url(#${id}-middle)"/>
+    <path d="${scene.water}" fill="url(#${id}-water)" opacity="${landscape.scene === "desert" ? ".48" : ".96"}"/>
+    <path d="${scene.foreground}" fill="url(#${id}-front)" opacity=".86"/>
+    ${trees}
+    ${realisticDetails}
+    ${metallicLines}
+    ${landscape.style === "real" ? `<g fill="#fff" opacity=".22"><path d="M0 482c180-35 292 21 435 1s244-39 388-3 246 27 377-7v30c-131 34-254-3-377-25s-257 13-388 31-255-39-435-1z"/><path d="M0 542c190-31 312 19 451 2s252-28 386-4 242 26 363-2v12c-133 24-246-1-365-18s-237 12-384 24S188 535 0 554z"/></g>` : ""}
+    <rect width="1200" height="700" fill="none" stroke="${landscape.accent}" stroke-opacity="${landscape.style === "metal" ? ".34" : ".08"}" stroke-width="3"/>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+const HEADER_LANDSCAPE_DATA_URLS = HEADER_LANDSCAPE_GALLERY.reduce((result, item) => {
+  result[item.id] = createHeaderLandscapeDataUrl(item);
+  return result;
+}, {});
+const HEADER_BANNER_STYLES = {
+  cars: ["🚗", "🚗", "🚗"],
+  kites: ["🪁", "🪁", "🪁"],
+  metallic: ["🤖", "🤖", "🤖"],
+  rockets: ["🚀", "🚀", "🚀"],
+  sailboats: ["⛵", "⛵", "⛵"]
+};
+let headerPhotoDemoPreview = false;
 let clientCtx = { code: db.activeBizId + "-001", plate: "", receipt: "", phone: "", partnerIdx: 0 };
 function cur() { return db.businesses[db.activeBizId] || db.businesses[Object.keys(db.businesses)[0]]; }
+function normalizeHeaderGalleryId(value) {
+  const id = String(value || "");
+  return Object.prototype.hasOwnProperty.call(HEADER_LANDSCAPE_DATA_URLS, id) ? id : "";
+}
+function getSavedHeaderBackgroundDataUrl(biz) {
+  const value = String(biz && biz.headerBgDataUrl || "");
+  if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)) return value;
+  const galleryId = normalizeHeaderGalleryId(biz && biz.headerBgGalleryId);
+  return galleryId ? HEADER_LANDSCAPE_DATA_URLS[galleryId] : "";
+}
+function applyHeaderPhotoPreview(biz) {
+  const hero = document.getElementById("cGeoHero");
+  if (!hero) return;
+  const photo = headerPhotoDemoPreview ? HEADER_PHOTO_DEMO_DATA_URL : getSavedHeaderBackgroundDataUrl(biz);
+  hero.classList.toggle("has-header-photo", !!photo);
+  if (photo) hero.style.backgroundImage = `url("${photo}")`;
+  else hero.style.removeProperty("background-image");
+}
+function updateHeaderPhotoControls() {
+  const photo = getSavedHeaderBackgroundDataUrl(cur());
+  const storedValue = String(cur().headerBgDataUrl || "");
+  const galleryId = normalizeHeaderGalleryId(cur().headerBgGalleryId);
+  const clearButton = document.getElementById("edHeaderPhotoClear");
+  const gallerySelect = document.getElementById("edHeaderGallery");
+  const status = document.getElementById("edHeaderPhotoStatus");
+  const demoToggle = document.getElementById("edHeaderDemoToggle");
+  const demoNote = document.getElementById("edHeaderPhotoDemoNote");
+  if (clearButton) clearButton.disabled = !photo;
+  if (gallerySelect) gallerySelect.value = galleryId;
+  if (status) status.textContent = storedValue && !photo
+    ? "תמונת הרקע השמורה אינה תקינה; הכותרת תוצג בכחול."
+    : galleryId ? `נבחר נוף מובנה: ${HEADER_LANDSCAPE_GALLERY.find(item => item.id === galleryId).label}.`
+    : photo ? "תמונת רקע אישית מוכנה לשמירה." : "לא נבחר רקע — הכותרת נשארת בכחול.";
+  if (demoToggle) demoToggle.checked = headerPhotoDemoPreview;
+  if (demoNote) demoNote.style.display = headerPhotoDemoPreview ? "block" : "none";
+}
+function setHeaderPhotoDemoPreview(enabled) {
+  headerPhotoDemoPreview = !!enabled;
+  updateHeaderPhotoControls();
+  applyHeaderPhotoPreview(cur());
+}
+function clearHeaderPhoto() {
+  cur().headerBgDataUrl = "";
+  cur().headerBgGalleryId = "";
+  headerPhotoDemoPreview = false;
+  updateHeaderPhotoControls();
+  applyHeaderPhotoPreview(cur());
+}
+function setHeaderGallerySelection(value) {
+  cur().headerBgGalleryId = normalizeHeaderGalleryId(value);
+  cur().headerBgDataUrl = "";
+  headerPhotoDemoPreview = false;
+  updateHeaderPhotoControls();
+  applyHeaderPhotoPreview(cur());
+}
+function normalizedBannerStyle(value) {
+  const style = String(value || "");
+  return Object.prototype.hasOwnProperty.call(HEADER_BANNER_STYLES, style) ? style : "cars";
+}
+function normalizedBannerTravel(value) {
+  const number = Number(value);
+  const clamped = Number.isFinite(number) ? Math.max(15, Math.min(75, number)) : 65;
+  return Math.round(clamped / 5) * 5;
+}
+function normalizedBannerDuration(value) {
+  const number = Number(value);
+  const clamped = Number.isFinite(number) ? Math.max(.8, Math.min(3, number)) : 1.15;
+  return Math.round(clamped * 10) / 10;
+}
+function applyBannerCustomization(biz) {
+  const banner = document.getElementById("cRoadBanner");
+  if (!banner) return;
+  const style = normalizedBannerStyle(biz && biz.bannerElementStyle);
+  const travel = normalizedBannerTravel(biz && biz.bannerTravelPercent);
+  const duration = normalizedBannerDuration(biz && biz.bannerDurationSeconds);
+  banner.dataset.elementStyle = style;
+  banner.style.setProperty("--banner-travel-distance", `${travel}%`);
+  banner.style.setProperty("--banner-duration", `${duration}s`);
+  banner.querySelectorAll(".banner-runner").forEach((runner, index) => {
+    runner.textContent = HEADER_BANNER_STYLES[style][index] || HEADER_BANNER_STYLES[style][0];
+  });
+}
+function previewBannerCustomization() {
+  const biz = cur();
+  const style = document.getElementById("edBannerElementStyle");
+  const travel = document.getElementById("edBannerTravelRange");
+  const duration = document.getElementById("edBannerDurationRange");
+  biz.bannerElementStyle = normalizedBannerStyle(style && style.value);
+  biz.bannerTravelPercent = normalizedBannerTravel(travel && travel.value);
+  biz.bannerDurationSeconds = normalizedBannerDuration(duration && duration.value);
+  const travelValue = document.getElementById("edBannerTravelValue");
+  const durationValue = document.getElementById("edBannerDurationValue");
+  if (travelValue) travelValue.textContent = `${biz.bannerTravelPercent}%`;
+  if (durationValue) durationValue.textContent = `${biz.bannerDurationSeconds.toFixed(1)} שנ׳`;
+  applyBannerCustomization(biz);
+}
+function commitBannerCustomization() {
+  previewBannerCustomization();
+  save();
+}
+function syncBannerCustomizationControls(biz) {
+  const style = document.getElementById("edBannerElementStyle");
+  const travel = document.getElementById("edBannerTravelRange");
+  const duration = document.getElementById("edBannerDurationRange");
+  const selectedStyle = normalizedBannerStyle(biz && biz.bannerElementStyle);
+  const selectedTravel = normalizedBannerTravel(biz && biz.bannerTravelPercent);
+  const selectedDuration = normalizedBannerDuration(biz && biz.bannerDurationSeconds);
+  if (style) style.value = selectedStyle;
+  if (travel) travel.value = String(selectedTravel);
+  if (duration) duration.value = selectedDuration.toFixed(1);
+  if (biz) {
+    biz.bannerElementStyle = selectedStyle;
+    biz.bannerTravelPercent = selectedTravel;
+    biz.bannerDurationSeconds = selectedDuration;
+  }
+  const travelValue = document.getElementById("edBannerTravelValue");
+  const durationValue = document.getElementById("edBannerDurationValue");
+  if (travelValue) travelValue.textContent = `${selectedTravel}%`;
+  if (durationValue) durationValue.textContent = `${selectedDuration.toFixed(1)} שנ׳`;
+  applyBannerCustomization(biz);
+}
+async function loadHeaderPhotoFile(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\/(?:jpeg|png|webp|gif)$/i.test(file.type) || file.size > 15 * 1024 * 1024) {
+    input.value = "";
+    alert(file.size > 15 * 1024 * 1024
+      ? "התמונה גדולה מדי. יש לבחור תמונה בגודל של עד 15MB."
+      : "יש לבחור תמונת JPG, PNG, WebP או GIF.");
+    return;
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("header_photo_decode_failed"));
+      image.src = objectUrl;
+    });
+    if (!image.naturalWidth || !image.naturalHeight) throw new Error("header_photo_dimensions_missing");
+    const scale = Math.min(1, 800 / image.naturalWidth, 600 / image.naturalHeight);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("header_photo_canvas_unavailable");
+    context.fillStyle = "#0a1d3d";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const compressed = canvas.toDataURL("image/jpeg", 0.78);
+    if (!/^data:image\/jpeg;base64,/i.test(compressed) || compressed.length > 1400000) {
+      throw new Error("header_photo_compression_failed");
+    }
+    cur().headerBgDataUrl = compressed;
+    cur().headerBgGalleryId = "";
+    headerPhotoDemoPreview = false;
+    updateHeaderPhotoControls();
+    applyHeaderPhotoPreview(cur());
+  } catch (error) {
+    console.error("header photo processing failed", error);
+    alert("לא ניתן לעבד את התמונה. נא לבחור תמונת JPG, PNG או WebP תקינה.");
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+    input.value = "";
+  }
+}
 function activePartner() { const c = cur(); return (c && c.partners && (c.partners[c.activePartnerIdx] || c.partners[0])) || { id:"*P20001", name:"", offer:"", discount:"", approved:true, phone:"", query:"" }; }
 function isManager() { return db.role === "manager" && !db.isEmployeeDevice; }
 
@@ -3190,6 +3857,7 @@ function mapAppBizToCanonical(b) {
     smsReceipt: b.smsReceipt || "",
     partners: (b.partners || []).map(p => ({
       id: p.id || "", name: p.name || "", offer: p.offer || "",
+      includeGiftBenefit: typeof p.includeGiftBenefit === "boolean" ? p.includeGiftBenefit : !!String(p.offer || "").trim(),
       discount: p.discount || "", approved: p.approved !== false,
       phone: p.phone || "", query: p.query || p.name || ""
     }))
@@ -3284,7 +3952,6 @@ function applyMasterBusToApp(payload) {
     if (payload.global.connMode && payload.global.connMode !== connGemState.mode) {
       connGemState.mode = payload.global.connMode;
       saveConnGemState(); syncConnModeUI();
-      if (isRealOnlineMode()) loadOnlineFontOnce();
     }
     if (typeof payload.global.gemApiKey === "string" && payload.global.gemApiKey !== connGemState.apiKey) {
       connGemState.apiKey = payload.global.gemApiKey; saveConnGemState();
@@ -3321,15 +3988,24 @@ function applyMasterBusToApp(payload) {
       if (!mb || !mb.id) return;
       const existing = db.businesses[mb.id];
       const normPartners = Array.isArray(mb.partners) && mb.partners.length
-        ? mb.partners.map((p, idx) => ({
-            id: p.id || ("*P2000" + (idx + 1)),
-            name: p.name || "",
-            offer: p.offer || "הטבת VIP בהצגת קוד",
-            discount: p.discount || "VIP",
-            approved: p.approved !== false,
-            phone: p.phone || "",
-            query: p.query || p.name || ""
-          }))
+        ? mb.partners.map((p, idx) => {
+            const id = p.id || ("*P2000" + (idx + 1));
+            const offer = typeof p.offer === "string" ? p.offer : "הטבת VIP בהצגת קוד";
+            const localPartner = existing && (existing.partners || []).find(local => local.id === id);
+            const fallbackGiftEnabled = localPartner && typeof localPartner.includeGiftBenefit === "boolean"
+              ? localPartner.includeGiftBenefit
+              : !!offer.trim();
+            return {
+              id,
+              name: p.name || "",
+              offer,
+              includeGiftBenefit: typeof p.includeGiftBenefit === "boolean" ? p.includeGiftBenefit : fallbackGiftEnabled,
+              discount: p.discount || "VIP",
+              approved: p.approved !== false,
+              phone: p.phone || "",
+              query: p.query || p.name || ""
+            };
+          })
         : (existing ? existing.partners : JSON.parse(JSON.stringify(defTemplate.partners)));
 
       if (existing) {
@@ -3419,6 +4095,7 @@ function syncNavControls() {
 function applyNavState(st) {
   if (!st) return;
   const id = st.view || "screenHome";
+  if (id !== "clientOverlay") clearRoadBannerReplay();
   const screens = ["screenHome","screenScan","screenReceiptCam","screenKeypad","screenTrial30","screenTrial30Send"];
   const ovs = ["sendOverlay","editorSheet","histSheet","helpSheet","trafficSheet","reportSheet","clientOverlay"];
   if (screens.includes(id)) {
@@ -4023,10 +4700,10 @@ function buildProReceiptUrl(c, ap, recRaw, plate, code, cleanPhone) {
   if (!defBiz || c.bizSub !== defBiz.bizSub) delta.s = c.bizSub;
   if (!defBiz || c.bizQuery !== defBiz.bizQuery) delta.q = c.bizQuery;
   if (!defBiz || c.warrantyTxt !== defBiz.warrantyTxt) delta.w = c.warrantyTxt;
-  if (ap && (!defPartner || ap.name !== defPartner.name || ap.offer !== defPartner.offer || ap.phone !== defPartner.phone || ap.query !== defPartner.query)) {
-    delta.pt = [ap.name||"", ap.offer||"", ap.phone||"", ap.query||""];
+  if (ap && (!defPartner || ap.name !== defPartner.name || ap.offer !== defPartner.offer || ap.phone !== defPartner.phone || ap.query !== defPartner.query || hasPartnerGiftBenefit(ap) !== hasPartnerGiftBenefit(defPartner))) {
+    delta.pt = [ap.name||"", ap.offer||"", ap.phone||"", ap.query||"", hasPartnerGiftBenefit(ap)];
   }
-  if (db.clearing && db.clearing.enabled && db.clearing.paymentUrl) delta.pay = db.clearing.paymentUrl;
+  if (LYNX_FEATURE_FLAGS.isEnabled("payments") && db.clearing && db.clearing.enabled && db.clearing.paymentUrl) delta.pay = db.clearing.paymentUrl;
   if (db.viewPolicy && db.viewPolicy !== "no_copy") delta.vp = db.viewPolicy;
 
   if (Object.keys(delta).length > 0) {
@@ -4095,6 +4772,7 @@ function renderSendOverlayFromState(overrideUrl) {
       ${type!=="start" ? `<button type="button" class="t-btn" style="justify-content:center;padding:9px 6px;" onclick="manualShortenPrepared()"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-bolt"/></svg> קצר</button>` : `<button type="button" class="t-btn" style="justify-content:center;padding:9px 6px;" onclick="nativeSharePrepared()"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-share"/></svg> שתף</button>`}
       <button type="button" class="t-btn" style="justify-content:center;padding:9px 6px;" onclick="nativeSharePrepared()"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-share"/></svg> שיתוף</button>
     </div>
+    ${type!=="start" ? `<button type="button" class="big-action btn-blue" onclick="shareOfflineCustomerReceipt()"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-share"/></svg> שתף קבלה לשימוש אופליין</button>` : ""}
     ${type!=="start"?`<button type="button" class="big-action btn-amber" onclick="openClientPage()"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-eye"/></svg> אמת דף קבלה ללקוח</button>`:""}
   `;
 
@@ -4445,11 +5123,24 @@ async function onQrPhotoCapture(inp) {
 }
 function flipCamera(w) { facing = facing==="environment"?"user":"environment"; if (w==="qr") openQrScan(); else openReceiptCam(); }
 function confirmManualQr() { const v = document.getElementById("manualQr").value.trim(); if (v) confirmQrScan(v.toUpperCase()); }
+function validateQrCode(business, code) {
+  const exists = (business.history || []).some(record =>
+    record.type === "send" && String(record.code || "").trim() === code
+  );
+  if (!exists) {
+    return { valid: false, status: "not_found", message: "הקוד אינו קיים במערכת. אנא בדוק שוב את המספר." };
+  }
+  if ((business.redeemed || []).includes(code)) {
+    return { valid: false, status: "already_used", message: "הקוד כבר מומש בעבר. לא ניתן להשתמש באותו קוד יותר מפעם אחת." };
+  }
+  return { valid: true, status: "active", message: "" };
+}
 function confirmQrScan(raw) {
   stopCameras();
   const c = cur(), ap = activePartner(), code = String(raw).split("|")[0].trim();
   c.redeemed = c.redeemed || [];
-  if (c.redeemed.includes(code)) { alert("עצור! הקוד " + code + " כבר מומש בעבר."); return; }
+  const validation = validateQrCode(c, code);
+  if (!validation.valid) { alert(validation.message); return; }
   c.redeemed.push(code);
   const ev = { type: "scan", sysId: c.sysId, partnerName: ap ? ap.name : "", code, info: "אומת • " + (ap ? ap.name : ""), chrono: nowFullChrono(), ts: Date.now() };
   c.history.unshift(ev); save(); renderTop();
@@ -4548,6 +5239,12 @@ function openEditor(tab) {
   document.getElementById("edBizPhone").value = c.bizPhone;
   document.getElementById("edBizSub").value = c.bizSub;
   document.getElementById("edWarranty").value = c.warrantyTxt || "";
+  const headerPhotoInput = document.getElementById("edHeaderPhotoFile");
+  if (headerPhotoInput) headerPhotoInput.value = "";
+  headerPhotoDemoPreview = false;
+  updateHeaderPhotoControls();
+  applyHeaderPhotoPreview(c);
+  syncBannerCustomizationControls(c);
   document.getElementById("edBizQuery").value = c.bizQuery;
   document.getElementById("edUnitPrice").value = c.unitPrice || 50;
   document.getElementById("edPayUrl").value = db.clearing.paymentUrl || "";
@@ -4599,18 +5296,99 @@ function stepEdTab(dir) {
   if (next >= 0 && next < ED_TAB_ORDER.length) switchEdTab(ED_TAB_ORDER[next]);
 }
 function renderPartnersEditor() {
-  document.getElementById("partnersEdList").innerHTML = cur().partners.map((p,i) => `
-    <div class="box-card">
-      <input class="in-field" value="${escapeHtml(p.name)}" placeholder="שם שותף" oninput="cur().partners[${i}].name=this.value">
-      <input class="in-field" value="${escapeHtml(p.offer)}" placeholder="תיאור הטבה" oninput="cur().partners[${i}].offer=this.value">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-        <input class="in-field" value="${escapeHtml(p.query)}" placeholder="יעד ניווט" oninput="cur().partners[${i}].query=this.value">
-        <input class="in-field" style="direction:ltr;" value="${escapeHtml(p.phone)}" placeholder="טלפון" oninput="cur().partners[${i}].phone=this.value">
-      </div>
-    </div>`).join("");
-  initUniversalFieldEyes(document.getElementById("partnersEdList"));
+  document.getElementById("partnersEdList").innerHTML = cur().partners.map((p,i) => {
+    if (!String(p.offer || "").trim()) p.includeGiftBenefit = false;
+    else if (typeof p.includeGiftBenefit !== "boolean") p.includeGiftBenefit = true;
+    const giftEnabled = hasPartnerGiftBenefit(p);
+    return `
+      <div class="box-card">
+        <input class="in-field partner-help-field" data-help-key="partnerName" value="${escapeHtml(p.name)}" placeholder="שם שותף" oninput="cur().partners[${i}].name=this.value">
+        <div class="gift-config${giftEnabled ? "" : " is-off"}">
+          <label class="gift-toggle-label"><input class="gift-toggle" type="checkbox" ${giftEnabled ? "checked" : ""} onchange="setPartnerGiftBenefit(${i},this)"><span>כלול הטבה / מתנה בתעודה</span></label>
+          <input class="in-field gift-input partner-help-field" data-help-key="partnerOffer" value="${escapeHtml(p.offer)}" placeholder="תיאור הטבה" oninput="updatePartnerGiftOffer(${i},this)">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <input class="in-field partner-help-field" data-help-key="partnerLocation" value="${escapeHtml(p.query)}" placeholder="סניף / מיקום / יעד ניווט" oninput="cur().partners[${i}].query=this.value">
+          <input class="in-field partner-help-field" data-help-key="partnerPhone" style="direction:ltr;" value="${escapeHtml(p.phone)}" placeholder="טלפון שותף" oninput="cur().partners[${i}].phone=this.value">
+        </div>
+      </div>`;
+  }).join("");
+  const container = document.getElementById("partnersEdList");
+  initUniversalFieldEyes(container);
+  bindPartnerFieldHelp(container);
 }
-function addNewPartner() { cur().partners.push({ id: "*P"+(20001+cur().partners.length), name: "שותף חדש", approved: true, phone: "", query: "", offer: "20% הנחה" }); renderPartnersEditor(); }
+function bindPartnerFieldHelp(container) {
+  container.querySelectorAll(".partner-help-field").forEach(field => {
+    const wrap = field.closest(".eye-field-wrap");
+    const key = field.dataset.helpKey;
+    if (!wrap || !FIELD_HELP[key] || wrap.querySelector(".partner-field-help")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "oled-i-btn oled-i-lg oled-i-pulse partner-field-help";
+    button.textContent = "i";
+    button.title = `הסבר: ${FIELD_HELP[key][0]}`;
+    button.setAttribute("aria-label", button.title);
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      showFieldHelp(key);
+    });
+    wrap.appendChild(button);
+  });
+}
+function hasPartnerGiftBenefit(partner) {
+  const hasOffer = !!String(partner && partner.offer || "").trim();
+  const enabled = partner && typeof partner.includeGiftBenefit === "boolean" ? partner.includeGiftBenefit : hasOffer;
+  return enabled && hasOffer;
+}
+function clearRoadBannerReplay() {
+  if (roadBannerReplayTimer !== null) clearTimeout(roadBannerReplayTimer);
+  roadBannerReplayTimer = null;
+  const banner = document.getElementById("cRoadBanner");
+  if (banner) banner.classList.remove("is-animating");
+}
+function runRoadBannerAnim() {
+  clearRoadBannerReplay();
+  const banner = document.getElementById("cRoadBanner");
+  if (!banner || document.documentElement.getAttribute("data-lx-motion") === "reduced") return;
+  const play = () => {
+    banner.classList.remove("is-animating");
+    void banner.offsetWidth;
+    banner.classList.add("is-animating");
+  };
+  play();
+  roadBannerReplayTimer = setTimeout(() => {
+    roadBannerReplayTimer = null;
+    if (!banner.isConnected || !banner.closest("#clientOverlay.show")) return;
+    if (document.documentElement.getAttribute("data-lx-motion") === "reduced") {
+      banner.classList.remove("is-animating");
+      return;
+    }
+    play();
+  }, ((Number.parseFloat(getComputedStyle(banner).getPropertyValue("--banner-duration")) || normalizedBannerDuration(cur().bannerDurationSeconds)) + 3.35) * 1000);
+}
+function setPartnerGiftBenefit(index, checkbox) {
+  const partner = cur().partners[index];
+  if (!partner) return;
+  partner.includeGiftBenefit = !!checkbox.checked && !!String(partner.offer || "").trim();
+  checkbox.checked = partner.includeGiftBenefit;
+  const config = checkbox.closest(".gift-config");
+  if (config) config.classList.toggle("is-off", !partner.includeGiftBenefit);
+  clearRoadBannerReplay();
+}
+function updatePartnerGiftOffer(index, input) {
+  const partner = cur().partners[index];
+  if (!partner) return;
+  partner.offer = input.value;
+  if (!String(partner.offer).trim()) partner.includeGiftBenefit = false;
+  const config = input.closest(".gift-config");
+  const checkbox = config && config.querySelector(".gift-toggle");
+  const giftEnabled = hasPartnerGiftBenefit(partner);
+  if (checkbox) checkbox.checked = giftEnabled;
+  if (config) config.classList.toggle("is-off", !giftEnabled);
+  clearRoadBannerReplay();
+}
+function addNewPartner() { cur().partners.push({ id: "*P"+(20001+cur().partners.length), name: "שותף חדש", approved: true, phone: "", query: "", offer: "20% הנחה", includeGiftBenefit: true }); renderPartnersEditor(); }
 function renderBlacklistEditor() {
   document.getElementById("blacklistView").innerHTML = !(db.blacklist||[]).length ? '<div style="font-size:11.5px;color:#94a3b8;">אין חסומים</div>'
     : db.blacklist.map(n => `<div class="hist-item"><span style="direction:ltr;">${n}</span><button class="t-btn" onclick="db.blacklist=db.blacklist.filter(x=>x!=='${n}');save();renderBlacklistEditor()">הסר</button></div>`).join("");
@@ -4624,6 +5402,11 @@ async function saveAllEdits() {
   c.warrantyTxt = document.getElementById("edWarranty").value.trim();
   c.bizQuery = document.getElementById("edBizQuery").value.trim() || c.bizName;
   c.unitPrice = Number(document.getElementById("edUnitPrice").value) || 50;
+  c.headerBgGalleryId = normalizeHeaderGalleryId(document.getElementById("edHeaderGallery").value);
+  if (c.headerBgGalleryId) c.headerBgDataUrl = "";
+  c.bannerElementStyle = normalizedBannerStyle(document.getElementById("edBannerElementStyle").value);
+  c.bannerTravelPercent = normalizedBannerTravel(document.getElementById("edBannerTravelRange").value);
+  c.bannerDurationSeconds = normalizedBannerDuration(document.getElementById("edBannerDurationRange").value);
   db.clearing.paymentUrl = document.getElementById("edPayUrl").value.trim();
   db.clearing.enabled = /^https?:\/\//i.test(db.clearing.paymentUrl);
   c.smsStart = document.getElementById("edSmsStart").value.trim() || c.smsStart;
@@ -4664,6 +5447,8 @@ async function saveAllEdits() {
   if (hasRecPh && !db.myTestPhone) db.myTestPhone = recPh;
   db.recoveryEmail = hasRecEm ? recEm : "";
   db.ownerEmail = hasRecEm ? recEm : "";
+  applyHeaderPhotoPreview(c);
+  applyBannerCustomization(c);
   save(); renderTop(); closeEditorClean();
 }
 function applySyncFromEd() {
@@ -4932,30 +5717,81 @@ function exportHistoryCsv() {
   const rows = [["תאריך","פעולה","קוד","פרטים"], ...(cur().history||[]).map(h=>[h.chrono,h.type,h.code,h.info])];
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"})); a.download="מערכת קבלות דיגיטליות - יומן.csv"; a.click();
 }
+function partnerOfferMarkup(value) {
+  const offer = String(value || "");
+  const tokenPattern = /\d+(?:[.,]\d+)?\s*%|חינם|הנחה/g;
+  let html = "";
+  let lastIndex = 0;
+  let match;
+  while ((match = tokenPattern.exec(offer)) !== null) {
+    html += escapeHtml(offer.slice(lastIndex, match.index));
+    html += `<span class="partner-offer-highlight">${escapeHtml(match[0])}</span>`;
+    lastIndex = match.index + match[0].length;
+  }
+  return html + escapeHtml(offer.slice(lastIndex));
+}
 function openClientPage(overrideObj) {
   const baseBiz = cur();
   const v = overrideObj || clientCtx.viewOverride || null;
   const biz = v ? Object.assign({}, baseBiz, v.biz || {}) : baseBiz;
   const p = (v && v.partner) ? v.partner : (baseBiz.partners[clientCtx.partnerIdx] || activePartner());
   const vp = (v && v.viewPolicy) ? v.viewPolicy : db.viewPolicy;
-  const payUrl = (v && typeof v.paymentUrl === "string") ? v.paymentUrl : (db.clearing && db.clearing.enabled ? db.clearing.paymentUrl : "");
-  const safePay = /^https?:\/\//i.test(payUrl || "") ? payUrl : "";
+  const hasGiftBenefit = hasPartnerGiftBenefit(p);
+  const hasReceiptReference = !!String(clientCtx.receipt || "").trim();
+  document.getElementById("clientOverlay").classList.toggle("customer-edge-to-edge", !!(v && v.customerView));
+  applyHeaderPhotoPreview(biz);
+  applyBannerCustomization(biz);
+  const hasPaymentOverride = !!(v && Object.prototype.hasOwnProperty.call(v, "paymentUrl"));
+  const payUrl = hasPaymentOverride ? v.paymentUrl : (db.clearing && db.clearing.paymentUrl);
+  const paymentEnabledForBusiness = hasPaymentOverride
+    ? typeof payUrl === "string" && !!payUrl.trim()
+    : !!(db.clearing && db.clearing.enabled === true);
+  let safePay = "";
+  try {
+    const parsedPayUrl = new URL(String(payUrl || "").trim());
+    if ((parsedPayUrl.protocol === "https:" || parsedPayUrl.protocol === "http:") && parsedPayUrl.hostname
+      && !parsedPayUrl.username && !parsedPayUrl.password) safePay = parsedPayUrl.href;
+  } catch (error) {}
+  const updatePaymentLink = () => {
+    const card = document.querySelector("#clientOverlay .geo-card");
+    const actionRows = card ? card.querySelectorAll(".c-btn-row") : [];
+    let payLink = document.getElementById("cShopPay");
+    const enabledPayUrl = paymentEnabledForBusiness && LYNX_FEATURE_FLAGS.isEnabled("payments") ? safePay : "";
+    if (!enabledPayUrl) {
+      if (payLink) payLink.remove();
+      return;
+    }
+    if (!payLink) {
+      if (actionRows.length < 2) throw new Error("customer_actions_missing");
+      payLink = document.createElement("a");
+      payLink.className = "c-pay show";
+      payLink.id = "cShopPay";
+      payLink.target = "_blank";
+      payLink.rel = "noopener noreferrer";
+      payLink.innerHTML = '<svg class="ri ri-md" aria-hidden="true"><use href="#ico-card"/></svg> לתשלום מאובטח';
+      actionRows[1].insertAdjacentElement("afterend", payLink);
+    }
+    payLink.href = enabledPayUrl;
+  };
+  updatePaymentLink();
+  LYNX_FEATURE_FLAGS.ready.then(updatePaymentLink);
 
   document.getElementById("clientOverlay").classList.toggle("no-copy", vp!=="open");
   document.getElementById("cHeadCode").textContent = clientCtx.code;
   document.getElementById("cShopName").textContent = biz.bizName;
   document.getElementById("cShopSub").textContent = biz.bizSub;
   document.getElementById("cWarrantyBox").textContent = biz.warrantyTxt;
+  document.getElementById("cGiftCard").classList.toggle("gift-card-disabled", !hasGiftBenefit);
   document.getElementById("cRecCard").classList.add("show");
   const recLabelEl = document.querySelector("#cRecCard strong");
-  if (recLabelEl) recLabelEl.textContent = clientCtx.receipt ? "קבלה דיגיטלית מאומתת" : "תעודת שירות ואחריות מאומתת";
+  if (recLabelEl) recLabelEl.textContent = "תעודת שירות ואחריות מאומתת";
   document.getElementById("cRecNum").textContent = clientCtx.receipt || clientCtx.code;
   document.getElementById("cPlateBox").style.display = clientCtx.plate ? "block" : "none";
   document.getElementById("cPlateBox").textContent = clientCtx.plate;
 
-  const shopQ = encodeURIComponent(biz.bizQuery || biz.bizName);
-  document.getElementById("cShopWaze").href = "https://waze.com/ul?q=" + shopQ + "&navigate=yes";
-  document.getElementById("cShopMaps").href = "https://www.google.com/maps/search/?api=1&query=" + shopQ;
+  const shopNavigation = buildCustomerNavigationUrls(biz, biz.bizQuery || biz.bizName);
+  document.getElementById("cShopWaze").href = shopNavigation.waze;
+  document.getElementById("cShopMaps").href = shopNavigation.maps;
   const shopDig = cleanDigits(biz.bizPhone);
   document.getElementById("cShopCall").href = "tel:" + shopDig;
   const shopWaEl = document.getElementById("cShopWa");
@@ -4963,23 +5799,348 @@ function openClientPage(overrideObj) {
     const waShop = toWhatsAppIntl(shopDig);
     shopWaEl.href = `https://wa.me/${waShop}?text=${encodeURIComponent("שלום " + biz.bizName + ", פונה בנוגע לקבלה " + (clientCtx.receipt || clientCtx.code))}`;
   }
-  document.getElementById("cShopPay").classList.toggle("show", !!safePay);
-  if (safePay) document.getElementById("cShopPay").href = safePay;
-
-  document.getElementById("cVipOffer").textContent = p ? p.offer : "";
+  document.getElementById("cVipOfferText").innerHTML = partnerOfferMarkup(p ? p.offer : "");
+  document.getElementById("cLine1").textContent = hasReceiptReference
+    ? "💨 ארזנו לכם את מספר האסמכתא"
+    : "💨 ארזנו לכם את הפרטים בנייד";
+  document.getElementById("cLine2").textContent = hasGiftBenefit
+    ? "💨 שמחנו לעמוד לרשותכם"
+    : "💨 שמחנו לתת לכם שירות";
+  document.getElementById("cLine3").textContent = hasGiftBenefit
+    ? "💨 צירפנו לכם גם הטבה אמיתית מאיתנו"
+    : "💨 נשמח לעמוד לרשותכם גם בהמשך";
   document.getElementById("cQrCodeTxt").textContent = clientCtx.code;
   document.getElementById("cQrPartnerLbl").textContent = p ? p.name : "";
   document.getElementById("cQrThumb").innerHTML = MiniQR.toSVG(`${clientCtx.code}|${p?p.id:"*P0"}|${biz.sysId}`, 84);
   if (p) {
-    const pq = encodeURIComponent(p.query || p.name);
-    document.getElementById("cPartWaze").href = "https://waze.com/ul?q=" + pq + "&navigate=yes";
-    document.getElementById("cPartMaps").href = "https://www.google.com/maps/search/?api=1&query=" + pq;
+    const partnerNavigation = buildCustomerNavigationUrls(p, p.query || p.name);
+    document.getElementById("cPartWaze").href = partnerNavigation.waze;
+    document.getElementById("cPartMaps").href = partnerNavigation.maps;
     document.getElementById("cPartCall").href = "tel:" + cleanDigits(p.phone);
   }
   if (liveClock) clearInterval(liveClock);
   document.getElementById("cLiveSecBadge").textContent = "LIVE " + new Date().toLocaleTimeString("he-IL", {hour12:false});
   liveClock = setInterval(() => { document.getElementById("cLiveSecBadge").textContent = "LIVE " + new Date().toLocaleTimeString("he-IL", {hour12:false}); }, 1000);
   pushView("clientOverlay");
+  const clientScroll = document.querySelector("#clientOverlay .client-scroll");
+  if (clientScroll) requestAnimationFrame(() => {
+    const scrollableDistance = clientScroll.scrollHeight - clientScroll.clientHeight;
+    clientScroll.scrollTop = Math.max(0, Math.min(scrollableDistance, Math.round(clientScroll.scrollHeight * 0.08)));
+  });
+  runRoadBannerAnim();
+}
+function buildCustomerNavigationUrls(place, address) {
+  const lat = Number(place && place.lat);
+  const lng = Number(place && place.lng);
+  const hasCoordinates = place && place.lat !== "" && place.lat != null && place.lng !== "" && place.lng != null
+    && Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+  const trimmedAddress = String(address || "").trim();
+  const encodedAddress = encodeURIComponent(trimmedAddress);
+  const destination = hasCoordinates ? `${lat},${lng}` : encodedAddress;
+  return {
+    waze: hasCoordinates
+      ? `https://waze.com/ul?ll=${destination}&navigate=yes`
+      : `https://waze.com/ul?q=${destination}&navigate=yes`,
+    maps: `https://www.google.com/maps/search/?api=1&query=${destination}`
+  };
+}
+function inlineReceiptComputedStyles(source, clone) {
+  const sourceNodes = [source].concat(Array.from(source.querySelectorAll("*")).filter(node =>
+    node.namespaceURI !== "http://www.w3.org/2000/svg" || node.localName === "svg"
+  ));
+  const cloneNodes = [clone].concat(Array.from(clone.querySelectorAll("*")).filter(node =>
+    node.namespaceURI !== "http://www.w3.org/2000/svg" || node.localName === "svg"
+  ));
+  sourceNodes.forEach((sourceNode, index) => {
+    const declarations = [];
+    const computed = getComputedStyle(sourceNode);
+    for (let i = 0; i < computed.length; i++) {
+      const property = computed[i];
+      declarations.push(`${property}:${computed.getPropertyValue(property)}`);
+    }
+    const existing = cloneNodes[index].getAttribute("style") || "";
+    cloneNodes[index].setAttribute("style", `${existing}${existing ? ";" : ""}${declarations.join(";")}`);
+  });
+}
+function buildOfflineCustomerReceiptHtml() {
+  const frame = document.querySelector("#clientOverlay .client-frame");
+  const screen = frame && frame.querySelector(".client-screen");
+  const overlay = document.getElementById("clientOverlay");
+  const iconSprite = document.querySelector("body > svg");
+  if (!frame || !screen || !overlay || !iconSprite) throw new Error("תצוגת הקבלה אינה זמינה");
+
+  const clone = screen.cloneNode(true);
+  inlineReceiptComputedStyles(screen, clone);
+  const exportBiz = clientCtx.viewOverride && clientCtx.viewOverride.biz
+    ? Object.assign({}, cur(), clientCtx.viewOverride.biz)
+    : cur();
+  const savedHeaderPhoto = getSavedHeaderBackgroundDataUrl(exportBiz);
+  const exportHero = clone.querySelector(".geo-hero");
+  if (exportHero) {
+    const defaultHeaderGradient = getComputedStyle(screen).getPropertyValue("--top-grad").trim()
+      || "linear-gradient(135deg, #0a1d3d 0%, #153a72 100%)";
+    exportHero.classList.toggle("has-header-photo", !!savedHeaderPhoto);
+    exportHero.style.backgroundImage = savedHeaderPhoto ? `url("${savedHeaderPhoto}")` : defaultHeaderGradient;
+    exportHero.style.backgroundSize = savedHeaderPhoto ? "cover" : "auto";
+    exportHero.style.backgroundPosition = savedHeaderPhoto ? "center" : "0% 0%";
+    exportHero.style.overflow = savedHeaderPhoto ? "hidden" : "visible";
+    exportHero.style.position = savedHeaderPhoto ? "relative" : "static";
+    exportHero.style.isolation = savedHeaderPhoto ? "isolate" : "auto";
+    if (!savedHeaderPhoto) {
+      clone.querySelectorAll("#cShopName, #cShopSub").forEach(text => {
+        text.style.removeProperty("text-shadow");
+        text.style.removeProperty("position");
+        text.style.removeProperty("z-index");
+      });
+      clone.querySelectorAll(".geo-hero > *").forEach(child => {
+        child.style.removeProperty("position");
+        child.style.removeProperty("z-index");
+      });
+      const road = clone.querySelector(".geo-hero .banner-road");
+      if (road) {
+        road.style.backgroundColor = "rgba(6,16,33,.42)";
+        road.style.backdropFilter = "none";
+        road.style.webkitBackdropFilter = "none";
+        road.style.border = "1.5px solid rgba(56,189,248,.48)";
+        road.style.boxShadow = "none";
+      }
+      clone.querySelectorAll(".geo-hero .exhaust-txt").forEach(text => text.style.removeProperty("text-shadow"));
+    }
+  }
+  clone.style.width = "100%";
+  clone.style.maxWidth = "none";
+  clone.style.flex = "none";
+  clone.style.height = "auto";
+  clone.style.minHeight = "100vh";
+  clone.style.border = "0";
+  clone.style.borderRadius = "0";
+  clone.style.boxShadow = "none";
+  clone.style.overflow = "visible";
+  const fullWidthSelectors = [".geo-hero", ".banner-road", ".lane", ".exhaust-txt", ".client-scroll", ".geo-card", ".rec-banner", ".partner-offer", ".qr-live-box", ".c-btn-row", ".c-pay"];
+  fullWidthSelectors.forEach(selector => clone.querySelectorAll(selector).forEach(node => {
+    node.style.width = "100%";
+    node.style.maxWidth = "none";
+  }));
+  const exportedRoadBanner = clone.querySelector(".banner-road");
+  if (exportedRoadBanner) {
+    exportedRoadBanner.classList.remove("is-animating");
+    const bannerStyle = normalizedBannerStyle(exportBiz.bannerElementStyle);
+    exportedRoadBanner.dataset.elementStyle = bannerStyle;
+    exportedRoadBanner.style.setProperty("--banner-travel-distance", `${normalizedBannerTravel(exportBiz.bannerTravelPercent)}%`);
+    exportedRoadBanner.style.setProperty("--banner-duration", `${normalizedBannerDuration(exportBiz.bannerDurationSeconds)}s`);
+    clone.querySelectorAll(".banner-runner").forEach((runner, index) => {
+      runner.textContent = HEADER_BANNER_STYLES[bannerStyle][index] || HEADER_BANNER_STYLES[bannerStyle][0];
+    });
+  }
+  const roadAnimationProperties = ["animation", "animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
+  clone.querySelectorAll(".partner-offer-icon").forEach(icon => {
+    roadAnimationProperties.forEach(property => icon.style.removeProperty(property));
+    icon.style.transform = "none";
+  });
+  clone.querySelectorAll(".banner-runner").forEach(runner => {
+    roadAnimationProperties.forEach(property => runner.style.removeProperty(property));
+    runner.style.right = "0";
+    runner.style.opacity = "1";
+    runner.style.transform = "none";
+  });
+  clone.querySelectorAll(".exhaust-txt").forEach(text => {
+    roadAnimationProperties.forEach(property => text.style.removeProperty(property));
+    text.style.opacity = "0";
+    text.style.transform = "translateX(16px)";
+  });
+  const hero = clone.querySelector(".geo-hero");
+  if (hero) {
+    hero.style.height = "auto";
+    hero.style.paddingTop = "max(12px, env(safe-area-inset-top, 0px))";
+  }
+  const scroll = clone.querySelector(".client-scroll");
+  if (scroll) {
+    scroll.style.flex = "none";
+    scroll.style.minHeight = "0";
+    scroll.style.height = "auto";
+    scroll.style.overflow = "visible";
+  }
+  clone.querySelectorAll(".c-btn-row").forEach(row => {
+    row.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+    Array.from(row.children).forEach(button => { button.style.width = "auto"; });
+  });
+
+  const pageBackground = getComputedStyle(screen).backgroundColor;
+  const ledCss = `
+    @property --qr-led-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    @keyframes qr-led-flow { to { --qr-led-angle: 360deg; } }
+    .qr-anim-wrap::before, .qr-anim-wrap::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 13px; padding: 2px;
+      background: conic-gradient(from var(--qr-led-angle), #ff3b30, #ffcc00, #34c759, #00d4ff, #ff3b30);
+      animation: qr-led-flow 6s linear infinite; pointer-events: none;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+    }
+    .qr-anim-wrap::before { z-index: 2; }
+    .qr-anim-wrap::after { inset: -6px; padding: 4px; z-index: 0; filter: blur(5px); opacity: .58; }
+    .qr-anim-wrap > div { position: relative; z-index: 1; }
+  `;
+  const headerPhotoCss = `
+    .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
+    .geo-hero.has-header-photo::before {
+      content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(4,12,28,.68) 0%, rgba(4,12,28,.44) 46%, rgba(4,12,28,.78) 100%), radial-gradient(ellipse at center 40%, rgba(4,12,28,.12) 0%, rgba(4,12,28,.46) 82%);
+    }
+    .geo-hero.has-header-photo > * { position: relative; z-index: 1; }
+    .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.65); }
+    .geo-hero.has-header-photo .banner-road {
+      background: rgba(5,14,30,.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,.34); box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    }
+    .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+  `;
+  const giftCss = `
+    @keyframes gift-lid-open {
+      0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+      63% { transform: translateY(-3px) rotate(-4deg); }
+      70% { transform: translateY(-4.5px) rotate(-8deg); }
+      78% { transform: translateY(-2px) rotate(-3deg); }
+      86% { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes gift-inner-glow {
+      0%, 55%, 100% { opacity: 0; }
+      64%, 72% { opacity: .8; }
+      84% { opacity: 0; }
+    }
+    @keyframes gift-star-rise {
+      0%, 55%, 100% { opacity: 0; transform: translate3d(0,0,0) scale(.15); }
+      62% { opacity: 1; transform: translate3d(0,-3px,0) scale(1); }
+      77% { opacity: .85; transform: translate3d(2px,-10px,0) scale(.8); }
+      88% { opacity: 0; transform: translate3d(4px,-14px,0) scale(.25); }
+    }
+    .partner-offer-icon { overflow: visible; }
+    .partner-offer-icon .gift-lid { transform-box: view-box; transform-origin: 32px 27px; animation: gift-lid-open 4s ease-in-out infinite; will-change: transform; }
+    .partner-offer-icon .gift-inner-glow { opacity: 0; animation: gift-inner-glow 4s ease-in-out infinite; will-change: opacity; }
+    .partner-offer-icon .gift-star { opacity: 0; transform-box: fill-box; transform-origin: center; animation: gift-star-rise 4s ease-out infinite; will-change: transform, opacity; }
+    .partner-offer-icon .gift-star-2 { animation-delay: -.14s; }
+    .partner-offer-icon .gift-star-3 { animation-delay: -.28s; }
+    .partner-offer-icon .gift-star-4 { animation-delay: -.42s; }
+    .partner-offer-icon .gift-star-5 { animation-delay: -.56s; }
+    html[data-lx-motion="reduced"] .partner-offer-icon .gift-lid { animation: none !important; transform: none !important; }
+    html[data-lx-motion="reduced"] .partner-offer-icon .gift-inner-glow,
+    html[data-lx-motion="reduced"] .partner-offer-icon .gift-stars,
+    html[data-lx-motion="reduced"] .partner-offer-icon .gift-star { animation: none !important; opacity: 0 !important; visibility: hidden !important; }
+  `;
+  const roadCss = `
+    @keyframes driveRTL {
+      0% { transform: translate3d(0,0,0); opacity: 1; }
+      84% { transform: translate3d(calc(0% - var(--banner-travel-distance, 65%)),0,0); opacity: 1; }
+      100% { transform: translate3d(calc(0% - var(--banner-travel-distance, 65%)),0,0); opacity: 0; }
+    }
+    @keyframes puffIn { to { opacity: 1; transform: translateX(0); } }
+    .banner-road.is-animating .banner-runner { animation: driveRTL var(--banner-duration, 1.15s) ease-out forwards; }
+    .banner-road.is-animating .exhaust-txt { animation: puffIn .5s ease-out forwards; }
+    .banner-road.is-animating .lane:nth-child(2) .banner-runner { animation-delay: .70s; }
+    .banner-road.is-animating .lane:nth-child(3) .banner-runner { animation-delay: 1.40s; }
+    .banner-road.is-animating .lane:nth-child(1) .exhaust-txt { animation-delay: .30s; }
+    .banner-road.is-animating .lane:nth-child(2) .exhaust-txt { animation-delay: 1.00s; }
+    .banner-road.is-animating .lane:nth-child(3) .exhaust-txt { animation-delay: 1.70s; }
+    html[data-lx-motion="reduced"] .banner-road .banner-runner { display: none; }
+    html[data-lx-motion="reduced"] .banner-road .exhaust-txt { opacity: 1 !important; transform: none !important; animation: none !important; }
+  `;
+  const roadScript = `
+    (function () {
+      var replayTimer = null;
+      var banner = document.getElementById("cRoadBanner");
+      function clearReplay() {
+        if (replayTimer !== null) window.clearTimeout(replayTimer);
+        replayTimer = null;
+        if (banner) banner.classList.remove("is-animating");
+      }
+      function runRoadBannerAnim() {
+        clearReplay();
+        if (!banner || document.documentElement.getAttribute("data-lx-motion") === "reduced") return;
+        var play = function () {
+          banner.classList.remove("is-animating");
+          void banner.offsetWidth;
+          banner.classList.add("is-animating");
+        };
+        play();
+        var duration = parseFloat(window.getComputedStyle(banner).getPropertyValue("--banner-duration")) || 1.15;
+        replayTimer = window.setTimeout(function () {
+          replayTimer = null;
+          if (banner.isConnected) play();
+        }, (duration + 3.35) * 1000);
+      }
+      window.runRoadBannerAnim = runRoadBannerAnim;
+      window.addEventListener("load", runRoadBannerAnim, { once: true });
+      window.addEventListener("pagehide", clearReplay, { once: true });
+    })();
+  `;
+  const motionMode = document.documentElement.getAttribute("data-lx-motion") || "normal";
+  return `<!doctype html>
+<html lang="he" dir="rtl" data-lx-motion="${escapeHtml(motionMode)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${escapeHtml(cur().bizName)} • קבלה דיגיטלית</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; padding: 0; background: ${pageBackground}; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .offline-receipt { display: block; width: 100%; }
+  .offline-receipt .client-screen { width: 100%; min-height: 100vh; }
+  .qr-anim-wrap { --qr-led-angle: 0deg; }
+  ${ledCss}
+  ${headerPhotoCss}
+  ${giftCss}
+  ${roadCss}
+</style>
+</head>
+<body>
+  ${iconSprite.outerHTML}
+  <main class="offline-receipt">${clone.outerHTML}</main>
+  <script>${roadScript}<\/script>
+</body>
+</html>`;
+}
+function downloadOfflineCustomerReceipt(html) {
+  try {
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const receiptName = String(clientCtx.receipt || clientCtx.code || "קבלה").replace(/[\\/:*?"<>|]/g, "-");
+    link.href = href;
+    link.download = `קבלה-${receiptName}.html`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    alert("קובץ הקבלה לשימוש אופליין נשמר ✓");
+  } catch (error) {
+    alert("לא ניתן לשמור את קובץ הקבלה בדפדפן זה.");
+  }
+}
+async function shareOfflineCustomerReceipt() {
+  let html;
+  try {
+    openClientPage();
+    html = buildOfflineCustomerReceiptHtml();
+  } catch (error) {
+    alert("לא ניתן להכין את קובץ הקבלה כרגע.");
+    return;
+  }
+
+  const title = `${cur().bizName} • קבלה דיגיטלית`;
+  if (typeof File === "function" && navigator.share && navigator.canShare) {
+    try {
+      const file = new File([html], `קבלה-${String(clientCtx.receipt || clientCtx.code || "קבלה").replace(/[\\/:*?"<>|]/g, "-")}.html`, { type: "text/html;charset=utf-8" });
+      const shareData = { files: [file], title };
+      if (navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+    }
+  }
+  downloadOfflineCustomerReceipt(html);
 }
 function exitExternalClientPreview() {
   if (history.replaceState) { try { history.replaceState({}, document.title, location.pathname); } catch(e) {} }
@@ -5043,7 +6204,16 @@ function finishOnboarding() { db.onboardingDone = true; save(); document.getElem
           if (delta.s) biz.bizSub = delta.s;
           if (delta.q) biz.bizQuery = delta.q;
           if (delta.w) biz.warrantyTxt = delta.w;
-          if (Array.isArray(delta.pt)) partner = Object.assign(partner, { name: delta.pt[0]||partner.name, offer: delta.pt[1]||partner.offer, phone: delta.pt[2]||partner.phone, query: delta.pt[3]||partner.query });
+          if (Array.isArray(delta.pt)) {
+            const partnerUpdate = {
+              name: delta.pt[0] || partner.name,
+              offer: typeof delta.pt[1] === "string" ? delta.pt[1] : partner.offer,
+              phone: delta.pt[2] || partner.phone,
+              query: delta.pt[3] || partner.query
+            };
+            if (typeof delta.pt[4] === "boolean") partnerUpdate.includeGiftBenefit = delta.pt[4];
+            partner = Object.assign(partner, partnerUpdate);
+          }
           if (delta.pay) paymentUrl = delta.pay;
           if (delta.vp) viewPolicy = delta.vp;
         }
@@ -5054,7 +6224,7 @@ function finishOnboarding() { db.onboardingDone = true; save(); document.getElem
         clientCtx.partnerIdx = pIdx;
         document.getElementById("clientTopCtrl").style.display = "none";
         if (hasLocalStore) document.getElementById("cOwnerReturnBtn").style.display = "inline-block";
-        openClientPage({ biz, partner, paymentUrl, viewPolicy });
+        openClientPage({ biz, partner, paymentUrl, viewPolicy, customerView: true });
         return;
       } catch(e) {}
     }
@@ -5063,14 +6233,21 @@ function finishOnboarding() { db.onboardingDone = true; save(); document.getElem
         const a = JSON.parse(b64UrlToUtf8(getP("d")));
         if (Array.isArray(a) && a.length >= 10) {
           const biz = Object.assign({}, cur(), { sysId: a[0]||cur().sysId, bizName: a[6]||cur().bizName, bizPhone: a[7]||cur().bizPhone, bizSub: a[8]||cur().bizSub, bizQuery: a[9]||cur().bizQuery });
-          const partner = a[10] ? { id: "*P" + (20001 + Number(a[2]||0)), name: a[10], offer: a[11]||"", phone: a[12]||"", query: a[13]||a[10] } : activePartner();
+          const partner = a[10] ? {
+            id: "*P" + (20001 + Number(a[2]||0)),
+            name: a[10],
+            offer: typeof a[11] === "string" ? a[11] : "",
+            phone: a[12]||"",
+            query: a[13]||a[10],
+            includeGiftBenefit: typeof a[17] === "boolean" ? a[17] : undefined
+          } : activePartner();
           clientCtx.code = a[1] || clientCtx.code;
           clientCtx.plate = a[3] || "";
           clientCtx.receipt = a[4] ? ("#" + a[4]) : "";
           clientCtx.phone = a[15] || "";
           document.getElementById("clientTopCtrl").style.display = "none";
           if (hasLocalStore) document.getElementById("cOwnerReturnBtn").style.display = "inline-block";
-          openClientPage({ biz, partner, paymentUrl: a[14]||"", viewPolicy: a[16]||"no_copy" });
+          openClientPage({ biz, partner, paymentUrl: a[14]||"", viewPolicy: a[16]||"no_copy", customerView: true });
           return;
         }
       } catch(e) {}
@@ -5140,8 +6317,19 @@ function finishOnboarding() { db.onboardingDone = true; save(); document.getElem
       if (delta.rp && cleanDigits(delta.rp).length >= 9) { db.recoveryPhone = cleanDigits(delta.rp); if (!db.myTestPhone) db.myTestPhone = cleanDigits(delta.rp); }
       if (delta.re && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(delta.re)) { db.recoveryEmail = delta.re; db.ownerEmail = delta.re; }
       if (Array.isArray(delta.pt) && delta.pt[0]) {
-        if (!b.partners || !b.partners.length) b.partners = [{ id:"*P20001", name:delta.pt[0], offer:delta.pt[1]||"", discount:"VIP", approved:true, phone:"", query:delta.pt[0] }];
-        else { b.partners[0].name = delta.pt[0]; b.partners[0].offer = delta.pt[1] || b.partners[0].offer; }
+        const offer = typeof delta.pt[1] === "string" ? delta.pt[1] : "";
+        if (!b.partners || !b.partners.length) {
+          b.partners = [{
+            id:"*P20001", name:delta.pt[0], offer, discount:"VIP", approved:true, phone:"", query:delta.pt[0],
+            includeGiftBenefit: typeof delta.pt[4] === "boolean" ? delta.pt[4] : !!offer.trim()
+          }];
+        } else {
+          const partner = b.partners[0];
+          partner.name = delta.pt[0];
+          if (typeof delta.pt[1] === "string") partner.offer = offer;
+          if (typeof delta.pt[4] === "boolean") partner.includeGiftBenefit = delta.pt[4];
+          else if (typeof partner.includeGiftBenefit !== "boolean") partner.includeGiftBenefit = !!String(partner.offer || "").trim();
+        }
       }
       save();
       return delta;
@@ -5252,7 +6440,6 @@ function finishOnboarding() { db.onboardingDone = true; save(); document.getElem
   syncExpiredLockOverlay("screenHome");
   loadConnGemState();
   syncConnModeUI();
-  if (isRealOnlineMode()) loadOnlineFontOnce();
   // Initialize Bidirectional Structural Unity Bus (cold-start pull + live channel)
   const _initBus = LynxSyncBus.init("app", applyMasterBusToApp);
   if (!_initBus) publishAppToUnityBus();

@@ -1,0 +1,57 @@
+name: Factory QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  factory-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate PWA manifests and assets
+        run: node scripts/check-pwa.mjs
+
+      - name: Check inline app JavaScript syntax
+        run: node scripts/check-inline-js.mjs
+
+      - name: Check service worker syntax
+        run: node --check sw.js
+
+      - name: Check serverless and middleware syntax
+        shell: bash
+        run: |
+          node --check api/health.js
+          node --check api/feature-flags.js
+          node --check api/error-report.js
+          node --input-type=module --check < middleware.js
+
+      - name: Install locked dependencies and audit
+        shell: bash
+        run: |
+          if [[ ! -f package.json ]]; then
+            echo "No package.json; skipping npm install and audit."
+            exit 0
+          fi
+
+          if [[ ! -f package-lock.json ]]; then
+            echo "::error::package.json exists without package-lock.json; commit the lockfile to keep installs reproducible."
+            npm audit --audit-level=high
+            exit 1
+          fi
+
+          npm ci
+          npm audit --audit-level=high

@@ -40,6 +40,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Feature flags must not reuse a cached enabled value when the network is unavailable.
+  if (url.pathname.endsWith('/api/feature-flags')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
+    return;
+  }
+
   // Network-first for live updates & health endpoints
   if (url.pathname.endsWith('/updates.json') || url.pathname.includes('/api/')) {
     event.respondWith(

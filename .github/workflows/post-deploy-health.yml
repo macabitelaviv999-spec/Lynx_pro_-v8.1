@@ -1,0 +1,55 @@
+name: Stage 8: Post-Deploy Health
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       (github.event.deployment.environment == 'Production' ||
+        github.event.deployment_status.environment == 'Production'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live deployment
+        shell: bash
+        env:
+          DEPLOYMENT_URL: ${{ github.event.deployment_status.target_url }}
+          PROD_URL: ${{ vars.PROD_URL }}
+        run: |
+          set -euo pipefail
+
+          url="${DEPLOYMENT_URL:-}"
+          if [[ -z "$url" ]]; then
+            url="${PROD_URL:-}"
+          fi
+          if [[ -z "$url" ]]; then
+            echo "::error::No deployment URL. Set the PROD_URL repository variable or provide a successful Production deployment."
+            exit 1
+          fi
+
+          url="${url%/}"
+          check_status() {
+            local target="$1"
+            curl --silent --show-error --location --output /dev/null \
+              --write-out '%{http_code}' --retry 2 --retry-delay 2 "$target"
+          }
+
+          root_status="$(check_status "$url/")"
+          if [[ "$root_status" != "200" ]]; then
+            echo "::error::Root health check returned HTTP $root_status for $url/"
+            exit 1
+          fi
+          echo "Root page returned HTTP 200."
+
+          health_status="$(check_status "$url/api/health")"
+          if [[ "$health_status" != "200" ]]; then
+            echo "::error::Health endpoint returned HTTP $health_status for $url/api/health"
+            exit 1
+          fi
+          echo "/api/health returned HTTP 200."
