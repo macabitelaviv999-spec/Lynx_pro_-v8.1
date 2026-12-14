@@ -192,12 +192,21 @@
   /* MODE BAR & ROUTE */
   .mode-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 11px 4px; flex-shrink: 0; }
   .mode-card {
-    border-radius: 14px; padding: 9px 8px; cursor: pointer;
+    position: relative; min-width: 0; overflow: visible;
+    border-radius: 14px; padding: 0; cursor: default;
     border: 1.8px solid var(--border); background: var(--surface); color: var(--text-sub);
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    display: flex; align-items: stretch;
   }
   .mode-card.active-check { background: var(--btn-primary); border-color: #93c5fd; color: #fff; }
   .mode-card.active-receipt { background: var(--btn-receipt); border-color: #5eead4; color: #fff; }
+  .mode-card-main {
+    display: flex; flex: 1; min-width: 0; min-height: 60px; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px; padding: 21px 7px 7px;
+    border: 0; border-radius: inherit; background: transparent; color: inherit;
+    font: inherit; cursor: pointer; text-align: center;
+  }
+  .mode-card-main:focus-visible { outline: 2px solid #fde047; outline-offset: -3px; }
+  .mode-card-help { position: absolute; z-index: 2; top: 4px; right: 4px; width: 20px !important; height: 20px !important; font-size: 11px !important; }
   .route-banner {
     margin: 4px 11px 2px; padding: 7px 10px; border-radius: 13px; text-align: center;
     background: var(--surface); border: 1.5px solid var(--border); flex-shrink: 0;
@@ -362,22 +371,30 @@
   .phone-power { right: -5px; top: 132px; height: 54px; }
   .client-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 27px; background: var(--client-bg); }
   .geo-hero { position: relative; background: var(--top-grad); color: #fff; padding: max(36px, calc(env(safe-area-inset-top, 0px) + 28px)) 14px 8px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%); }
-  .geo-hero #cShopName { font-size: clamp(22px, 6vw, 27px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
-  .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(13.5px, 3.8vw, 16px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+  .geo-hero #cShopName { font-size: clamp(24px, 6.6vw, 30px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+  .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(15px, 4.1vw, 18px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
   .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
   .geo-hero-photo-backdrop, .geo-hero-photo-main { display: none; }
   .geo-hero.has-header-photo .geo-hero-photo-backdrop { position: absolute; z-index: 0; display: block; inset: -18px; background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) saturate(.92); opacity: .76; transform: scale(1.06); pointer-events: none; }
-  .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
-  .geo-hero.has-header-photo::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,18,45,.28) 0%, rgba(6,18,45,.30) 48%, rgba(6,18,45,.38) 100%); }
-  .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 48%, rgba(4,12,31,.22) 100%); }
+  .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; image-rendering: auto; filter: saturate(1.06) contrast(1.025); pointer-events: none; }
+  .geo-hero.has-header-photo::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,.06) 34%, rgba(0,0,0,.10) 68%, rgba(0,0,0,.22) 100%); }
+  .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 72%, rgba(0,0,0,.12) 100%); }
   .geo-hero.has-header-photo > :not(.geo-hero-photo-backdrop):not(.geo-hero-photo-main) { position: relative; z-index: 3; }
-  .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.82), 0 0 14px rgba(0,0,0,.48); }
-  .geo-hero.has-header-photo .banner-road { background: rgba(5,14,30,.36); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
-  .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+  .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.75); }
+  .geo-hero.has-header-photo .banner-road { background: rgba(0,0,0,.14); backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid rgba(255,255,255,.28); box-shadow: 0 2px 8px rgba(0,0,0,.16); }
+  .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.75); }
+  .geo-hero.has-header-photo .geo-hero-photo-main { animation: headerAmbientDrift 28s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
+  @keyframes headerAmbientDrift { from { transform: scale(1.005) translate3d(0,0,0); } to { transform: scale(1.035) translate3d(-.35%,.25%,0); } }
   .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { background-image: linear-gradient(125deg,#1746a2 0%,#2563eb 38%,#0e7490 70%,#1e3a8a 100%) !important; background-size: 240% 240%; filter: none; opacity: 1; animation: headerRoyalDrift 18s ease-in-out infinite alternate; }
   .geo-hero.header-bg-mode-dark .geo-hero-photo-backdrop { background-image: linear-gradient(135deg,#102a58 0%,#081a3a 52%,#020617 100%) !important; filter: none; opacity: 1; }
-  .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(6,18,45,.34) 0%,rgba(6,18,45,.36) 48%,rgba(6,18,45,.42) 100%); }
+  .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(0,0,0,.24) 0%,rgba(0,0,0,.09) 40%,rgba(0,0,0,.26) 100%); }
   @keyframes headerRoyalDrift { to { background-position: 100% 85%; } }
+  html[data-lx-motion="reduced"] .geo-hero.has-header-photo .geo-hero-photo-main { animation: none; transform: none; }
+  html[data-lx-motion="reduced"] .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { animation: none; background-position: 50% 50%; }
+  @media (prefers-reduced-motion: reduce) {
+    .geo-hero.has-header-photo .geo-hero-photo-main { animation: none; transform: none; }
+    .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { animation: none; background-position: 50% 50%; }
+  }
   .client-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
   .geo-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 12px; border: 1.5px solid #cbd5e1; border-right: 4px solid var(--client-accent); }
   .rec-banner { display: none; background: linear-gradient(135deg, #fef08a 0%, #fde047 62%, #fcd34d 100%); border: 1.5px solid #d97706; border-radius: 14px; padding: 6px 7px; justify-content: space-between; align-items: center; gap: 4px; color: #451a03; white-space: nowrap; box-shadow: 0 2px 6px rgba(120,53,15,.16), inset 0 1px 0 rgba(255,255,255,.62); }
@@ -422,8 +439,8 @@
   .partner-offer-highlight { color: #fde047; font-weight: 900; text-shadow: 0 1px 2px rgba(15,23,42,.55); }
   @media (max-width: 360px) {
     .client-overlay:not(.customer-edge-to-edge) .geo-hero { padding: 26px 8px 5px; }
-    .client-overlay:not(.customer-edge-to-edge) #cShopName { font-size: 22px !important; }
-    .client-overlay:not(.customer-edge-to-edge) #cShopSub { font-size: 13px !important; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopName { font-size: 24px !important; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopSub { font-size: 15px !important; }
     .client-overlay:not(.customer-edge-to-edge) .banner-road { margin-top: 5px; padding: 3px 5px; }
     .client-overlay:not(.customer-edge-to-edge) .banner-road .lane { height: 18px; }
     .client-overlay:not(.customer-edge-to-edge) .exhaust-txt { font-size: 10px; }
@@ -524,8 +541,18 @@
   /* FIELD HELP POPUP */
   .fhelp-modal { position: fixed; inset: 0; z-index: 140; display: none; background: rgba(2,6,23,0.78); align-items: center; justify-content: center; padding: 18px; }
   .fhelp-modal.show { display: flex; }
-  .fhelp-card { width: 100%; max-width: 360px; background: #0f2344; border: 2px solid #38bdf8; border-radius: 18px; padding: 18px; color: #fff; text-align: right; display: flex; flex-direction: column; gap: 10px; }
+  .fhelp-card { box-sizing: border-box; position: relative; width: 100%; max-width: 380px; max-height: calc(100dvh - 28px); overflow-y: auto; background: #0f2344; border: 2px solid #38bdf8; border-radius: 18px; padding: 14px 16px 18px; color: #fff; text-align: right; display: flex; flex-direction: column; gap: 10px; }
+  .fhelp-header-actions { display: flex; justify-content: flex-start; gap: 6px; margin: -7px 0 1px; }
+  .fhelp-header-actions button { box-sizing: border-box; flex: 0 0 132px; width: 132px; height: 32px; min-height: 32px; padding: 4px 7px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 900; line-height: 1; white-space: nowrap; justify-content: center; }
+  .fhelp-close-btn { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.32); color: #fff; }
+  .fhelp-tour-btn { background: linear-gradient(135deg,#0e7490,#2563eb); border: 1px solid #7dd3fc; color: #fff; box-shadow: 0 2px 8px rgba(14,165,233,.28); }
+  .fhelp-title-row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
   #fhBody { white-space: pre-line; line-height: 1.65; }
+  @media (max-width: 360px) {
+    .fhelp-modal { padding: 10px; }
+    .fhelp-header-actions button { flex-basis: 124px; width: 124px; }
+    .fhelp-card { padding: 12px 12px 16px; }
+  }
 
   #printArea { display: none; }
   @media print {
@@ -863,20 +890,34 @@
   }
   .gem-qchip:active { transform: scale(0.96); background: #1d4ed8; color: #fff; }
 
-  /* V8.5 OPTIONAL 15-SECOND SPOTLIGHT LIVE TOUR */
-  .tour-spotlight {
-    position: relative; z-index: 155 !important;
-    box-shadow: 0 0 0 4px #00f5a0, 0 0 28px rgba(0, 245, 160, 0.85) !important;
-    border-radius: 18px !important;
+  /* Context-aware, timed live walkthrough */
+  #tourSpotlight {
+    display: none; position: fixed; z-index: 155; box-sizing: border-box;
+    border: 3px solid #00f5a0; border-radius: 14px; pointer-events: none;
+    box-shadow: 0 0 0 4px rgba(0,245,160,.25), 0 0 26px rgba(0,245,160,.85), 0 0 0 9999px rgba(2,6,23,.66);
+    transition: left .24s ease, top .24s ease, width .24s ease, height .24s ease;
   }
+  #tourSpotlight.open { display: block; }
   .tour-banner {
-    position: fixed; left: 12px; right: 12px; bottom: max(18px, env(safe-area-inset-bottom));
-    max-width: 520px; margin: 0 auto; z-index: 160; display: none;
+    position: fixed; left: 12px; right: 12px; top: 12px; max-width: 520px; margin: 0 auto; z-index: 160; display: none;
     background: linear-gradient(155deg, #061523, #0b2436);
-    border: 2px solid #00f5a0; border-radius: 18px; padding: 13px 15px; color: #fff;
+    border: 2px solid #00f5a0; border-radius: 16px; padding: 11px 13px; color: #fff;
     box-shadow: 0 18px 44px rgba(0,0,0,0.72), 0 0 22px rgba(0,245,160,0.38);
   }
   .tour-banner.open { display: block; }
+  .tour-banner::after { content: ""; position: absolute; width: 0; height: 0; left: var(--tour-arrow-x,50%); transform: translateX(-50%); }
+  .tour-banner[data-placement="below"]::after { top: -9px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 9px solid #00f5a0; }
+  .tour-banner[data-placement="above"]::after { bottom: -9px; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 9px solid #00f5a0; }
+  .tour-progress { height: 4px; overflow: hidden; margin: 0 0 9px; border-radius: 999px; background: rgba(148,163,184,.24); }
+  .tour-progress > span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#00f5a0,#38bdf8); transition: width 3.75s linear; }
+  .tour-controls { display: flex; gap: 7px; }
+  .tour-controls button { flex: 1; min-height: 36px; justify-content: center; }
+  @media (max-width: 380px) {
+    .tour-banner { left: 8px; right: 8px; padding: 9px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #tourSpotlight, .tour-progress > span { transition: none; }
+  }
 
 
   /* V8.7 STRUCTURAL PARITY PERFORMANCE & UNITY BADGE */
@@ -1307,19 +1348,25 @@
     </div>
 
     <div class="mode-bar">
-      <button class="mode-card active-check" id="modeCheckBtn" onclick="setAppMode('check')">
-        <span class="mode-ico" style="font-size:14.5px;font-weight:900;"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-qr-scanner"/></svg>מצב בודק</span>
-        <span style="font-size:11px;">אימות ברקוד ו-QR אמיתי</span>
-      </button>
-      <button class="mode-card" id="modeReceiptBtn" onclick="setAppMode('receipt')">
-        <span class="mode-ico" style="font-size:14.5px;font-weight:900;"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-receipt"/></svg>שולח קבלה</span>
-        <span style="font-size:11px;">סורק פוקוס + שדה קבלה</span>
-      </button>
+      <div class="mode-card active-check" id="modeCheckBtn">
+        <button type="button" class="mode-card-main" aria-pressed="true" onclick="setAppMode('check')">
+          <span class="mode-ico" style="font-size:14.5px;font-weight:900;"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-qr-scanner"/></svg>מצב בודק</span>
+          <span style="font-size:11px;">אימות ברקוד ו-QR אמיתי</span>
+        </button>
+        <button type="button" class="oled-i-btn oled-i-pulse mode-card-help" aria-label="הסבר על מצב בודק" title="הסבר על מצב בודק" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('modeChecker', this)">i</button>
+      </div>
+      <div class="mode-card" id="modeReceiptBtn">
+        <button type="button" class="mode-card-main" aria-pressed="false" onclick="setAppMode('receipt')">
+          <span class="mode-ico" style="font-size:14.5px;font-weight:900;"><svg class="ri ri-md" aria-hidden="true"><use href="#ico-receipt"/></svg>שולח קבלה</span>
+          <span style="font-size:11px;">סורק פוקוס + שדה קבלה</span>
+        </button>
+        <button type="button" class="oled-i-btn oled-i-pulse mode-card-help" aria-label="הסבר על שולח קבלה" title="הסבר על שולח קבלה" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('modeReceipt', this)">i</button>
+      </div>
     </div>
 
     <div class="route-banner">
       <div style="font-size:16.5px;font-weight:900;"><span id="dispMyName">פרונט טכנו קאר</span> ⟵ <span style="color:var(--accent-gold);" id="dispPartner">צמיגי שלום</span></div>
-      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.2 Single-File PWA • אחדות דו-כיוונית</div>
+      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.3 Single-File PWA • אחדות דו-כיוונית</div>
     </div>
 
     <!-- SCREEN 1: HOME -->
@@ -1534,7 +1581,7 @@
   <div class="pc-side">
     <div class="pc-card" style="display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.2</div>
+        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.3</div>
         <div style="font-size:12px;color:var(--text-sub);" id="pcStatusSummary">קובץ יחיד • אופליין מלא</div>
       </div>
       <button class="t-btn t-btn-blue" onclick="window.open(location.href,'LYNX_FLOAT','width=450,height=810')">חלון צף</button>
@@ -1558,12 +1605,15 @@
 <!-- FIELD-LEVEL ACCESSIBLE HELP POPUP -->
 <div class="fhelp-modal" id="fieldHelpModal" onclick="closeFieldHelp()">
   <div class="fhelp-card" style="border:1.8px solid #00f5a0;box-shadow:0 16px 40px rgba(0,0,0,0.65),0 0 22px rgba(0,245,160,0.28);" onclick="event.stopPropagation()">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div class="fhelp-header-actions">
+      <button type="button" class="fhelp-close-btn" onclick="closeFieldHelp()">✕ סגור</button>
+      <button type="button" class="fhelp-tour-btn" onclick="startFieldGuidedTour()">▶ סיור חי • 15 שנ׳</button>
+    </div>
+    <div class="fhelp-title-row">
       <div style="display:flex;align-items:center;gap:8px;">
         <span class="oled-i-btn" style="pointer-events:none;">i</span>
         <strong style="font-size:16px;color:#00ffd5;" id="fhTitle">הסבר פשוט</strong>
       </div>
-      <button type="button" class="t-btn" onclick="closeFieldHelp()">✕ סגור</button>
     </div>
     <div style="font-size:14.5px;line-height:1.6;color:#f8fafc;font-weight:600;" id="fhBody"></div>
     <div style="font-size:12.5px;color:#a7f3d0;background:rgba(0,245,160,0.1);border:1px solid rgba(0,245,160,0.35);padding:8px 10px;border-radius:10px;" id="fhExample"></div>
@@ -1574,7 +1624,7 @@
 <!-- EULA -->
 <div class="overlay" id="eulaOverlay" style="z-index:115;">
   <div class="modal-card" style="text-align:right;">
-    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.2</div>
+    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.3</div>
     <div class="box-card" style="max-height:190px;overflow-y:auto;font-size:12.5px;line-height:1.5;">
       <strong>1. רישיון שימוש סגור:</strong> מיועד לשימוש העסק המורשה בלבד ללא העתקה או העברה.<br>
       <strong>2. חוק הספאם (תיקון 40):</strong> העסק אחראי להסכמת הלקוח; המערכת כוללת הסרה אוטומטית ורשימה שחורה.<br>
@@ -1886,7 +1936,13 @@
 <!-- VISUAL HELP, TRAFFIC LIGHT, REPORT, HISTORY, SEND, CLIENT OVERLAYS -->
 <div class="sheet" id="helpSheet" onclick="if(event.target===this) navBack()">
   <div class="sheet-body">
-    <div class="screen-head"><button type="button" class="back-btn" onclick="navBack()">↩ חזרה</button><div style="font-weight:900;" id="helpTitle">הדרכה מהירה</div><button type="button" class="t-btn t-btn-green" onclick="startLiveGuidedTour()">✨ סיור חי (15ש')</button></div>
+    <div class="screen-head" style="display:block;">
+      <div style="font-weight:900;" id="helpTitle">הדרכה מהירה</div>
+      <div class="fhelp-header-actions help-sheet-actions" style="margin-top:7px;">
+        <button type="button" class="fhelp-close-btn" onclick="navBack()">✕ סגור</button>
+        <button type="button" class="fhelp-tour-btn" onclick="startLiveGuidedTour()">▶ סיור חי • 15 שנ׳</button>
+      </div>
+    </div>
     <div id="helpStepsBox" style="display:flex;flex-direction:column;gap:9px;"></div>
   </div>
 </div>
@@ -2141,47 +2197,208 @@ function getLiveGuideSnapshot() {
   const c = cur();
   return `אפליקציית העסק (${c.bizName}, מזהה ${c.sysId}) • מסך נוכחי: ${VIEW_LABELS[st.view] || st.view} • מצב חיבור: ${connGemState.mode} • סה"כ רשומות ביומן: ${(c.history||[]).length}`;
 }
-const TOUR_STEPS = [
-  { elId: "giantCamBtn", title: "שלב 1 מתוך 3 • סורק חכם", desc: "לחיצה כאן פותחת את הסורק: במצב בודק לסריקת QR של לקוח, ובמצב שולח קבלה לצילום מספר הקבלה בפוקוס." },
-  { elId: "giantSmsBtn", title: "שלב 2 מתוך 3 • שליחת SMS / WhatsApp", desc: "מקישים טלפון לקוח ושולחים קישור קצר ומאומת ב-3–4 שורות (או כרטיס תמונה בסגנון אינסטגרם לוואטסאפ)." },
-  { selector: ".trial30-home-btn", title: "שלב 3 מתוך 3 • שליחת ניסיון לחודש", desc: "הכפתור הכתום פתוח תמיד — מקישים כל טלפון ושולחים גרסת ניסיון לחודש בוואטסאפ או SMS בשתי לחיצות." }
-];
 let _tourIdx = -1;
+let _tourSteps = [];
+let _tourTimer = null;
+let _activeTourGroup = "home";
+let _activeFieldHelpKey = "";
+let _activeHelpTrigger = null;
+let _helpSheetTourGroup = "home";
+
+function isTourElementVisible(element) {
+  if (!(element instanceof HTMLElement) || !element.isConnected || !element.getClientRects().length) return false;
+  const style = getComputedStyle(element);
+  return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) !== 0;
+}
+function findVisibleHelpTrigger(key) {
+  if (_activeHelpTrigger && isTourElementVisible(_activeHelpTrigger)) return _activeHelpTrigger;
+  const needle = `showFieldHelp('${key}'`;
+  return Array.from(document.querySelectorAll("[onclick]")).find(element =>
+    isTourElementVisible(element) && String(element.getAttribute("onclick") || "").includes(needle)
+  ) || null;
+}
+function getFieldTourContext(key) {
+  const trigger = findVisibleHelpTrigger(key);
+  const header = trigger && trigger.closest(".f-head");
+  let focusTarget = header && header.nextElementSibling;
+  if (!focusTarget && trigger) {
+    if (trigger.classList.contains("mode-card-help")) focusTarget = trigger.closest(".mode-card");
+    else if (trigger.classList.contains("editor-tab-help")) focusTarget = trigger.previousElementSibling;
+    else if (trigger.classList.contains("partner-add-help")) focusTarget = trigger.previousElementSibling;
+    else if (trigger.classList.contains("partner-section-help")) focusTarget = trigger.closest(".partner-section-heading");
+    else focusTarget = trigger.closest(".box-card") || trigger;
+  }
+  const root = (trigger && trigger.closest(".pane.active, .screen.active, .sheet.show, .overlay.show"))
+    || document.querySelector(".screen.active")
+    || document.querySelector(".sheet.show")
+    || document.body;
+  const controls = Array.from(root.querySelectorAll("input:not([type='hidden']), textarea, select, button"))
+    .filter(element => isTourElementVisible(element)
+      && !element.closest("#liveTourBanner, #fieldHelpModal")
+      && !element.classList.contains("fh-btn")
+      && !element.classList.contains("oled-i-btn"));
+  const primary = controls.find(element => /שמור|אמת|אשר|הכן|המשך|שלח|הוסף|צור/i.test(element.textContent || element.value || ""));
+  const candidates = [focusTarget, ...controls, primary, root].filter((element, index, list) =>
+    isTourElementVisible(element) && list.indexOf(element) === index
+  );
+  if (!candidates.length) candidates.push(root);
+  return candidates;
+}
+function buildFieldContextTour(key) {
+  const copy = I18N_HELP_CONTENT.he.tourUi.fieldSteps;
+  const help = FIELD_HELP[key] || FIELD_HELP.modeChecker;
+  const targets = getFieldTourContext(key);
+  return copy.map((step, index) => ({
+    element: targets[Math.min(index, targets.length - 1)],
+    title: step.title.replace("{title}", help[0]),
+    description: step.description.replace("{body}", help[1])
+  }));
+}
+function getTourSteps(group, helpKey) {
+  if (group === "fieldContext") return buildFieldContextTour(helpKey);
+  const steps = I18N_HELP_CONTENT.he.tours[group] || I18N_HELP_CONTENT.he.tours.home;
+  return steps.map(step => Object.assign({}, step));
+}
 function clearTourSpot() {
-  document.querySelectorAll(".tour-spotlight").forEach(e => e.classList.remove("tour-spotlight"));
+  const ring = document.getElementById("tourSpotlight");
+  if (ring) ring.classList.remove("open");
+}
+function openScannerTourPreview() {
+  stopCameras();
+  pushView("screenScan");
+  const status = document.getElementById("qrStatus");
+  if (status) status.textContent = "זהו מסך הסריקה. הסיור לא מפעיל את המצלמה.";
+  requestAnimationFrame(resizeCamRois);
+}
+function openReceiptTourPreview() {
+  stopCameras();
+  pushView("screenReceiptCam");
+  document.getElementById("recCanvas").style.display = "none";
+  document.getElementById("recImg").style.display = "none";
+  document.getElementById("confirmPanel").style.display = "none";
+  document.getElementById("freezeBtn").style.display = "block";
+  const status = document.getElementById("recStatus");
+  if (status) status.textContent = "זהו מסך צילום הקבלה. הסיור לא מפעיל את המצלמה.";
+  requestAnimationFrame(resizeCamRois);
+}
+function performTourAction(action) {
+  if (action === "openScannerPreview") openScannerTourPreview();
+  else if (action === "openReceiptPreview") openReceiptTourPreview();
+  else if (action === "selectCheckMode") setAppMode("check");
+  else if (action === "selectReceiptMode") setAppMode("receipt");
+  else if (action === "selectBizTab") _applyEdTabDOM("biz");
+  else if (action === "selectSmsTab") _applyEdTabDOM("sms");
+  else if (action === "selectPartnersTab") _applyEdTabDOM("partners");
+  else if (action === "selectStaffTab") _applyEdTabDOM("staff");
+  else if (action === "selectSecTab") _applyEdTabDOM("sec");
+}
+function positionTourSpotlight() {
+  if (_tourIdx < 0 || !_tourSteps[_tourIdx]) return;
+  const ring = document.getElementById("tourSpotlight");
+  const banner = document.getElementById("liveTourBanner");
+  const step = _tourSteps[_tourIdx];
+  const target = step.element || document.querySelector(step.selector);
+  if (!ring || !banner || !isTourElementVisible(target)) {
+    clearTourSpot();
+    if (banner) {
+      banner.style.top = "12px";
+      banner.dataset.placement = "";
+    }
+    return;
+  }
+  const rect = target.getBoundingClientRect();
+  const inset = 5;
+  ring.style.left = `${Math.max(3, rect.left - inset)}px`;
+  ring.style.top = `${Math.max(3, rect.top - inset)}px`;
+  ring.style.width = `${Math.max(12, rect.width + inset * 2)}px`;
+  ring.style.height = `${Math.max(12, rect.height + inset * 2)}px`;
+  ring.classList.add("open");
+
+  const bannerHeight = banner.getBoundingClientRect().height || 150;
+  const belowTop = rect.bottom + 14;
+  const safeBottom = window.innerHeight - Math.max(12, Number(getComputedStyle(document.documentElement).getPropertyValue("--safe-bottom")) || 12);
+  const placeBelow = belowTop + bannerHeight <= safeBottom;
+  const top = placeBelow ? belowTop : Math.max(12, rect.top - bannerHeight - 14);
+  banner.style.top = `${Math.min(top, Math.max(12, window.innerHeight - bannerHeight - 12))}px`;
+  banner.dataset.placement = placeBelow ? "below" : "above";
+  const bannerRect = banner.getBoundingClientRect();
+  banner.style.setProperty("--tour-arrow-x", `${Math.max(16, Math.min(bannerRect.width - 16, rect.left + rect.width / 2 - bannerRect.left))}px`);
 }
 function renderLiveTourStep() {
-  clearTourSpot();
-  const step = TOUR_STEPS[_tourIdx];
+  clearTimeout(_tourTimer);
+  const step = _tourSteps[_tourIdx];
   const banner = document.getElementById("liveTourBanner");
   if (!step || !banner) { stopLiveGuidedTour(); return; }
-  const target = step.elId ? document.getElementById(step.elId) : document.querySelector(step.selector);
-  if (target) { target.classList.add("tour-spotlight"); target.scrollIntoView({ behavior: "smooth", block: "center" }); }
-  document.getElementById("tourStepTitle").textContent = step.title;
-  document.getElementById("tourStepDesc").textContent = step.desc;
-  const prevBtn = document.getElementById("tourPrevBtn");
+  if (step.action) performTourAction(step.action);
+  const target = step.element || document.querySelector(step.selector);
+  const visibleTarget = isTourElementVisible(target) ? target : null;
+  if (visibleTarget) visibleTarget.scrollIntoView({ behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center", inline: "nearest" });
+  const labels = I18N_HELP_CONTENT.he.tourUi;
+  document.getElementById("tourStepTitle").textContent = labels.stepLabel
+    .replace("{current}", String(_tourIdx + 1)).replace("{total}", String(_tourSteps.length))
+    + ` • ${step.title}`;
+  document.getElementById("tourStepDesc").textContent = visibleTarget ? step.description : labels.missingTarget;
+  const closeBtn = banner.querySelector(".tour-close-btn");
+  if (closeBtn) closeBtn.textContent = labels.close;
+  const skipBtn = document.getElementById("tourSkipBtn");
+  if (skipBtn) skipBtn.textContent = labels.skip;
   const nextBtn = document.getElementById("tourNextBtn");
-  if (prevBtn) prevBtn.disabled = _tourIdx <= 0;
-  if (nextBtn) nextBtn.textContent = _tourIdx >= TOUR_STEPS.length - 1 ? "סיום ✓" : "הבא ⟵";
+  if (nextBtn) nextBtn.textContent = _tourIdx >= _tourSteps.length - 1 ? labels.finish : labels.next;
+  const progress = document.getElementById("tourProgressFill");
+  if (progress) {
+    progress.style.transition = "none";
+    progress.style.width = "0";
+    requestAnimationFrame(() => {
+      progress.style.transition = "";
+      progress.style.width = "100%";
+    });
+  }
   banner.classList.add("open");
+  requestAnimationFrame(positionTourSpotlight);
+  _tourTimer = setTimeout(() => stepLiveTour(1), 3750);
+}
+function startInteractiveTour(group, helpKey) {
+  stopLiveGuidedTour();
+  _activeTourGroup = group || "home";
+  _tourSteps = getTourSteps(_activeTourGroup, helpKey);
+  _tourIdx = 0;
+  renderLiveTourStep();
+}
+function startFieldGuidedTour() {
+  const key = _activeFieldHelpKey || "modeChecker";
+  let group = I18N_HELP_CONTENT.he.helpTourGroups[key] || "fieldContext";
+  if (key === "homeScan") group = appMode === "receipt" ? "receiptMode" : "checkerMode";
+  if ((key === "receiptNum" || key === "plate") && currentNavState().view !== "screenReceiptCam") group = "fieldContext";
+  closeFieldHelp();
+  setTimeout(() => startInteractiveTour(group, key), 180);
 }
 function startLiveGuidedTour() {
-  goHomeClean();
-  _tourIdx = 0;
-  setTimeout(renderLiveTourStep, 180);
+  const group = _helpSheetTourGroup || "home";
+  if (group === "home") goHomeClean();
+  else navBack();
+  setTimeout(() => startInteractiveTour(group), 180);
 }
 function stepLiveTour(delta) {
   _tourIdx += delta;
   if (_tourIdx < 0) _tourIdx = 0;
-  if (_tourIdx >= TOUR_STEPS.length) { stopLiveGuidedTour(); return; }
+  if (_tourIdx >= _tourSteps.length) { stopLiveGuidedTour(); return; }
   renderLiveTourStep();
 }
 function stopLiveGuidedTour() {
+  clearTimeout(_tourTimer);
+  _tourTimer = null;
   clearTourSpot();
   _tourIdx = -1;
   const b = document.getElementById("liveTourBanner");
-  if (b) b.classList.remove("open");
+  if (b) {
+    b.classList.remove("open");
+    b.style.removeProperty("top");
+    b.style.removeProperty("--tour-arrow-x");
+  }
+  _tourSteps = [];
 }
+window.addEventListener("resize", positionTourSpotlight, { passive: true });
+window.addEventListener("scroll", positionTourSpotlight, { passive: true, capture: true });
 
 // ============================================================================
 // V8.5 HIGH-PRECISION OFFLINE SEARCH ENGINE (NORMALIZED + FUZZY + RANKED)
@@ -3010,7 +3227,7 @@ const LynxEnforcer = (() => {
       { law: 1, title: "חוק 1: ליבת אופליין-פירסט (IndexedDB + SHA-256 + PIN)", detail: idbOk ? "IndexedDB + SHA-256 + PIN פעיל" : "גיבוי LS פעיל", ok: idbOk && typeof lynxSharedSha256 === "function" },
       { law: 2, title: "חוק 2: Optimistic UI + תור FIFO ברקע", detail: `ממתין: ${fifoSt.pending} • סונכרן: ${fifoSt.done}`, ok: fifoSt.failed === 0 },
       { law: 3, title: "חוק 3: ניהול ניווט עמוק + שחזור Session", detail: c.navInfo || "History + Session Restore פעיל", ok: true },
-      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.2`, ok: swSt.state !== "error" },
+      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.3`, ok: swSt.state !== "error" },
       { law: 5, title: "חוק 5: אחדות מבנית דו-כיוונית (מאסטר ↔ נגזרת)", detail: `v${busSt.schemaVersion} • rev #${busSt.busRev} • ${busSt.busBizCount} עסקים`, ok: busSt.schemaVersion === "9.1" && busSt.busRev > 0 },
       { law: 6, title: "חוק 6: תחזוקת טכנאים מבוקרת + לוגים", detail: `${typeof LynxLogger !== "undefined" ? LynxLogger.list("ALL").length : 0} לוגים (מוסתר קוד)`, ok: !!document.getElementById("techMaintModal") },
       { law: 7, title: "חוק 7: פרוטוקול קישורים (≤5 שורות) + Open Graph", detail: ogOk ? "3–4 שורות + OG 1200×630 ✓" : "חסר OG", ok: ogOk },
@@ -3021,7 +3238,7 @@ const LynxEnforcer = (() => {
     if (violations.length && typeof LynxLogger !== "undefined") {
       LynxLogger.add("ERROR", "ENFORCER", `Detected ${violations.length} architectural warnings`, violations.map(v => "L" + v.law).join(","));
     }
-    return { version: "9.2", allOk: violations.length === 0, violationsCount: violations.length, report };
+    return { version: "9.3", allOk: violations.length === 0, violationsCount: violations.length, report };
   }
   return { auditAll8Laws, auditAll9Laws: auditAll8Laws };
 })();
@@ -3107,8 +3324,8 @@ const LynxCloudDeploy = (() => {
         _cfg.lastEdgeStatus = "edge_verified";
         _cfg.edgeOrigin = j.origin || location.origin;
         save(true);
-        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.2");
-        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.2"})` };
+        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.3");
+        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.3"})` };
       }
     } catch(_) {}
     _cfg.lastEdgeStatus = "static_cf";
@@ -3486,8 +3703,11 @@ const STORE_KEY = "lynx_pro_v75_technocar";
 const SYNC_CHANNEL = "lynx_pro_v7_sync_bus";
 const DEFAULT_DB = {"schemaVersion": "9.1", "edition": "technocar_single_file", "theme": "default", "role": "employee", "isEmployeeDevice": false, "eulaAccepted": false, "eulaAcceptedAt": "", "onboardingDone": false, "pinEnabled": true, "pinSalt": "", "pinHash": "", "pendingResetCodeHash": "", "pendingResetExpiresAt": 0, "activeBizId": "*T10001", "nextBizSeq": 10003, "myTestPhone": "", "ownerEmail": "", "liveBaseUrl": "", "viewPolicy": "no_copy", "license": {"mode": "full", "key": "LP7-TC01-94K2", "pukHash": "", "maxDevices": 5, "expiresAt": 0, "issuedBy": "LYNX PRO", "locked": false}, "cloud": {"enabled": false, "apiBaseUrl": "", "shortLinkBase": "", "protocolsUrl": "", "clientToken": ""}, "clearing": {"provider": "none", "terminalId": "", "paymentUrl": "", "enabled": false}, "smsGateway": {"provider": "device", "apiUrl": "", "apiKey": "", "senderId": "TechnoCar"}, "automation": {"webhookUrl": ""}, "blacklist": [], "businesses": {"*T10001": {"sysId": "*T10001", "bizName": "פרונט טכנו קאר", "bizSub": "מכון כיוון פרונט בבור • המלאכה 3, עפולה", "bizPhone": "046590000", "bizQuery": "פרונט טכנו קאר המלאכה 3 עפולה", "callTxt": "חייג לפרונט טכנו קאר • אחריות ושירות", "warrantyTxt": "אחריות מלאה על כיוון פרונט בבור • מורשה צה\"ל, משטרה ומשרד הביטחון (תקנה 309)", "unitPrice": 50, "activePartnerIdx": 0, "smsStart": "פרונט טכנו קאר: הרכב נקלט לעבודה בבור.\nנעדכן מיד בסיום.", "smsEnd": "פרונט טכנו קאר: הרכב מוכן לנסיעה בטוחה.\nשמרנו לך הטבה אישית בקישור:", "smsReceipt": "פרונט טכנו קאר: הרכב מוכן.\nקבלה #{receipt} והטבה אישית ממתינות כאן:", "partners": [{"id": "*P20001", "name": "צמיגי שלום", "discount": "30%", "approved": true, "phone": "046520000", "query": "צמיגי שלום עפולה", "offer": "בדיקת צמיגים חינם + 30% הנחה על תיקון והחלפה"}, {"id": "*P20002", "name": "צמיגי הגליל", "discount": "25%", "approved": true, "phone": "046720000", "query": "צמיגי הגליל טבריה", "offer": "בדיקת צמיגים חינם + 25% הנחה על איזון ותיקון"}], "history": [], "redeemed": []}, "*T10002": {"sysId": "*T10002", "bizName": "מוסך טכנו קאר", "bizSub": "מכונאות, פרונט וטיפולי רכב • המלאכה 3, עפולה", "bizPhone": "046590000", "bizQuery": "מוסך טכנו קאר המלאכה 3 עפולה", "callTxt": "חייג למוסך טכנו קאר • שירות ואחריות", "warrantyTxt": "אחריות מלאה על הטיפול והחלפים במוסך טכנו קאר עפולה", "unitPrice": 50, "activePartnerIdx": 0, "smsStart": "מוסך טכנו קאר: הרכב נקלט לטיפול.\nנעדכן אותך מיד בסיום.", "smsEnd": "מוסך טכנו קאר: הרכב מוכן לנסיעה בטוחה.\nשמרנו לך הטבה אישית בקישור:", "smsReceipt": "מוסך טכנו קאר: הרכב מוכן.\nקבלה #{receipt} והטבה אישית ממתינות כאן:", "partners": [{"id": "*P20001", "name": "צמיגי שלום", "discount": "30%", "approved": true, "phone": "046520000", "query": "צמיגי שלום עפולה", "offer": "בדיקת צמיגים חינם + 30% הנחה על תיקון והחלפה"}], "history": [], "redeemed": []}}};
 
-// ACCESSIBLE FIELD-LEVEL HELP DICTIONARY
-const FIELD_HELP = {
+// Localization-ready help and live-tour copy.
+const I18N_HELP_CONTENT = { he: {
+help: {
+  modeChecker: ["מצב בודק", "כאן בודקים אם קוד ההטבה של הלקוח קיים וכבר לא נוצל. לחצו על הכפתור הכחול, כוונו את המצלמה לקוד שעל הטלפון של הלקוח, וחכו לתשובה. אם אין מצלמה, הקלידו את הקוד ולחצו על 'אמת קוד'.", "מתאים כשלקוח מגיע עם הטבה ורוצים לוודא שאפשר להשתמש בה."],
+  modeReceipt: ["שולח קבלה", "כאן מצלמים את מספר הקבלה כדי לשלוח אותו ללקוח. לוחצים על הכפתור, מזיזים את המסגרת אל המספר, מצלמים, בודקים או מתקנים אותו ואז ממשיכים לשליחה. אפשר גם לכתוב את המספר לבד.", "מתאים אחרי שסיימתם טיפול ורוצים לשלוח ללקוח קבלה."],
   homeScan: ["סריקה חכמה (ברקוד / קבלה)", "במצב 'בודק' — מכוונים לקוד ה-QR של לקוח שהגיע עם הטבה כדי לאמת. במצב 'שולח קבלה' — מצלמים את מספר הקבלה בפוקוס חד.", "טיפ: אם אין מצלמה, אפשר תמיד להקליד ידנית."],
   homeSms: ["שליחת קבלה והטבה ב-SMS או וואטסאפ", "מקישים את הטלפון של הלקוח, לוחצים 'הכן ושלח' ובוחרים SMS, WhatsApp או כרטיס תמונה בסגנון אינסטגרם.", "תמיד יוצא קישור קצר ב-3–4 שורות."],
   homeTrial30: ["שליחת גרסת ניסיון לחודש חינם", "מקישים כל מספר טלפון במסך המקשים, עוברים למסך הבא ולוחצים על וואטסאפ או SMS. פתוח תמיד וללא הגבלה!", "דוגמה: 050-1234567"],
@@ -3527,11 +3747,164 @@ const FIELD_HELP = {
   pukCode: ["קוד PUK חירום", "קוד השחזור האישי המודפס על הכרטיס במארז לשחזור עצמי ללא תמיכה.", "דוגמה: PUK-8821-XA4F"],
   repMonth: ["בחירת חודש לדוח", "בחר חודש ושנה כדי להציג סיכום הפניות ומאזן כספי מול כל שותף.", "דוגמה: 2026-11"],
   histSearch: ["חיפוש מהיר ביומן", "הקלד חלק ממספר טלפון, מספר קבלה או קוד לקוח לסינון מיידי.", "דוגמה: 050 או 84520"]
-};
+},
+tourUi: {
+  stepLabel: "שלב {current} מתוך {total}",
+  start: "▶ סיור חי • 15 שנ׳",
+  next: "הבא ⟵",
+  finish: "סיום ✓",
+  skip: "דלג",
+  close: "✕ סגור",
+  moreHelp: "✨ צריך עוד הסבר? שאל את עוזר Gemini (אונליין)",
+  missingTarget: "החלק הזה לא מוצג כרגע. אפשר להמשיך לשלב הבא או לדלג על הסיור.",
+  fieldSteps: [
+    { title: "הנה {title}", description: "{body}" },
+    { title: "כאן ממלאים או בוחרים", description: "זה המקום שבו מכניסים או משנים את הפרט שעליו שאלתם." },
+    { title: "בודקים את הפרטים", description: "עברו על המידע שמופיע כאן וודאו שהוא נכון." },
+    { title: "שומרים וממשיכים", description: "כשתסיימו, לחצו על הכפתור הזה כדי לשמור או לעבור הלאה." }
+  ]
+},
+overview: {
+  home: {
+    title: "הדרכה מהירה",
+    steps: [
+      ["סריקת קוד", "הכפתור הכחול בודק קוד הטבה של לקוח."],
+      ["שליחת הודעה", "הכפתור הירוק עוזר לשלוח ללקוח קישור וקבלה."],
+      ["עזרה ליד כל שדה", "לחצו על i כדי לראות הסבר קצר."],
+      ["ניהול העסק", "בכפתור ניהול משנים פרטים והגדרות."]
+    ]
+  },
+  scan: {
+    title: "הדרכה: בדיקת קוד",
+    steps: [
+      ["מכוונים למסגרת", "שמים את קוד הלקוח בתוך המסגרת הצהובה."],
+      ["אפשר להזיז", "גוררים את המסגרת למקום נוח."],
+      ["אין מצלמה?", "מקלידים את הקוד בשדה למטה."],
+      ["בודקים", "לוחצים על 'אמת קוד' כדי לקבל תשובה."]
+    ]
+  },
+  receipt: {
+    title: "הדרכה: צילום קבלה",
+    steps: [
+      ["ממקמים את המסגרת", "מזיזים אותה אל מספר הקבלה."],
+      ["מחדדים", "אפשר לשנות את גודל המסגרת ולהתקרב."],
+      ["מצלמים", "לוחצים על כפתור הצילום אחרי שהמספר ברור."],
+      ["בודקים ושולחים", "מתקנים את המספר אם צריך וממשיכים."]
+    ]
+  },
+  keypad: {
+    title: "הדרכה: שליחת קישור",
+    steps: [
+      ["מקלידים טלפון", "כותבים את מספר הטלפון של הלקוח."],
+      ["בוחרים סוג הודעה", "בוחרים את ההודעה שמתאימה למצב."],
+      ["בודקים", "קוראים את ההודעה לפני השליחה."],
+      ["שולחים", "בוחרים SMS או WhatsApp."]
+    ]
+  }
+},
+tours: {
+  checkerMode: [
+    { selector: "#modeCheckBtn", title: "1. מצב בודק", description: "כאן בוחרים לבדוק קוד הטבה של לקוח.", action: "selectCheckMode" },
+    { selector: "#giantCamBtn", title: "2. פותחים את הסורק", description: "לוחצים כאן כדי לפתוח את מסך בדיקת הקוד." },
+    { selector: "#screenScan .scan-frame", title: "3. מכוונים למסגרת", description: "ממקמים את קוד הלקוח בתוך המסגרת. אפשר להזיז ולשנות את הגודל.", action: "openScannerPreview" },
+    { selector: "#manualQr", title: "4. אפשר להקליד", description: "אם לא רוצים לצלם, כותבים את הקוד כאן ולוחצים על 'אמת קוד'." }
+  ],
+  receiptMode: [
+    { selector: "#modeReceiptBtn", title: "1. שולחים קבלה", description: "כאן בוחרים את הפעולה של צילום מספר קבלה.", action: "selectReceiptMode" },
+    { selector: "#giantCamBtn", title: "2. פותחים צילום", description: "לוחצים כאן כדי לפתוח את מסך צילום הקבלה." },
+    { selector: "#focusBox", title: "3. ממקמים את המסגרת", description: "גוררים את המסגרת אל מספר הקבלה. אפשר להגדיל או להקטין אותה.", action: "openReceiptPreview" },
+    { selector: "#freezeBtn", title: "4. מצלמים ובודקים", description: "לוחצים כאן אחרי שהמספר בתוך המסגרת. אחר כך אפשר לבדוק ולתקן אותו." }
+  ],
+  home: [
+    { selector: "#giantCamBtn", title: "1. בדיקת קוד", description: "הכפתור הכחול פותח את בדיקת קוד ההטבה." },
+    { selector: "#giantSmsBtn", title: "2. שליחת הודעה", description: "הכפתור הירוק מתחיל שליחת הודעה ללקוח." },
+    { selector: "#screenHome .trial30-home-btn", title: "3. ניסיון לחודש", description: "כאן אפשר לשלוח ללקוח הזמנה להתנסות." },
+    { selector: ".quick-grid", title: "4. פעולות נוספות", description: "כאן עוברים לניהול, החלפת עסק ודף הלקוח." }
+  ],
+  scan: [
+    { selector: "#screenScan .scan-frame", title: "1. המסגרת הצהובה", description: "ממקמים את הקוד בתוך המסגרת." },
+    { selector: "#screenScan .cam-status", title: "2. הודעת המצלמה", description: "כאן מופיע אם אפשר לסרוק או שצריך להקליד." },
+    { selector: "#manualQr", title: "3. הקלדה במקום צילום", description: "אפשר לכתוב כאן את הקוד של הלקוח." },
+    { selector: "#screenScan .box-card", title: "4. אישור הקוד", description: "אחרי ההקלדה, לוחצים על כפתור האימות." }
+  ],
+  receipt: [
+    { selector: "#focusBox", title: "1. מסגרת הצילום", description: "מקמו את מספר הקבלה בתוך המסגרת." },
+    { selector: "#zoomSlider", title: "2. התקרבות", description: "שנו את מידת ההתקרבות כדי שהמספר יהיה ברור." },
+    { selector: "#freezeBtn", title: "3. צילום", description: "כשהמספר ברור, לוחצים על כפתור הצילום." },
+    { selector: "#recStatus", title: "4. בדיקה ושליחה", description: "בדקו את ההודעה במסך הזה והמשיכו לשליחה." }
+  ],
+  keypad: [
+    { selector: "#pillEnd", title: "1. בוחרים הודעה", description: "בוחרים אם זו הודעת סיום, התחלה או קבלה." },
+    { selector: "#phoneDisplay", title: "2. מקלידים טלפון", description: "מקלידים את מספר הטלפון של הלקוח." },
+    { selector: "#plateInput", title: "3. מוסיפים פרטים", description: "אפשר להוסיף מספר רכב או מספר קבלה." },
+    { selector: "#sendSmsBigBtn", title: "4. בודקים ושולחים", description: "לוחצים כאן, בודקים את ההודעה ואז בוחרים איך לשלוח." }
+  ],
+  managementBiz: [
+    { selector: "#edTabBiz", title: "1. פרטי העסק", description: "כאן נמצאים פרטי העסק הראשיים.", action: "selectBizTab" },
+    { selector: "#edBizName", title: "2. שם העסק", description: "כאן מעדכנים את השם שיופיע ללקוחות." },
+    { selector: "#edBizSub", title: "3. כתובת והסבר קצר", description: "כאן כותבים כתובת ושורת הסבר ללקוח." },
+    { selector: "#edWarranty", title: "4. משפט אחריות", description: "כאן כותבים את משפט האחריות שיופיע בדף הלקוח." }
+  ],
+  managementSms: [
+    { selector: "#edTabSms", title: "1. הודעות ללקוחות", description: "כאן נמצאים הנוסחים שנשלחים ללקוחות.", action: "selectSmsTab" },
+    { selector: "#edSmsStart", title: "2. הודעת התחלה", description: "כאן משנים את ההודעה שנשלחת בתחילת העבודה." },
+    { selector: "#edSmsEnd", title: "3. הודעת סיום", description: "כאן משנים את ההודעה שנשלחת כשהעבודה מוכנה." },
+    { selector: "#edLiveBaseUrl", title: "4. קישור העסק", description: "כאן מגדירים את כתובת האתר שמצורפת להודעה." }
+  ],
+  managementPartners: [
+    { selector: "#edTabPartners", title: "1. שותפים והטבות", description: "כאן פותחים את רשימת השותפים.", action: "selectPartnersTab" },
+    { selector: "#edPanePartners .partner-section-heading", title: "2. רשימת השותפים", description: "כאן רואים את השותפים וההטבות שלהם." },
+    { selector: "#edPanePartners .partner-add-group", title: "3. מוסיפים שותף", description: "לוחצים על הכפתור כדי לפתוח כרטיס חדש." },
+    { selector: "#partnersEdList", title: "4. עורכים פרטים", description: "כאן מעדכנים שם, הטבה, מיקום וטלפון." }
+  ],
+  managementStaff: [
+    { selector: "#edTabStaff", title: "1. עובדים", description: "כאן פותחים את אזור צירוף העובדים.", action: "selectStaffTab" },
+    { selector: "#empJoinName", title: "2. שם העובד", description: "אפשר לכתוב שם כדי לזהות את העובד ביומן." },
+    { selector: "#empJoinQrBox", title: "3. קוד צירוף", description: "העובד סורק את הקוד הזה בטלפון שלו." },
+    { selector: "#edPaneStaff button.t-btn-blue", title: "4. שולחים קישור", description: "אפשר להעתיק את קישור הצירוף ולשלוח לעובד." }
+  ],
+  managementSecurity: [
+    { selector: "#edTabSec", title: "1. הגדרות אבטחה", description: "כאן נמצאות הגדרות ההגנה של העסק.", action: "selectSecTab" },
+    { selector: "#edNewPin", title: "2. קוד המנהל", description: "כאן משנים את קוד הכניסה של בעל העסק." },
+    { selector: "#edRecoveryPhone", title: "3. טלפון לשחזור", description: "מוסיפים טלפון כדי לקבל עזרה אם שוכחים את הקוד." },
+    { selector: "#edRecoveryEmail", title: "4. מייל לשחזור", description: "מוסיפים גם מייל כדי שתהיה דרך נוספת לשחזור." }
+  ]
+},
+helpTourGroups: {
+  modeChecker: "checkerMode",
+  modeReceipt: "receiptMode",
+  manualQr: "scan",
+  receiptNum: "receipt",
+  plate: "receipt",
+  mgmtBiz: "managementBiz",
+  mgmtSms: "managementSms",
+  mgmtPartners: "managementPartners",
+  mgmtStaff: "managementStaff",
+  mgmtSecurity: "managementSecurity",
+  partnerList: "fieldContext",
+  partnerAdd: "fieldContext",
+  partnerName: "fieldContext",
+  partnerOffer: "fieldContext",
+  partnerLocation: "fieldContext",
+  partnerPhone: "fieldContext"
+}
+}};
+const FIELD_HELP = I18N_HELP_CONTENT.he.help;
 
 function closeFieldHelp() { if (currentNavState().modal === "fieldHelpModal" && navPtr > 0) navBack(); else document.getElementById("fieldHelpModal").classList.remove("show"); }
-function showFieldHelp(key) {
+function showFieldHelp(key, trigger) {
   const h = FIELD_HELP[key] || ["עזרה", "מלא את השדה בהתאם לפרטי העסק.", ""];
+  const labels = I18N_HELP_CONTENT.he.tourUi;
+  _activeFieldHelpKey = key;
+  _activeHelpTrigger = trigger instanceof HTMLElement ? trigger : null;
+  if (!_activeHelpTrigger) {
+    const active = document.activeElement;
+    if (active && active.matches(".fh-btn, .oled-i-btn, .partner-field-help") && isTourElementVisible(active)) _activeHelpTrigger = active;
+  }
+  if (!_activeHelpTrigger) _activeHelpTrigger = findVisibleHelpTrigger(key);
+  document.querySelector("#fieldHelpModal .fhelp-close-btn").textContent = labels.close;
+  document.querySelector("#fieldHelpModal .fhelp-tour-btn").textContent = labels.start;
+  document.querySelector("#fieldHelpModal .gem-launch-btn").textContent = labels.moreHelp;
   document.getElementById("fhTitle").textContent = h[0];
   document.getElementById("fhBody").textContent = h[1];
   document.getElementById("fhExample").textContent = h[2] || "";
@@ -3779,6 +4152,7 @@ function applyHeaderPhotoPreview(biz) {
     if (image) {
       image.src = photo;
       image.style.objectFit = mode === "cover" ? "cover" : "contain";
+      image.style.objectPosition = mode === "cover" ? "center 42%" : "center";
     }
     hero.style.removeProperty("background-image");
   } else {
@@ -3810,6 +4184,7 @@ function updateHeaderPhotoControls() {
   if (previewImage && uploadIsSaved) {
     previewImage.src = storedValue;
     previewImage.style.objectFit = mode === "cover" ? "cover" : "contain";
+    previewImage.style.objectPosition = mode === "cover" ? "center 42%" : "center";
   } else if (previewImage) previewImage.removeAttribute("src");
   if (previewStage) {
     previewStage.dataset.mode = mode;
@@ -3964,9 +4339,8 @@ async function loadHeaderPhotoFile(input) {
       const context = canvas.getContext("2d");
       if (!context) throw new Error("header_photo_canvas_unavailable");
       const sample = document.createElement("canvas");
-      const sampleScale = 48 / Math.max(naturalWidth, naturalHeight);
-      sample.width = Math.max(1, Math.round(naturalWidth * sampleScale));
-      sample.height = Math.max(1, Math.round(naturalHeight * sampleScale));
+      sample.width = 48;
+      sample.height = 48;
       const sampleContext = sample.getContext("2d", { willReadFrequently: true });
       if (!sampleContext) throw new Error("header_photo_sample_unavailable");
       sampleContext.drawImage(imageSource, 0, 0, sample.width, sample.height);
@@ -3979,7 +4353,7 @@ async function loadHeaderPhotoFile(input) {
       context.imageSmoothingQuality = "high";
       context.fillStyle = "#0b1c42";
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.filter = `brightness(${exposure.toFixed(3)}) contrast(1.04) saturate(1.05)`;
+      context.filter = `brightness(${exposure.toFixed(3)}) contrast(1.08) saturate(1.08)`;
       context.drawImage(imageSource, 0, 0, canvas.width, canvas.height);
       context.filter = "none";
       return canvas;
@@ -3989,7 +4363,9 @@ async function loadHeaderPhotoFile(input) {
       if (!/^data:image\/webp;base64,/i.test(output)) output = canvas.toDataURL("image/jpeg", quality);
       return output;
     };
-    let canvas = renderEnhancedPhoto(1920);
+    const pixelRatio = Math.max(1, Number(window.devicePixelRatio) || 1);
+    const targetDimension = Math.min(2560, Math.max(1920, Math.round(1280 * pixelRatio)));
+    let canvas = renderEnhancedPhoto(targetDimension);
     let compressed = encodePhoto(canvas, .84);
     if (compressed.length > 1800000) {
       canvas.width = 1;
@@ -5270,6 +5646,8 @@ function setAppMode(m) {
   appMode = m;
   document.getElementById("modeCheckBtn").className = "mode-card" + (m==="check" ? " active-check" : "");
   document.getElementById("modeReceiptBtn").className = "mode-card" + (m==="receipt" ? " active-receipt" : "");
+  document.querySelector("#modeCheckBtn .mode-card-main").setAttribute("aria-pressed", m==="check" ? "true" : "false");
+  document.querySelector("#modeReceiptBtn .mode-card-main").setAttribute("aria-pressed", m==="receipt" ? "true" : "false");
   const b = document.getElementById("giantCamBtn");
   b.className = "giant-btn " + (m==="check" ? "g-blue" : "g-teal");
   document.getElementById("giantCamTitle").textContent = m==="check" ? "סרוק ברקוד לקוח" : "סורק קבלה בפוקוס";
@@ -5975,12 +6353,14 @@ function applySyncFromEd() {
 function exportBackupJson() { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"})); a.download="מערכת קבלות דיגיטליות - גיבוי.json"; a.click(); }
 
 function openVisualHelp(ctx) {
-  const steps = ctx==="scan"
-    ? [["כוון ל-QR הלקוח","ודא שהשעון LIVE זז."],["אייפון?","לחץ צילום QR או הקלד את הקוד ידנית."],["אימות חד-פעמי","הקוד ננעל מיד נגד שימוש כפול."]]
-    : ctx==="receipt"
-    ? [["גע במספר הקבלה","לנעילת פוקוס חדה."],["תפוס צילום","בדוק או תקן את המספר בשדה."],["אשר ושלח","עבור ישירות לחייגן ה-SMS."]]
-    : [["בחר פעולה גדולה","כחול לסריקת לקוח, ירוק לשליחת SMS."],["עזרה לכל שדה (?)","לחץ על ? ליד כל שדה להסבר ודוגמה."],["צירוף עובדים","מנהל יכול לייצר QR צירוף לעובדים בלחיצה."]];
-  document.getElementById("helpStepsBox").innerHTML = steps.map((s,i)=>`<div class="step-card"><div class="step-num">${i+1}</div><div><strong>${s[0]}</strong><div style="font-size:12.5px;color:#bfdbfe;">${s[1]}</div></div></div>`).join("");
+  const key = ["scan","receipt","keypad"].includes(ctx) ? ctx : "home";
+  const content = I18N_HELP_CONTENT.he.overview[key];
+  const labels = I18N_HELP_CONTENT.he.tourUi;
+  _helpSheetTourGroup = key;
+  document.querySelector("#helpSheet .fhelp-close-btn").textContent = labels.close;
+  document.querySelector("#helpSheet .fhelp-tour-btn").textContent = labels.start;
+  document.getElementById("helpTitle").textContent = content.title;
+  document.getElementById("helpStepsBox").innerHTML = content.steps.map((step,i)=>`<div class="step-card"><div class="step-num">${i+1}</div><div><strong>${escapeHtml(step[0])}</strong><div style="font-size:12.5px;color:#bfdbfe;">${escapeHtml(step[1])}</div></div></div>`).join("");
   pushView("helpSheet");
 }
 function openTrafficLight() { pushView("trafficSheet"); runTrafficLightChecks(); }
@@ -6411,6 +6791,7 @@ function buildOfflineCustomerReceiptHtml() {
         photoImage.src = savedHeaderPhoto;
         photoImage.style.display = "block";
         photoImage.style.objectFit = photoMode === "cover" ? "cover" : "contain";
+        photoImage.style.objectPosition = photoMode === "cover" ? "center 42%" : "center";
       } else {
         photoImage.removeAttribute("src");
         photoImage.style.display = "none";
@@ -6519,27 +6900,31 @@ function buildOfflineCustomerReceiptHtml() {
   `;
   const headerPhotoCss = `
     .geo-hero { position: relative; }
-    .geo-hero #cShopName { font-size: clamp(22px,6vw,27px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
-    .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(13.5px,3.8vw,16px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+    .geo-hero #cShopName { font-size: clamp(24px,6.6vw,30px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+    .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(15px,4.1vw,18px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
     .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
     .geo-hero-photo-backdrop, .geo-hero-photo-main { display: none; }
     .geo-hero.has-header-photo .geo-hero-photo-backdrop { position: absolute; z-index: 0; display: block; inset: -18px; background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) saturate(.92); opacity: .76; transform: scale(1.06); pointer-events: none; }
-    .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
+    .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; image-rendering: auto; filter: saturate(1.06) contrast(1.025); pointer-events: none; }
     .geo-hero.has-header-photo::before {
       content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg,rgba(6,18,45,.28) 0%,rgba(6,18,45,.30) 48%,rgba(6,18,45,.38) 100%);
+      background: linear-gradient(180deg,rgba(0,0,0,.20) 0%,rgba(0,0,0,.06) 34%,rgba(0,0,0,.10) 68%,rgba(0,0,0,.22) 100%);
     }
-    .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center,transparent 48%,rgba(4,12,31,.22) 100%); }
+    .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center,transparent 72%,rgba(0,0,0,.12) 100%); }
     .geo-hero.has-header-photo > :not(.geo-hero-photo-backdrop):not(.geo-hero-photo-main) { position: relative; z-index: 3; }
-    .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.82), 0 0 14px rgba(0,0,0,.48); }
+    .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.75); }
     .geo-hero.has-header-photo .banner-road {
-      background: rgba(5,14,30,.36); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
-      border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 4px 14px rgba(0,0,0,.3);
+      background: rgba(0,0,0,.14); backdrop-filter: none; -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255,255,255,.28); box-shadow: 0 2px 8px rgba(0,0,0,.16);
     }
-    .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+    .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.75); }
+    .geo-hero.has-header-photo .geo-hero-photo-main { animation: headerAmbientDrift 28s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
+    @keyframes headerAmbientDrift { from { transform: scale(1.005) translate3d(0,0,0); } to { transform: scale(1.035) translate3d(-.35%,.25%,0); } }
     .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { background-image: linear-gradient(125deg,#1746a2 0%,#2563eb 38%,#0e7490 70%,#1e3a8a 100%) !important; background-size: 240% 240%; filter: none; opacity: 1; animation: headerRoyalDrift 18s ease-in-out infinite alternate; }
     .geo-hero.header-bg-mode-dark .geo-hero-photo-backdrop { background-image: linear-gradient(135deg,#102a58 0%,#081a3a 52%,#020617 100%) !important; filter: none; opacity: 1; }
-    .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(6,18,45,.34) 0%,rgba(6,18,45,.36) 48%,rgba(6,18,45,.42) 100%); }
+    .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(0,0,0,.24) 0%,rgba(0,0,0,.09) 40%,rgba(0,0,0,.26) 100%); }
+    html[data-lx-motion="reduced"] .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { animation: none; background-position: 50% 50%; }
+    @media (prefers-reduced-motion: reduce) { .geo-hero.has-header-photo .geo-hero-photo-main, .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { animation: none; transform: none; background-position: 50% 50%; } }
     @keyframes headerRoyalDrift { to { background-position: 100% 85%; } }
   `;
   const giftCss = `
@@ -7133,16 +7518,18 @@ window.addEventListener("resize", resizeCamRois, { passive: true });
 
 </script>
 
-<!-- V8.5 OPTIONAL 15-SECOND SPOTLIGHT LIVE TOUR -->
+<!-- CONTEXT-AWARE 15-SECOND SPOTLIGHT LIVE TOUR -->
+<div id="tourSpotlight" aria-hidden="true"></div>
 <div class="tour-banner" id="liveTourBanner">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-    <strong style="color:#00ffd5;font-size:15px;" id="tourStepTitle">שלב 1 מתוך 3</strong>
-    <button type="button" class="nav-step-btn" onclick="stopLiveGuidedTour()">✕ סגור</button>
+    <strong style="color:#00ffd5;font-size:14px;" id="tourStepTitle">שלב 1 מתוך 4</strong>
+    <button type="button" class="nav-step-btn tour-close-btn" onclick="stopLiveGuidedTour()">✕ סגור</button>
   </div>
-  <div style="font-size:13.5px;line-height:1.5;color:#f1f5f9;margin-bottom:10px;" id="tourStepDesc"></div>
-  <div style="display:flex;justify-content:space-between;gap:8px;">
-    <button type="button" class="nav-step-btn" style="flex:1;" id="tourPrevBtn" onclick="stepLiveTour(-1)">↩ אחורה</button>
-    <button type="button" class="nav-step-btn" style="flex:2;background:linear-gradient(135deg,#059669,#0284c7);border-color:#00f5a0;" id="tourNextBtn" onclick="stepLiveTour(1)">הבא ⟵</button>
+  <div class="tour-progress" aria-hidden="true"><span id="tourProgressFill"></span></div>
+  <div style="font-size:13px;line-height:1.5;color:#f1f5f9;margin-bottom:10px;" id="tourStepDesc" aria-live="polite"></div>
+  <div class="tour-controls">
+    <button type="button" class="nav-step-btn" id="tourSkipBtn" onclick="stopLiveGuidedTour()">דלג</button>
+    <button type="button" class="nav-step-btn" style="background:linear-gradient(135deg,#059669,#0284c7);border-color:#00f5a0;" id="tourNextBtn" onclick="stepLiveTour(1)">הבא ⟵</button>
   </div>
 </div>
 
@@ -7216,7 +7603,7 @@ window.addEventListener("resize", resizeCamRois, { passive: true });
 <div class="lx-modal-bg" id="techMaintModal" onclick="if(event.target===this) closeTechConsole()">
   <div class="lx-modal-card" style="max-width:490px;" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.2)</strong>
+      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.3)</strong>
       <button type="button" class="nav-step-btn" onclick="closeTechConsole()">✕ סגור</button>
     </div>
 
