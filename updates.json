@@ -1,7 +1,7 @@
 {
-  "version": "9.1",
+  "version": "9.2",
   "banner_active": false,
-  "banner_he": "✨ גרסה 9.1 (אימות E2E מלא + 9 חוקי יסוד + Cloudflare Edge) זמינה",
-  "banner_en": "✨ LYNX PRO v9.1 (Full E2E + 9 Architectural Laws + Cloudflare Edge) ready",
+  "banner_he": "✨ גרסה 9.2 (שיפורי תצוגה ומסגרת סריקה) זמינה",
+  "banner_en": "✨ LYNX PRO v9.2 (customer view and scanner improvements) ready",
   "suspended_ids": []
 }

@@ -238,22 +238,47 @@
   .cam-box {
     position: relative; width: 100%; height: 39dvh; min-height: 220px; max-height: 340px;
     background: #020617; border-radius: 18px; overflow: hidden; border: 2.5px solid var(--accent);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; touch-action: none;
   }
   .cam-box.receipt-cam { border-color: #2dd4bf; cursor: crosshair; }
   video, canvas.frozen-canvas, img.frozen-img { width: 100%; height: 100%; object-fit: cover; display: none; }
-  .scan-frame { position: absolute; width: 64%; height: 66%; max-width: 220px; max-height: 220px; border: 3px solid #38bdf8; border-radius: 16px; box-shadow: 0 0 0 999px rgba(0,0,0,0.42); pointer-events: none; }
-  .scan-line { position: absolute; left: 6%; right: 6%; height: 3px; background: #22c55e; top: 14%; animation: scanMove 1.8s ease-in-out infinite; }
+  .roi-viewfinder {
+    position: absolute; box-sizing: border-box; border: 0; touch-action: none; pointer-events: auto;
+    user-select: none; -webkit-user-select: none; cursor: move;
+  }
+  .roi-outline { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .roi-outline rect {
+    fill: none; stroke: #FFD600; stroke-width: 2.5; stroke-dasharray: 1.6 1.1;
+    stroke-dashoffset: 0; vector-effect: non-scaling-stroke; animation: roiMarch 1.25s linear infinite;
+  }
+  @keyframes roiMarch { to { stroke-dashoffset: -100; } }
+  .roi-resize-handle {
+    position: absolute; z-index: 4; width: 22px; height: 22px; box-sizing: border-box;
+    border: 2px solid #fff2a6; border-radius: 7px; background: #854d0e; box-shadow: 0 0 8px rgba(250,204,21,.8);
+    touch-action: none; cursor: move;
+  }
+  .roi-resize-handle[data-edge="nw"] { left: -11px; top: -11px; cursor: nwse-resize; }
+  .roi-resize-handle[data-edge="n"] { left: calc(50% - 11px); top: -11px; cursor: ns-resize; }
+  .roi-resize-handle[data-edge="ne"] { right: -11px; top: -11px; cursor: nesw-resize; }
+  .roi-resize-handle[data-edge="e"] { right: -11px; top: calc(50% - 11px); cursor: ew-resize; }
+  .roi-resize-handle[data-edge="se"] { right: -11px; bottom: -11px; cursor: nwse-resize; }
+  .roi-resize-handle[data-edge="s"] { left: calc(50% - 11px); bottom: -11px; cursor: ns-resize; }
+  .roi-resize-handle[data-edge="sw"] { left: -11px; bottom: -11px; cursor: nesw-resize; }
+  .roi-resize-handle[data-edge="w"] { left: -11px; top: calc(50% - 11px); cursor: ew-resize; }
+  .scan-frame {
+    left: 50%; top: 50%; width: 64%; height: 66%; max-width: 220px; max-height: 220px;
+    transform: translate(-50%,-50%); border-radius: 16px; box-shadow: 0 0 0 999px rgba(0,0,0,0.42);
+  }
+  .scan-line { position: absolute; z-index: 1; left: 6%; right: 6%; height: 3px; background: #22c55e; top: 14%; animation: scanMove 1.8s ease-in-out infinite; pointer-events: none; }
   @keyframes scanMove { 0%,100% { top: 12%; } 50% { top: 84%; } }
   .focus-box {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
-    width: 176px; height: 68px; border-radius: 12px; border: 2.5px dashed #facc15;
-    background: rgba(250,204,21,0.08); box-shadow: 0 0 0 999px rgba(2,6,23,0.38); pointer-events: none;
+    left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 176px; height: 68px; border-radius: 12px;
+    background: rgba(250,204,21,0.08); box-shadow: 0 0 0 999px rgba(2,6,23,0.38);
     display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
   }
-  .focus-box.locked { border: 3px solid #4ade80; background: rgba(74,222,128,0.14); }
-  .focus-pill { font-size: 10.5px; font-weight: 900; color: #0f172a; background: #fde047; padding: 1px 8px; border-radius: 99px; }
-  .focus-box.locked .focus-pill { background: #4ade80; }
+  .focus-pill { position: relative; z-index: 3; pointer-events: none; font-size: 10.5px; font-weight: 900; color: #0f172a; background: #fde047; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  canvas.frozen-canvas { object-fit: contain; }
   .cam-status { position: absolute; bottom: 8px; left: 8px; right: 8px; text-align: center; color: #fff; background: rgba(2,6,23,0.85); padding: 6px 10px; border-radius: 9px; font-size: 11.5px; font-weight: 700; pointer-events: none; }
   .cam-controls { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; font-size: 12px; font-weight: 800; }
   .cam-controls input[type="range"] { flex: 1; accent-color: #2dd4bf; }
@@ -289,11 +314,10 @@
   .sheet { align-items: flex-end; }
   .sheet-body { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; background: #0d1d38; color: #f8fafc; border-top: 2.5px solid #38bdf8; border-radius: 22px 22px 0 0; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
   .modal-card { width: calc(100% - 26px); max-width: 430px; max-height: 90dvh; overflow-y: auto; background: #0d1d38; color: #f8fafc; border: 2px solid #38bdf8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
-  .tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 10px 4px 0; overflow: visible; }
   .tab-btn { padding: 8px 3px; border-radius: 9px; border: 1px solid rgba(148,184,235,0.26); background: rgba(255,255,255,0.06); color: #cbd5e1; font-size: 10.5px; font-weight: 800; cursor: pointer; }
-  .tabs-row .editor-tab-wrap { position: relative; min-width: 0; }
-  .editor-tab-wrap > .tab-btn { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 3px; padding-inline-start: 21px; padding-inline-end: 2px; white-space: nowrap; }
-  .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: 2px; top: calc(50% - 9px); width: 17px !important; height: 17px !important; font-size: 10px !important; border-width: 1px !important; }
+  .tabs-row .editor-tab-wrap { position: relative; min-width: 0; overflow: visible; }
+  .editor-tab-wrap > .tab-btn { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 3px; padding: 8px 3px; white-space: nowrap; }
   .tab-btn.active { background: #2563eb; border-color: #93c5fd; color: #fff; }
   .pane { display: none; flex-direction: column; gap: 9px; }
   .pane.active { display: flex; }
@@ -337,13 +361,23 @@
   .phone-volume-down { left: -5px; top: 151px; height: 32px; }
   .phone-power { right: -5px; top: 132px; height: 54px; }
   .client-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 27px; background: var(--client-bg); }
-  .geo-hero { background: var(--top-grad); color: #fff; padding: max(36px, calc(env(safe-area-inset-top, 0px) + 28px)) 14px 8px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%); }
+  .geo-hero { position: relative; background: var(--top-grad); color: #fff; padding: max(36px, calc(env(safe-area-inset-top, 0px) + 28px)) 14px 8px; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%); }
+  .geo-hero #cShopName { font-size: clamp(22px, 6vw, 27px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+  .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(13.5px, 3.8vw, 16px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
   .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
-  .geo-hero.has-header-photo::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(4,12,28,.68) 0%, rgba(4,12,28,.44) 46%, rgba(4,12,28,.78) 100%), radial-gradient(ellipse at center 40%, rgba(4,12,28,.12) 0%, rgba(4,12,28,.46) 82%); }
-  .geo-hero.has-header-photo > * { position: relative; z-index: 1; }
-  .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.65); }
-  .geo-hero.has-header-photo .banner-road { background: rgba(5,14,30,.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1.5px solid rgba(255,255,255,.34); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .geo-hero-photo-backdrop, .geo-hero-photo-main { display: none; }
+  .geo-hero.has-header-photo .geo-hero-photo-backdrop { position: absolute; z-index: 0; display: block; inset: -18px; background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) saturate(.92); opacity: .76; transform: scale(1.06); pointer-events: none; }
+  .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
+  .geo-hero.has-header-photo::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,18,45,.28) 0%, rgba(6,18,45,.30) 48%, rgba(6,18,45,.38) 100%); }
+  .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 48%, rgba(4,12,31,.22) 100%); }
+  .geo-hero.has-header-photo > :not(.geo-hero-photo-backdrop):not(.geo-hero-photo-main) { position: relative; z-index: 3; }
+  .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.82), 0 0 14px rgba(0,0,0,.48); }
+  .geo-hero.has-header-photo .banner-road { background: rgba(5,14,30,.36); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
   .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+  .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { background-image: linear-gradient(125deg,#1746a2 0%,#2563eb 38%,#0e7490 70%,#1e3a8a 100%) !important; background-size: 240% 240%; filter: none; opacity: 1; animation: headerRoyalDrift 18s ease-in-out infinite alternate; }
+  .geo-hero.header-bg-mode-dark .geo-hero-photo-backdrop { background-image: linear-gradient(135deg,#102a58 0%,#081a3a 52%,#020617 100%) !important; filter: none; opacity: 1; }
+  .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(6,18,45,.34) 0%,rgba(6,18,45,.36) 48%,rgba(6,18,45,.42) 100%); }
+  @keyframes headerRoyalDrift { to { background-position: 100% 85%; } }
   .client-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
   .geo-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 12px; border: 1.5px solid #cbd5e1; border-right: 4px solid var(--client-accent); }
   .rec-banner { display: none; background: linear-gradient(135deg, #fef08a 0%, #fde047 62%, #fcd34d 100%); border: 1.5px solid #d97706; border-radius: 14px; padding: 6px 7px; justify-content: space-between; align-items: center; gap: 4px; color: #451a03; white-space: nowrap; box-shadow: 0 2px 6px rgba(120,53,15,.16), inset 0 1px 0 rgba(255,255,255,.62); }
@@ -388,8 +422,8 @@
   .partner-offer-highlight { color: #fde047; font-weight: 900; text-shadow: 0 1px 2px rgba(15,23,42,.55); }
   @media (max-width: 360px) {
     .client-overlay:not(.customer-edge-to-edge) .geo-hero { padding: 26px 8px 5px; }
-    .client-overlay:not(.customer-edge-to-edge) #cShopName { font-size: 16px !important; }
-    .client-overlay:not(.customer-edge-to-edge) #cShopSub { font-size: 9.5px !important; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopName { font-size: 22px !important; }
+    .client-overlay:not(.customer-edge-to-edge) #cShopSub { font-size: 13px !important; }
     .client-overlay:not(.customer-edge-to-edge) .banner-road { margin-top: 5px; padding: 3px 5px; }
     .client-overlay:not(.customer-edge-to-edge) .banner-road .lane { height: 18px; }
     .client-overlay:not(.customer-edge-to-edge) .exhaust-txt { font-size: 10px; }
@@ -434,6 +468,15 @@
   html[data-lx-motion="reduced"] .partner-offer-icon .gift-star { animation: none !important; opacity: 0 !important; visibility: hidden !important; }
   .header-photo-config { display: flex; flex-direction: column; gap: 7px; padding: 9px; border: 1px solid rgba(56,189,248,.35); border-radius: 11px; background: rgba(6,16,33,.3); }
   .header-photo-config .in-field, .header-banner-config .in-field { min-width: 0; }
+  .header-photo-preview { display: flex; flex-direction: column; gap: 7px; }
+  .header-photo-preview-stage { position: relative; isolation: isolate; height: 104px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(147,197,253,.38); border-radius: 10px; background: linear-gradient(135deg,#1746a2,#0e7490 55%,#0b1c42); }
+  .header-photo-preview-stage::before { content: ""; position: absolute; z-index: -1; inset: -14px; background-image: linear-gradient(135deg,rgba(23,70,162,.24),rgba(8,24,64,.28)),var(--preview-photo-bg); background-position: center; background-size: cover; filter: blur(13px) saturate(.92); opacity: .8; transform: scale(1.06); }
+  .header-photo-preview-stage[data-mode="royal"]::before { background-image: linear-gradient(125deg,#1746a2 0%,#2563eb 38%,#0e7490 70%,#1e3a8a 100%); background-size: 240% 240%; filter: none; opacity: 1; animation: headerRoyalDrift 18s ease-in-out infinite alternate; }
+  .header-photo-preview-stage[data-mode="dark"]::before { background-image: linear-gradient(135deg,#102a58 0%,#081a3a 52%,#020617 100%); filter: none; opacity: 1; }
+  .header-photo-preview-stage img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .header-photo-mode-options { display: flex; flex-wrap: wrap; gap: 5px; }
+  .header-photo-mode-btn { flex: 1 1 calc(50% - 5px); min-width: 115px; padding: 6px 7px; border: 1px solid rgba(147,197,253,.32); border-radius: 999px; background: rgba(255,255,255,.06); color: #dbeafe; font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+  .header-photo-mode-btn.active { border-color: #fde047; background: rgba(37,99,235,.42); color: #fff; box-shadow: 0 0 0 1px rgba(253,224,71,.2); }
   .header-photo-demo-label { display: flex; align-items: flex-start; gap: 7px; color: #dbeafe; font-size: 12px; font-weight: 800; cursor: pointer; }
   .header-photo-demo-label input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: #38bdf8; }
   .header-photo-status { color: #93c5fd; font-size: 11px; font-weight: 700; }
@@ -482,6 +525,7 @@
   .fhelp-modal { position: fixed; inset: 0; z-index: 140; display: none; background: rgba(2,6,23,0.78); align-items: center; justify-content: center; padding: 18px; }
   .fhelp-modal.show { display: flex; }
   .fhelp-card { width: 100%; max-width: 360px; background: #0f2344; border: 2px solid #38bdf8; border-radius: 18px; padding: 18px; color: #fff; text-align: right; display: flex; flex-direction: column; gap: 10px; }
+  #fhBody { white-space: pre-line; line-height: 1.65; }
 
   #printArea { display: none; }
   @media print {
@@ -729,7 +773,8 @@
     50% { box-shadow: 0 0 14px rgba(0, 245, 160, 0.95), 0 0 20px rgba(0, 217, 245, 0.45), inset 0 0 9px rgba(0, 255, 213, 0.5); }
   }
   .oled-i-pulse { animation: oledPulse 2.4s ease-in-out infinite; }
-  .tabs-row .editor-tab-wrap > .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: 2px; top: calc(50% - 9px); width: 17px !important; height: 17px !important; font-size: 10px !important; }
+  .tabs-row .editor-tab-wrap > .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: -4px; top: -7px; width: 17px !important; height: 17px !important; font-size: 10px !important; border-width: 1px !important; transform: none; }
+  .tabs-row .editor-tab-wrap:first-child > .editor-tab-help { inset-inline-start: auto; inset-inline-end: -4px; }
   .partner-section-help, .partner-add-help { width: 18px !important; height: 18px !important; font-size: 10.5px !important; }
   #partnersEdList .partner-field-help { position: absolute; z-index: 5; top: 50%; inset-inline-start: 5px; width: 34px !important; height: 34px !important; font-size: 16px !important; transform: translateY(-50%); }
   #partnersEdList .partner-field-help:hover, #partnersEdList .partner-field-help:active { transform: translateY(-50%) scale(1.1); }
@@ -1274,7 +1319,7 @@
 
     <div class="route-banner">
       <div style="font-size:16.5px;font-weight:900;"><span id="dispMyName">פרונט טכנו קאר</span> ⟵ <span style="color:var(--accent-gold);" id="dispPartner">צמיגי שלום</span></div>
-      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.1 Single-File PWA • אחדות דו-כיוונית</div>
+      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.2 Single-File PWA • אחדות דו-כיוונית</div>
     </div>
 
     <!-- SCREEN 1: HOME -->
@@ -1316,7 +1361,20 @@
       </div>
       <div class="cam-box">
         <video id="qrVideo" playsinline autoplay muted></video>
-        <div class="scan-frame"><div class="scan-line"></div></div>
+        <div class="scan-frame roi-viewfinder" data-roi-min-width="96" data-roi-min-height="96" aria-label="מסגרת סריקה ניתנת להזזה ולשינוי גודל">
+          <svg class="roi-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="2" y="2" width="96" height="96" rx="8" pathLength="100"></rect>
+          </svg>
+          <div class="scan-line"></div>
+          <span class="roi-resize-handle" data-edge="nw" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="n" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="ne" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="e" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="se" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="s" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="sw" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="w" aria-hidden="true"></span>
+        </div>
         <div class="cam-status" id="qrStatus">כוון את המצלמה אל ה-QR המונפש אצל הלקוח</div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
@@ -1345,12 +1403,25 @@
           <button class="t-btn t-btn-help" onclick="openVisualHelp('receipt')">?</button>
         </div>
       </div>
-      <div class="cam-box receipt-cam" id="receiptCamBox" onclick="tapToFocus(event)">
+      <div class="cam-box receipt-cam" id="receiptCamBox">
         <video id="recVideo" playsinline autoplay muted></video>
         <canvas id="recCanvas" class="frozen-canvas"></canvas>
         <img id="recImg" class="frozen-img" alt="צילום קבלה">
-        <div class="focus-box" id="focusBox"><span class="focus-pill" id="focusPill">גע במספר הקבלה לפוקוס</span></div>
-        <div class="cam-status" id="recStatus">גע במספר הקבלה למיקוד, כוון זום ולחץ תפוס צילום</div>
+        <div class="focus-box roi-viewfinder" id="focusBox" data-roi-min-width="96" data-roi-min-height="48" aria-label="מסגרת מיקוד ניתנת להזזה ולשינוי גודל">
+          <svg class="roi-outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="2" y="2" width="96" height="96" rx="8" pathLength="100"></rect>
+          </svg>
+          <span class="focus-pill" id="focusPill">גרור • צביטה לשינוי גודל</span>
+          <span class="roi-resize-handle" data-edge="nw" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="n" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="ne" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="e" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="se" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="s" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="sw" aria-hidden="true"></span>
+          <span class="roi-resize-handle" data-edge="w" aria-hidden="true"></span>
+        </div>
+        <div class="cam-status" id="recStatus">גרור את המסגרת למספר הקבלה, כוון זום ולחץ תפוס צילום</div>
       </div>
       <div class="cam-controls">
         <span>זום:</span>
@@ -1463,7 +1534,7 @@
   <div class="pc-side">
     <div class="pc-card" style="display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.1</div>
+        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.2</div>
         <div style="font-size:12px;color:var(--text-sub);" id="pcStatusSummary">קובץ יחיד • אופליין מלא</div>
       </div>
       <button class="t-btn t-btn-blue" onclick="window.open(location.href,'LYNX_FLOAT','width=450,height=810')">חלון צף</button>
@@ -1503,7 +1574,7 @@
 <!-- EULA -->
 <div class="overlay" id="eulaOverlay" style="z-index:115;">
   <div class="modal-card" style="text-align:right;">
-    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.1</div>
+    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.2</div>
     <div class="box-card" style="max-height:190px;overflow-y:auto;font-size:12.5px;line-height:1.5;">
       <strong>1. רישיון שימוש סגור:</strong> מיועד לשימוש העסק המורשה בלבד ללא העתקה או העברה.<br>
       <strong>2. חוק הספאם (תיקון 40):</strong> העסק אחראי להסכמת הלקוח; המערכת כוללת הסרה אוטומטית ורשימה שחורה.<br>
@@ -1669,7 +1740,16 @@
       <div><div class="f-head"><span class="f-lbl">כתובת ותת-כותרת</span><button type="button" class="fh-btn" onclick="showFieldHelp('bizSub')">i</button></div><input class="in-field" id="edBizSub"></div>
       <div class="header-photo-config">
         <div class="f-head"><span class="f-lbl">העלה תמונת רקע לכותרת (אופציונלי)</span></div>
-        <input class="in-field" id="edHeaderPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="העלה תמונת רקע לכותרת" onchange="loadHeaderPhotoFile(this)">
+        <input class="in-field" id="edHeaderPhotoFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif" aria-label="העלה תמונת רקע לכותרת" onchange="loadHeaderPhotoFile(this)">
+        <div class="header-photo-preview" id="edHeaderPhotoPreview" style="display:none;">
+          <div class="header-photo-preview-stage"><img id="edHeaderPhotoPreviewImage" alt="תצוגה מקדימה של תמונת הרקע"></div>
+          <div class="header-photo-mode-options" role="group" aria-label="בחירת רקע לתמונה">
+            <button type="button" class="header-photo-mode-btn" data-header-bg-mode="blur" onclick="setHeaderPhotoMode('blur')">מילוי חכם (טשטוש רקע)</button>
+            <button type="button" class="header-photo-mode-btn" data-header-bg-mode="royal" onclick="setHeaderPhotoMode('royal')">כחול רויאל דינמי</button>
+            <button type="button" class="header-photo-mode-btn" data-header-bg-mode="dark" onclick="setHeaderPhotoMode('dark')">כחול רויאל כהה</button>
+            <button type="button" class="header-photo-mode-btn" data-header-bg-mode="cover" onclick="setHeaderPhotoMode('cover')">כיסוי מלא (ללא שוליים)</button>
+          </div>
+        </div>
         <label class="f-lbl" for="edHeaderGallery">גלריית נופים מובנית (100% אופליין)</label>
         <select class="in-field" id="edHeaderGallery" onchange="setHeaderGallerySelection(this.value)">
           <option value="">כחול ברירת מחדל / תמונה שהועלתה</option>
@@ -1916,8 +1996,10 @@
     <span class="phone-side-button phone-power" aria-hidden="true"></span>
     <div class="client-screen">
       <div class="geo-hero" id="cGeoHero">
-        <div style="font-size:20px;font-weight:900;" id="cShopName">פרונט טכנו קאר</div>
-        <div style="font-size:11.5px;color:#bfdbfe;" id="cShopSub"></div>
+        <div class="geo-hero-photo-backdrop" id="cGeoPhotoBackdrop" aria-hidden="true"></div>
+        <img class="geo-hero-photo-main" id="cGeoPhotoMain" alt="" aria-hidden="true">
+        <div style="font-size:25px;font-weight:900;" id="cShopName">פרונט טכנו קאר</div>
+        <div style="font-size:15px;font-weight:800;color:#bfdbfe;" id="cShopSub"></div>
         <div class="banner-road" id="cRoadBanner" aria-live="polite">
           <div class="lane"><span class="banner-runner" aria-hidden="true">🚗</span><span class="exhaust-txt" id="cLine1">💨 ארזנו לכם את הפרטים בנייד</span></div>
           <div class="lane"><span class="banner-runner" aria-hidden="true">🚗</span><span class="exhaust-txt" id="cLine2">💨 שמחנו לתת לכם שירות</span></div>
@@ -2928,7 +3010,7 @@ const LynxEnforcer = (() => {
       { law: 1, title: "חוק 1: ליבת אופליין-פירסט (IndexedDB + SHA-256 + PIN)", detail: idbOk ? "IndexedDB + SHA-256 + PIN פעיל" : "גיבוי LS פעיל", ok: idbOk && typeof lynxSharedSha256 === "function" },
       { law: 2, title: "חוק 2: Optimistic UI + תור FIFO ברקע", detail: `ממתין: ${fifoSt.pending} • סונכרן: ${fifoSt.done}`, ok: fifoSt.failed === 0 },
       { law: 3, title: "חוק 3: ניהול ניווט עמוק + שחזור Session", detail: c.navInfo || "History + Session Restore פעיל", ok: true },
-      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.1`, ok: swSt.state !== "error" },
+      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.2`, ok: swSt.state !== "error" },
       { law: 5, title: "חוק 5: אחדות מבנית דו-כיוונית (מאסטר ↔ נגזרת)", detail: `v${busSt.schemaVersion} • rev #${busSt.busRev} • ${busSt.busBizCount} עסקים`, ok: busSt.schemaVersion === "9.1" && busSt.busRev > 0 },
       { law: 6, title: "חוק 6: תחזוקת טכנאים מבוקרת + לוגים", detail: `${typeof LynxLogger !== "undefined" ? LynxLogger.list("ALL").length : 0} לוגים (מוסתר קוד)`, ok: !!document.getElementById("techMaintModal") },
       { law: 7, title: "חוק 7: פרוטוקול קישורים (≤5 שורות) + Open Graph", detail: ogOk ? "3–4 שורות + OG 1200×630 ✓" : "חסר OG", ok: ogOk },
@@ -2939,7 +3021,7 @@ const LynxEnforcer = (() => {
     if (violations.length && typeof LynxLogger !== "undefined") {
       LynxLogger.add("ERROR", "ENFORCER", `Detected ${violations.length} architectural warnings`, violations.map(v => "L" + v.law).join(","));
     }
-    return { version: "9.1", allOk: violations.length === 0, violationsCount: violations.length, report };
+    return { version: "9.2", allOk: violations.length === 0, violationsCount: violations.length, report };
   }
   return { auditAll8Laws, auditAll9Laws: auditAll8Laws };
 })();
@@ -3025,8 +3107,8 @@ const LynxCloudDeploy = (() => {
         _cfg.lastEdgeStatus = "edge_verified";
         _cfg.edgeOrigin = j.origin || location.origin;
         save(true);
-        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.1");
-        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.1"})` };
+        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.2");
+        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.2"})` };
       }
     } catch(_) {}
     _cfg.lastEdgeStatus = "static_cf";
@@ -3419,7 +3501,7 @@ const FIELD_HELP = {
   mgmtSms: ["SMS", "כאן מגדירים את הודעות ה-SMS ואת הנוסח שנשלח אוטומטית ללקוח.", ""],
   mgmtPartners: ["שותפים", "כאן מוסיפים עסקים שותפים והטבות מיוחדות שיופיעו ללקוחות שלך בדף הלקוח והקבלה.", ""],
   mgmtStaff: ["עובדים", "כאן מוסיפים ומנהלים עובדים שיכולים להתחבר למערכת ולהנפיק קבלות.", ""],
-  mgmtSecurity: ["אבטחה", "כאן מגדירים קוד גישה, סיסמאות והגנה על חשבון העסק.", ""],
+  mgmtSecurity: ["אבטחה", "• מי מגדיר את זה: רק בעל העסק או המנהל הראשי, באמצעות קוד מנהל (PIN) או קוד שחזור (PUK). לעובדים רגילים אין גישה להגדרות האבטחה.\n• איך זה עובד: כאן מגדירים ומשנים את קוד המנהל, שומרים את קוד ה-PUK לשחזור במקרה ששוכחים סיסמה, ושולטים במכשירים המורשים להתחבר לחשבון העסק.\n• חשוב לדעת: שמירת קוד ה-PUK במקום בטוח מונעת נעילה של העסק. הפרדת קוד המנהל ממכשירי העובדים מבטיחה שעובד לא יוכל לשנות הגדרות, מחירים או נתוני עסק.", ""],
   partnerList: ["שותפי הפניה והטבות", "רשימת העסקים השותפים וההטבות שהלקוחות שלך רואים ומקבלים דרכך.", ""],
   partnerAdd: ["הוספת שותף חדש", "לחיצה כאן פותחת כרטיס חדש להוספת עסק שותף והטבה חדשה ללקוחות.", ""],
   partnerName: ["שם השותף", "שם העסק השותף שיוצג ללקוח. לחיצה על העין קובעת אם השדה יוצג או יוסתר.", ""],
@@ -3600,7 +3682,7 @@ function createHeaderLandscapeDataUrl(landscape) {
   const skyTop = landscape.sky[0];
   const skyBottom = landscape.sky[1];
   const clouds = landscape.style === "real"
-    ? `<g fill="#fff" opacity=".58"><path d="M75 143c0-23 19-40 42-38 13-34 61-35 77-3 27-4 49 14 48 40 27 3 35 37 10 51H99c-25-7-34-33-24-50z"/><path d="M820 111c0-17 14-30 31-29 10-25 46-26 58-2 20-3 36 10 36 30 20 2 27 28 8 39H838c-19-5-25-25-18-38z"/></g>`
+    ? `<g fill="url(#${id}-cloud)" opacity=".68"><path d="M75 143c0-23 19-40 42-38 13-34 61-35 77-3 27-4 49 14 48 40 27 3 35 37 10 51H99c-25-7-34-33-24-50z"/><path d="M820 111c0-17 14-30 31-29 10-25 46-26 58-2 20-3 36 10 36 30 20 2 27 28 8 39H838c-19-5-25-25-18-38z"/></g><g fill="none" stroke="#fff" stroke-linecap="round" opacity=".32"><path d="M92 164c44 13 107 12 158-2m584-35c28 9 67 8 95-1" stroke-width="4"/></g>`
     : "";
   const trees = landscape.style === "real" && ["alpine", "forest", "fjord"].includes(landscape.scene)
     ? `<g fill="#102f33" opacity=".82"><path d="m80 511 27-93 27 93h-17v32h-20v-32zM136 523l22-75 22 75h-14v27h-16v-27zM1051 514l29-98 29 98h-18v34h-21v-34zM1112 528l21-72 21 72h-13v27h-16v-27zM235 526l19-65 19 65h-12v24h-14v-24zM935 522l20-68 20 68h-12v24h-16v-24z"/></g>`
@@ -3631,13 +3713,17 @@ function createHeaderLandscapeDataUrl(landscape) {
       <linearGradient id="${id}-front" x2="0" y2="1"><stop stop-color="${landscape.foreground}"/><stop offset="1" stop-color="${landscape.water}"/></linearGradient>
       <linearGradient id="${id}-water" x2="0" y2="1"><stop stop-color="${landscape.water}"/><stop offset="1" stop-color="${landscape.foreground}"/></linearGradient>
       <linearGradient id="${id}-metal" x2="1" y2="0"><stop stop-color="${landscape.accent}" stop-opacity=".2"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="${landscape.accent}" stop-opacity=".32"/></linearGradient>
+      <linearGradient id="${id}-cloud" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".62" stop-color="#f8fcff" stop-opacity=".76"/><stop offset="1" stop-color="#d5e8f4" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="${id}-haze" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".52" stop-color="#e9f8ff" stop-opacity=".58"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <radialGradient id="${id}-sun"><stop stop-color="${landscape.sun}" stop-opacity=".92"/><stop offset=".52" stop-color="${landscape.sun}" stop-opacity=".42"/><stop offset="1" stop-color="${landscape.sun}" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${id}-vignette"><stop offset=".48" stop-color="#06152b" stop-opacity="0"/><stop offset="1" stop-color="#06152b" stop-opacity=".3"/></radialGradient>
     </defs>
     <rect width="1200" height="700" fill="url(#${id}-sky)"/>
     <circle cx="890" cy="175" r="190" fill="url(#${id}-sun)"/><circle cx="890" cy="175" r="48" fill="${landscape.sun}" opacity=".88"/>
     ${clouds}
     <path d="${scene.far}" fill="url(#${id}-far)"/>
     ${scene.snow ? `<path d="${scene.snow}" fill="${landscape.style === "real" ? "#f2fbff" : landscape.accent}" opacity=".9"/>` : ""}
+    ${landscape.style === "real" ? `<rect y="270" width="1200" height="185" fill="url(#${id}-haze)" opacity=".48"/>` : ""}
     <path d="${scene.middle}" fill="url(#${id}-middle)"/>
     <path d="${scene.water}" fill="url(#${id}-water)" opacity="${landscape.scene === "desert" ? ".48" : ".96"}"/>
     <path d="${scene.foreground}" fill="url(#${id}-front)" opacity=".86"/>
@@ -3645,6 +3731,7 @@ function createHeaderLandscapeDataUrl(landscape) {
     ${realisticDetails}
     ${metallicLines}
     ${landscape.style === "real" ? `<g fill="#fff" opacity=".22"><path d="M0 482c180-35 292 21 435 1s244-39 388-3 246 27 377-7v30c-131 34-254-3-377-25s-257 13-388 31-255-39-435-1z"/><path d="M0 542c190-31 312 19 451 2s252-28 386-4 242 26 363-2v12c-133 24-246-1-365-18s-237 12-384 24S188 535 0 554z"/></g>` : ""}
+    <rect width="1200" height="700" fill="url(#${id}-vignette)" opacity=".42"/>
     <rect width="1200" height="700" fill="none" stroke="${landscape.accent}" stroke-opacity="${landscape.style === "metal" ? ".34" : ".08"}" stroke-width="3"/>
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
@@ -3673,13 +3760,35 @@ function getSavedHeaderBackgroundDataUrl(biz) {
   const galleryId = normalizeHeaderGalleryId(biz && biz.headerBgGalleryId);
   return galleryId ? HEADER_LANDSCAPE_DATA_URLS[galleryId] : "";
 }
+function normalizedHeaderPhotoMode(value) {
+  const mode = String(value || "");
+  return ["blur", "royal", "dark", "cover"].includes(mode) ? mode : "blur";
+}
 function applyHeaderPhotoPreview(biz) {
   const hero = document.getElementById("cGeoHero");
   if (!hero) return;
   const photo = headerPhotoDemoPreview ? HEADER_PHOTO_DEMO_DATA_URL : getSavedHeaderBackgroundDataUrl(biz);
+  const mode = normalizedHeaderPhotoMode(biz && biz.headerBgMode);
+  const backdrop = document.getElementById("cGeoPhotoBackdrop");
+  const image = document.getElementById("cGeoPhotoMain");
   hero.classList.toggle("has-header-photo", !!photo);
-  if (photo) hero.style.backgroundImage = `url("${photo}")`;
-  else hero.style.removeProperty("background-image");
+  hero.classList.remove("header-bg-mode-blur", "header-bg-mode-royal", "header-bg-mode-dark", "header-bg-mode-cover");
+  if (photo) {
+    hero.classList.add(`header-bg-mode-${mode}`);
+    if (backdrop) backdrop.style.backgroundImage = `linear-gradient(135deg,rgba(23,70,162,.24),rgba(8,24,64,.28)),url("${photo}")`;
+    if (image) {
+      image.src = photo;
+      image.style.objectFit = mode === "cover" ? "cover" : "contain";
+    }
+    hero.style.removeProperty("background-image");
+  } else {
+    if (backdrop) backdrop.style.removeProperty("background-image");
+    if (image) {
+      image.removeAttribute("src");
+      image.style.removeProperty("object-fit");
+    }
+    hero.style.removeProperty("background-image");
+  }
 }
 function updateHeaderPhotoControls() {
   const photo = getSavedHeaderBackgroundDataUrl(cur());
@@ -3690,12 +3799,33 @@ function updateHeaderPhotoControls() {
   const status = document.getElementById("edHeaderPhotoStatus");
   const demoToggle = document.getElementById("edHeaderDemoToggle");
   const demoNote = document.getElementById("edHeaderPhotoDemoNote");
+  const preview = document.getElementById("edHeaderPhotoPreview");
+  const previewImage = document.getElementById("edHeaderPhotoPreviewImage");
+  const previewStage = preview && preview.querySelector(".header-photo-preview-stage");
+  const uploadIsSaved = !!photo && /^data:image\/(?:jpeg|png|webp);base64,/i.test(storedValue);
+  const mode = normalizedHeaderPhotoMode(cur().headerBgMode);
   if (clearButton) clearButton.disabled = !photo;
   if (gallerySelect) gallerySelect.value = galleryId;
+  if (preview) preview.style.display = uploadIsSaved ? "flex" : "none";
+  if (previewImage && uploadIsSaved) {
+    previewImage.src = storedValue;
+    previewImage.style.objectFit = mode === "cover" ? "cover" : "contain";
+  } else if (previewImage) previewImage.removeAttribute("src");
+  if (previewStage) {
+    previewStage.dataset.mode = mode;
+    if (uploadIsSaved) previewStage.style.setProperty("--preview-photo-bg", `url("${storedValue}")`);
+    else previewStage.style.removeProperty("--preview-photo-bg");
+  }
+  document.querySelectorAll(".header-photo-mode-btn").forEach(button => {
+    const active = button.dataset.headerBgMode === mode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
   if (status) status.textContent = storedValue && !photo
     ? "תמונת הרקע השמורה אינה תקינה; הכותרת תוצג בכחול."
     : galleryId ? `נבחר נוף מובנה: ${HEADER_LANDSCAPE_GALLERY.find(item => item.id === galleryId).label}.`
-    : photo ? "תמונת רקע אישית מוכנה לשמירה." : "לא נבחר רקע — הכותרת נשארת בכחול.";
+    : uploadIsSaved ? `תמונת הרקע מוכנה לשמירה • מצב: ${mode === "blur" ? "טשטוש רקע" : mode === "royal" ? "כחול רויאל דינמי" : mode === "dark" ? "כחול כהה" : "כיסוי מלא"}.`
+    : photo ? "נבחר רקע מובנה." : "לא נבחר רקע — הכותרת נשארת בכחול.";
   if (demoToggle) demoToggle.checked = headerPhotoDemoPreview;
   if (demoNote) demoNote.style.display = headerPhotoDemoPreview ? "block" : "none";
 }
@@ -3715,6 +3845,11 @@ function setHeaderGallerySelection(value) {
   cur().headerBgGalleryId = normalizeHeaderGalleryId(value);
   cur().headerBgDataUrl = "";
   headerPhotoDemoPreview = false;
+  updateHeaderPhotoControls();
+  applyHeaderPhotoPreview(cur());
+}
+function setHeaderPhotoMode(value) {
+  cur().headerBgMode = normalizedHeaderPhotoMode(value);
   updateHeaderPhotoControls();
   applyHeaderPhotoPreview(cur());
 }
@@ -3787,33 +3922,83 @@ function syncBannerCustomizationControls(biz) {
 async function loadHeaderPhotoFile(input) {
   const file = input && input.files && input.files[0];
   if (!file) return;
-  if (!/^image\/(?:jpeg|png|webp|gif)$/i.test(file.type) || file.size > 15 * 1024 * 1024) {
+  const fileName = String(file.name || "").toLowerCase();
+  const allowedExtension = /\.(?:jpe?g|png|webp|gif|bmp|heic|heif|avif)$/.test(fileName);
+  const allowedMime = /^image\/(?:jpeg|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.type);
+  const isHeif = /\.hei[cf]$/.test(fileName) || /image\/hei[cf]/i.test(file.type);
+  if ((!allowedExtension && !allowedMime) || file.size > 20 * 1024 * 1024) {
     input.value = "";
-    alert(file.size > 15 * 1024 * 1024
-      ? "התמונה גדולה מדי. יש לבחור תמונה בגודל של עד 15MB."
-      : "יש לבחור תמונת JPG, PNG, WebP או GIF.");
+    alert(file.size > 20 * 1024 * 1024
+      ? "התמונה גדולה מדי. יש לבחור תמונה בגודל של עד 20MB."
+      : "יש לבחור תמונת JPG, PNG, WebP, GIF, BMP או HEIC/HEIF.");
     return;
   }
-  const objectUrl = URL.createObjectURL(file);
+  let objectUrl = "";
+  let imageSource = null;
   try {
-    const image = new Image();
-    await new Promise((resolve, reject) => {
-      image.onload = resolve;
-      image.onerror = () => reject(new Error("header_photo_decode_failed"));
-      image.src = objectUrl;
-    });
-    if (!image.naturalWidth || !image.naturalHeight) throw new Error("header_photo_dimensions_missing");
-    const scale = Math.min(1, 800 / image.naturalWidth, 600 / image.naturalHeight);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("header_photo_canvas_unavailable");
-    context.fillStyle = "#0a1d3d";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const compressed = canvas.toDataURL("image/jpeg", 0.78);
-    if (!/^data:image\/jpeg;base64,/i.test(compressed) || compressed.length > 1400000) {
+    if (typeof createImageBitmap === "function") {
+      try {
+        imageSource = await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch (orientationError) {
+        try { imageSource = await createImageBitmap(file); } catch (bitmapError) {}
+      }
+    }
+    if (!imageSource) {
+      objectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("header_photo_decode_failed"));
+        image.src = objectUrl;
+      });
+      imageSource = image;
+    }
+    const naturalWidth = imageSource.width || imageSource.naturalWidth;
+    const naturalHeight = imageSource.height || imageSource.naturalHeight;
+    if (!naturalWidth || !naturalHeight) throw new Error("header_photo_dimensions_missing");
+    const renderEnhancedPhoto = maxDimension => {
+      const scale = Math.min(1, maxDimension / Math.max(naturalWidth, naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("header_photo_canvas_unavailable");
+      const sample = document.createElement("canvas");
+      const sampleScale = 48 / Math.max(naturalWidth, naturalHeight);
+      sample.width = Math.max(1, Math.round(naturalWidth * sampleScale));
+      sample.height = Math.max(1, Math.round(naturalHeight * sampleScale));
+      const sampleContext = sample.getContext("2d", { willReadFrequently: true });
+      if (!sampleContext) throw new Error("header_photo_sample_unavailable");
+      sampleContext.drawImage(imageSource, 0, 0, sample.width, sample.height);
+      const pixels = sampleContext.getImageData(0, 0, 48, 48).data;
+      let luminance = 0;
+      for (let i = 0; i < pixels.length; i += 4) luminance += .2126 * pixels[i] + .7152 * pixels[i + 1] + .0722 * pixels[i + 2];
+      const average = luminance / (pixels.length / 4) / 255;
+      const exposure = Math.max(.96, Math.min(1.04, 1 + (.5 - average) * .1));
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = "high";
+      context.fillStyle = "#0b1c42";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.filter = `brightness(${exposure.toFixed(3)}) contrast(1.04) saturate(1.05)`;
+      context.drawImage(imageSource, 0, 0, canvas.width, canvas.height);
+      context.filter = "none";
+      return canvas;
+    };
+    const encodePhoto = (canvas, quality) => {
+      let output = canvas.toDataURL("image/webp", quality);
+      if (!/^data:image\/webp;base64,/i.test(output)) output = canvas.toDataURL("image/jpeg", quality);
+      return output;
+    };
+    let canvas = renderEnhancedPhoto(1920);
+    let compressed = encodePhoto(canvas, .84);
+    if (compressed.length > 1800000) {
+      canvas.width = 1;
+      canvas.height = 1;
+      canvas = renderEnhancedPhoto(1600);
+      compressed = encodePhoto(canvas, .78);
+    }
+    if (compressed.length > 1800000) compressed = canvas.toDataURL("image/jpeg", .72);
+    if (!/^data:image\/(?:jpeg|webp);base64,/i.test(compressed) || compressed.length > 1800000) {
       throw new Error("header_photo_compression_failed");
     }
     cur().headerBgDataUrl = compressed;
@@ -3823,9 +4008,12 @@ async function loadHeaderPhotoFile(input) {
     applyHeaderPhotoPreview(cur());
   } catch (error) {
     console.error("header photo processing failed", error);
-    alert("לא ניתן לעבד את התמונה. נא לבחור תמונת JPG, PNG או WebP תקינה.");
+    alert(isHeif
+      ? "הדפדפן אינו מצליח לפענח את קובץ HEIC/HEIF הזה. נא להמירו ל-JPG או PNG ולנסות שוב."
+      : "לא ניתן לעבד את התמונה. נא לבחור קובץ תמונה תקין בפורמט נתמך.");
   } finally {
-    URL.revokeObjectURL(objectUrl);
+    if (imageSource && typeof imageSource.close === "function") imageSource.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
     input.value = "";
   }
 }
@@ -5099,17 +5287,321 @@ function stopCameras() {
   ["qrVideo","recVideo"].forEach(id => { const v = document.getElementById(id); if (v) v.style.display = "none"; });
 }
 
+function roiContainerMetrics(container) {
+  const rect = container.getBoundingClientRect();
+  return {
+    left: rect.left + container.clientLeft,
+    top: rect.top + container.clientTop,
+    width: container.clientWidth,
+    height: container.clientHeight
+  };
+}
+function clampRoiGeometry(roi, container, geometry) {
+  const bounds = roiContainerMetrics(container);
+  if (!bounds.width || !bounds.height) return null;
+  const minWidth = Math.min(bounds.width, Number(roi.dataset.roiMinWidth) || 80);
+  const minHeight = Math.min(bounds.height, Number(roi.dataset.roiMinHeight) || 56);
+  const width = Math.min(bounds.width, Math.max(minWidth, geometry.width));
+  const height = Math.min(bounds.height, Math.max(minHeight, geometry.height));
+  return {
+    x: Math.max(0, Math.min(bounds.width - width, geometry.x)),
+    y: Math.max(0, Math.min(bounds.height - height, geometry.y)),
+    width,
+    height
+  };
+}
+function setRoiGeometry(roi, container, geometry) {
+  const bounds = roiContainerMetrics(container);
+  const clamped = clampRoiGeometry(roi, container, geometry);
+  if (!clamped) return null;
+  roi.style.left = `${clamped.x}px`;
+  roi.style.top = `${clamped.y}px`;
+  roi.style.width = `${clamped.width}px`;
+  roi.style.height = `${clamped.height}px`;
+  roi.style.maxWidth = "none";
+  roi.style.maxHeight = "none";
+  roi.style.transform = "none";
+  roi._roiGeometry = {
+    x: clamped.x / bounds.width,
+    y: clamped.y / bounds.height,
+    width: clamped.width / bounds.width,
+    height: clamped.height / bounds.height
+  };
+  return clamped;
+}
+function getRoiGeometry(roi, container) {
+  const bounds = roiContainerMetrics(container);
+  if (!bounds.width || !bounds.height) return null;
+  if (roi._roiGeometry) {
+    return clampRoiGeometry(roi, container, {
+      x: roi._roiGeometry.x * bounds.width,
+      y: roi._roiGeometry.y * bounds.height,
+      width: roi._roiGeometry.width * bounds.width,
+      height: roi._roiGeometry.height * bounds.height
+    });
+  }
+  const rect = roi.getBoundingClientRect();
+  return setRoiGeometry(roi, container, {
+    x: rect.left - bounds.left,
+    y: rect.top - bounds.top,
+    width: rect.width,
+    height: rect.height
+  });
+}
+function resizeCamRois() {
+  document.querySelectorAll(".cam-box .roi-viewfinder").forEach(roi => {
+    if (!roi._roiGeometry) return;
+    const container = roi.closest(".cam-box");
+    const bounds = roiContainerMetrics(container);
+    setRoiGeometry(roi, container, {
+      x: roi._roiGeometry.x * bounds.width,
+      y: roi._roiGeometry.y * bounds.height,
+      width: roi._roiGeometry.width * bounds.width,
+      height: roi._roiGeometry.height * bounds.height
+    });
+  });
+}
+function roiPointerPoint(event, container) {
+  const bounds = roiContainerMetrics(container);
+  return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+}
+function roiPointerDistance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function resizeRoiFromEdge(roi, container, start, deltaX, deltaY, edge) {
+  const bounds = roiContainerMetrics(container);
+  const minWidth = Math.min(bounds.width, Number(roi.dataset.roiMinWidth) || 80);
+  const minHeight = Math.min(bounds.height, Number(roi.dataset.roiMinHeight) || 56);
+  let left = start.x, right = start.x + start.width, top = start.y, bottom = start.y + start.height;
+  if (edge.includes("w")) left = Math.max(0, Math.min(right - minWidth, start.x + deltaX));
+  if (edge.includes("e")) right = Math.max(left + minWidth, Math.min(bounds.width, start.x + start.width + deltaX));
+  if (edge.includes("n")) top = Math.max(0, Math.min(bottom - minHeight, start.y + deltaY));
+  if (edge.includes("s")) bottom = Math.max(top + minHeight, Math.min(bounds.height, start.y + start.height + deltaY));
+  setRoiGeometry(roi, container, { x: left, y: top, width: right - left, height: bottom - top });
+}
+function beginRoiPinch(container, roi, pointers) {
+  const pair = Array.from(pointers.entries()).slice(0, 2);
+  const geometry = getRoiGeometry(roi, container);
+  if (!geometry || pair.length < 2) return;
+  const first = pair[0][1], second = pair[1][1];
+  container._roiGesture = {
+    mode: "pinch",
+    roi,
+    pointerIds: pair.map(entry => entry[0]),
+    startGeometry: geometry,
+    startDistance: Math.max(1, roiPointerDistance(first, second)),
+    startCentroid: { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 }
+  };
+}
+function onRoiPointerDown(event) {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  const container = event.currentTarget;
+  const roi = container.querySelector(".roi-viewfinder");
+  if (!roi) return;
+  event.preventDefault();
+  const pointers = container._roiPointers || (container._roiPointers = new Map());
+  const point = roiPointerPoint(event, container);
+  pointers.set(event.pointerId, point);
+  if (container.setPointerCapture) container.setPointerCapture(event.pointerId);
+  if (pointers.size > 1) {
+    beginRoiPinch(container, roi, pointers);
+    return;
+  }
+  const geometry = getRoiGeometry(roi, container);
+  if (!geometry) return;
+  const target = event.target instanceof Element ? event.target : null;
+  const handle = target && target.closest(".roi-resize-handle");
+  const edge = handle ? handle.dataset.edge : "";
+  const resizing = !!edge;
+  const inside = !!(target && (target === roi || roi.contains(target)));
+  container._roiGesture = {
+    mode: resizing ? "resize" : "drag",
+    edge,
+    roi,
+    startPoint: point,
+    startGeometry: geometry,
+    offsetX: inside ? point.x - geometry.x : geometry.width / 2,
+    offsetY: inside ? point.y - geometry.y : geometry.height / 2
+  };
+}
+function onRoiPointerMove(event) {
+  const container = event.currentTarget;
+  const pointers = container._roiPointers;
+  const gesture = container._roiGesture;
+  if (!pointers || !pointers.has(event.pointerId) || !gesture) return;
+  event.preventDefault();
+  const point = roiPointerPoint(event, container);
+  pointers.set(event.pointerId, point);
+  if (gesture.mode === "pinch") {
+    const first = pointers.get(gesture.pointerIds[0]);
+    const second = pointers.get(gesture.pointerIds[1]);
+    if (!first || !second) return;
+    const centroid = { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 };
+    const scale = roiPointerDistance(first, second) / gesture.startDistance;
+    const width = gesture.startGeometry.width * scale;
+    const height = gesture.startGeometry.height * scale;
+    const centerX = gesture.startGeometry.x + gesture.startGeometry.width / 2 + centroid.x - gesture.startCentroid.x;
+    const centerY = gesture.startGeometry.y + gesture.startGeometry.height / 2 + centroid.y - gesture.startCentroid.y;
+    setRoiGeometry(gesture.roi, container, {
+      x: centerX - width / 2, y: centerY - height / 2, width, height
+    });
+  } else if (gesture.mode === "resize") {
+    resizeRoiFromEdge(
+      gesture.roi,
+      container,
+      gesture.startGeometry,
+      point.x - gesture.startPoint.x,
+      point.y - gesture.startPoint.y,
+      gesture.edge
+    );
+  } else {
+    setRoiGeometry(gesture.roi, container, {
+      x: point.x - gesture.offsetX,
+      y: point.y - gesture.offsetY,
+      width: gesture.startGeometry.width,
+      height: gesture.startGeometry.height
+    });
+  }
+}
+function onRoiPointerEnd(event) {
+  const container = event.currentTarget;
+  const pointers = container._roiPointers;
+  if (!pointers || !pointers.has(event.pointerId)) return;
+  pointers.delete(event.pointerId);
+  if (pointers.size === 1) {
+    const remaining = Array.from(pointers.entries())[0];
+    const gesture = container._roiGesture;
+    const geometry = getRoiGeometry(gesture.roi, container);
+    const point = remaining[1];
+    container._roiGesture = {
+      mode: "drag",
+      roi: gesture.roi,
+      startGeometry: geometry,
+      offsetX: point.x - geometry.x,
+      offsetY: point.y - geometry.y
+    };
+  } else {
+    const roi = container._roiGesture && container._roiGesture.roi;
+    container._roiGesture = null;
+    if (roi) syncCameraRoi(roi);
+  }
+}
+function onRoiWheel(event) {
+  const container = event.currentTarget;
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target || !target.closest(".roi-viewfinder")) return;
+  const roi = container.querySelector(".roi-viewfinder");
+  const geometry = getRoiGeometry(roi, container);
+  if (!geometry) return;
+  event.preventDefault();
+  const scale = Math.exp(-event.deltaY * 0.0012);
+  const width = geometry.width * scale, height = geometry.height * scale;
+  setRoiGeometry(roi, container, {
+    x: geometry.x + (geometry.width - width) / 2,
+    y: geometry.y + (geometry.height - height) / 2,
+    width, height
+  });
+  syncCameraRoi(roi);
+}
+function initCamRoiControls() {
+  document.querySelectorAll(".cam-box").forEach(container => {
+    if (container._roiControlsReady) return;
+    container._roiControlsReady = true;
+    container.addEventListener("pointerdown", onRoiPointerDown);
+    container.addEventListener("pointermove", onRoiPointerMove);
+    container.addEventListener("pointerup", onRoiPointerEnd);
+    container.addEventListener("pointercancel", onRoiPointerEnd);
+    container.addEventListener("wheel", onRoiWheel, { passive: false });
+  });
+}
+function getVideoRoiSource(video, roi) {
+  const container = roi.closest(".cam-box");
+  const bounds = roiContainerMetrics(container);
+  if (!video.videoWidth || !video.videoHeight || !bounds.width || !bounds.height) return null;
+  const rect = roi.getBoundingClientRect();
+  const scale = Math.max(bounds.width / video.videoWidth, bounds.height / video.videoHeight);
+  const renderedWidth = video.videoWidth * scale, renderedHeight = video.videoHeight * scale;
+  const cropOffsetX = (renderedWidth - bounds.width) / 2, cropOffsetY = (renderedHeight - bounds.height) / 2;
+  const zoomMatch = String(video.style.transform || "").match(/^scale\(([\d.]+)\)$/);
+  const zoom = zoomMatch ? Math.max(1, Number(zoomMatch[1]) || 1) : 1;
+  const viewportX = bounds.width / 2 + (rect.left - bounds.left - bounds.width / 2) / zoom;
+  const viewportY = bounds.height / 2 + (rect.top - bounds.top - bounds.height / 2) / zoom;
+  const viewportWidth = rect.width / zoom, viewportHeight = rect.height / zoom;
+  const sourceX = (viewportX + cropOffsetX) / scale;
+  const sourceY = (viewportY + cropOffsetY) / scale;
+  const sourceWidth = viewportWidth / scale, sourceHeight = viewportHeight / scale;
+  const x = Math.max(0, Math.min(video.videoWidth, sourceX));
+  const y = Math.max(0, Math.min(video.videoHeight, sourceY));
+  const right = Math.max(x, Math.min(video.videoWidth, sourceX + sourceWidth));
+  const bottom = Math.max(y, Math.min(video.videoHeight, sourceY + sourceHeight));
+  return right > x && bottom > y ? { x, y, width: right - x, height: bottom - y } : null;
+}
+function syncCameraRoi(roi) {
+  const container = roi.closest(".cam-box");
+  const geometry = getRoiGeometry(roi, container);
+  if (!geometry) return;
+  container._activeRoiGeometry = geometry;
+  const video = container.querySelector("video");
+  const source = getVideoRoiSource(video, roi);
+  if (!source) return;
+  container._activeRoiSource = source;
+  if (!camStream || !camStream.getVideoTracks) return;
+  const track = camStream.getVideoTracks()[0];
+  if (!track || !track.applyConstraints || !track.getCapabilities) return;
+  let capabilities;
+  try { capabilities = track.getCapabilities() || {}; }
+  catch(error) {
+    const status = container.querySelector(".cam-status");
+    if (status) status.textContent = "מיקום המסגרת נשמר; לא ניתן להפעיל מיקוד אוטומטי במצלמה זו.";
+    return;
+  }
+  const advanced = [];
+  const center = {
+    x: (source.x + source.width / 2) / video.videoWidth,
+    y: (source.y + source.height / 2) / video.videoHeight
+  };
+  if ("pointsOfInterest" in capabilities) advanced.push({ pointsOfInterest: [center] });
+  if (Array.isArray(capabilities.focusMode) && capabilities.focusMode.includes("single-shot")) {
+    advanced.push({ focusMode: "single-shot" });
+  }
+  if (advanced.length) {
+    track.applyConstraints({ advanced }).catch(() => {
+      const status = container.querySelector(".cam-status");
+      if (status) status.textContent = "מיקום המסגרת נשמר; המצלמה אינה תומכת במיקוד באזור שנבחר.";
+    });
+  }
+}
+
 // QR & RECEIPT SCANNERS
 async function openQrScan() {
   pushView("screenScan");
+  requestAnimationFrame(resizeCamRois);
   const v = document.getElementById("qrVideo"), st = document.getElementById("qrStatus");
+  const roi = document.querySelector("#screenScan .scan-frame");
+  v.onloadedmetadata = () => syncCameraRoi(roi);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { st.textContent = "הזן קוד ידני למטה לאימות"; return; }
   try {
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing } });
     v.srcObject = camStream; v.style.display = "block";
+    syncCameraRoi(roi);
     if ("BarcodeDetector" in window) {
       const det = new BarcodeDetector({ formats: ["qr_code","code_128","ean_13"] });
-      const loop = async () => { if (!camStream) return; try { const r = await det.detect(v); if (r.length && r[0].rawValue) { confirmQrScan(r[0].rawValue); return; } } catch(e) {} scanLoop = requestAnimationFrame(loop); };
+      const scanCanvas = document.createElement("canvas");
+      const scanContext = scanCanvas.getContext("2d");
+      const loop = async () => {
+        if (!camStream) return;
+        try {
+          const source = getVideoRoiSource(v, roi);
+          if (source && scanContext) {
+            scanCanvas.width = Math.max(1, Math.round(source.width));
+            scanCanvas.height = Math.max(1, Math.round(source.height));
+            scanContext.drawImage(v, source.x, source.y, source.width, source.height, 0, 0, scanCanvas.width, scanCanvas.height);
+            const results = await det.detect(scanCanvas);
+            if (results.length && results[0].rawValue) { confirmQrScan(results[0].rawValue); return; }
+          }
+        } catch(e) {
+          st.textContent = "שגיאה בסריקה מתוך המסגרת. נסה להזיז או להגדיל אותה.";
+        }
+        if (camStream) scanLoop = requestAnimationFrame(loop);
+      };
       scanLoop = requestAnimationFrame(loop);
     } else st.textContent = "באייפון: השתמש ב'צילום QR' או הזן את הקוד ידנית למטה";
   } catch(e) { st.textContent = "הזן קוד ידני למטה לאימות"; }
@@ -5153,27 +5645,45 @@ function confirmQrScan(raw) {
 
 async function openReceiptCam() {
   pushView("screenReceiptCam");
+  requestAnimationFrame(resizeCamRois);
   document.getElementById("recCanvas").style.display = "none"; document.getElementById("recImg").style.display = "none";
   document.getElementById("confirmPanel").style.display = "none"; document.getElementById("freezeBtn").style.display = "block";
-  const v = document.getElementById("recVideo");
-  try { camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); v.srcObject = camStream; v.style.display = "block"; } catch(e) {}
+  const v = document.getElementById("recVideo"), roi = document.getElementById("focusBox");
+  v.onloadedmetadata = () => syncCameraRoi(roi);
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    v.srcObject = camStream; v.style.display = "block";
+    syncCameraRoi(roi);
+  } catch(e) {}
 }
-function tapToFocus(ev) {
-  const rect = document.getElementById("receiptCamBox").getBoundingClientRect();
-  const fb = document.getElementById("focusBox");
-  fb.style.left = Math.max(15, Math.min(85, ((ev.clientX - rect.left)/rect.width)*100)) + "%";
-  fb.style.top = Math.max(18, Math.min(82, ((ev.clientY - rect.top)/rect.height)*100)) + "%";
-  fb.classList.add("locked"); document.getElementById("focusPill").textContent = "פוקוס ננעל ✓";
+function setCamZoom(val) {
+  document.getElementById("zoomVal").textContent = Number(val).toFixed(1) + "x";
+  document.getElementById("recVideo").style.transform = `scale(${val})`;
+  syncCameraRoi(document.getElementById("focusBox"));
 }
-function setCamZoom(val) { document.getElementById("zoomVal").textContent = Number(val).toFixed(1) + "x"; document.getElementById("recVideo").style.transform = `scale(${val})`; }
 function toggleTorch() {
   if (!camStream) return; const tr = camStream.getVideoTracks()[0];
   if (tr && tr.applyConstraints) { torchOn = !torchOn; tr.applyConstraints({ advanced: [{ torch: torchOn }] }).catch(() => { torchOn = false; }); }
 }
 function freezeReceiptFrame() {
   const v = document.getElementById("recVideo"), cv = document.getElementById("recCanvas");
-  if (camStream && v.videoWidth) { cv.width = v.videoWidth; cv.height = v.videoHeight; cv.getContext("2d").drawImage(v,0,0); v.style.display="none"; cv.style.display="block"; }
-  stopCameras(); document.getElementById("freezeBtn").style.display="none"; document.getElementById("confirmPanel").style.display="flex";
+  const roi = document.getElementById("focusBox");
+  if (!camStream || !v.videoWidth || !v.videoHeight) { alert("המצלמה עדיין אינה מוכנה לצילום."); return; }
+  const source = getVideoRoiSource(v, roi);
+  if (!source) { alert("לא ניתן לצלם את האזור המסומן. הזז או שנה את גודל המסגרת ונסה שוב."); return; }
+  cv.width = Math.max(1, Math.round(source.width));
+  cv.height = Math.max(1, Math.round(source.height));
+  const context = cv.getContext("2d");
+  if (!context) { alert("לא ניתן להכין את תמונת הבדיקה בדפדפן זה."); return; }
+  try {
+    context.drawImage(v, source.x, source.y, source.width, source.height, 0, 0, cv.width, cv.height);
+  } catch(error) {
+    alert("לא ניתן לחתוך את האזור המסומן. נסה להפעיל את המצלמה מחדש.");
+    return;
+  }
+  v.style.display = "none"; cv.style.display = "block";
+  stopCameras();
+  document.getElementById("freezeBtn").style.display="none"; document.getElementById("confirmPanel").style.display="flex";
 }
 function onNativeReceiptPhoto(inp) {
   if (!inp.files || !inp.files[0]) return; stopCameras();
@@ -5402,6 +5912,7 @@ async function saveAllEdits() {
   c.warrantyTxt = document.getElementById("edWarranty").value.trim();
   c.bizQuery = document.getElementById("edBizQuery").value.trim() || c.bizName;
   c.unitPrice = Number(document.getElementById("edUnitPrice").value) || 50;
+  c.headerBgMode = normalizedHeaderPhotoMode(c.headerBgMode);
   c.headerBgGalleryId = normalizeHeaderGalleryId(document.getElementById("edHeaderGallery").value);
   if (c.headerBgGalleryId) c.headerBgDataUrl = "";
   c.bannerElementStyle = normalizedBannerStyle(document.getElementById("edBannerElementStyle").value);
@@ -5879,13 +6390,38 @@ function buildOfflineCustomerReceiptHtml() {
   if (exportHero) {
     const defaultHeaderGradient = getComputedStyle(screen).getPropertyValue("--top-grad").trim()
       || "linear-gradient(135deg, #0a1d3d 0%, #153a72 100%)";
+    const photoMode = normalizedHeaderPhotoMode(exportBiz.headerBgMode);
+    const photoBackdrop = clone.querySelector(".geo-hero-photo-backdrop");
+    const photoImage = clone.querySelector(".geo-hero-photo-main");
     exportHero.classList.toggle("has-header-photo", !!savedHeaderPhoto);
-    exportHero.style.backgroundImage = savedHeaderPhoto ? `url("${savedHeaderPhoto}")` : defaultHeaderGradient;
-    exportHero.style.backgroundSize = savedHeaderPhoto ? "cover" : "auto";
-    exportHero.style.backgroundPosition = savedHeaderPhoto ? "center" : "0% 0%";
+    exportHero.classList.remove("header-bg-mode-blur", "header-bg-mode-royal", "header-bg-mode-dark", "header-bg-mode-cover");
+    if (savedHeaderPhoto) exportHero.classList.add(`header-bg-mode-${photoMode}`);
+    exportHero.style.backgroundImage = savedHeaderPhoto ? "none" : defaultHeaderGradient;
     exportHero.style.overflow = savedHeaderPhoto ? "hidden" : "visible";
     exportHero.style.position = savedHeaderPhoto ? "relative" : "static";
     exportHero.style.isolation = savedHeaderPhoto ? "isolate" : "auto";
+    if (photoBackdrop) {
+      photoBackdrop.removeAttribute("style");
+      photoBackdrop.style.display = savedHeaderPhoto ? "block" : "none";
+      if (savedHeaderPhoto) photoBackdrop.style.backgroundImage = `linear-gradient(135deg,rgba(23,70,162,.24),rgba(8,24,64,.28)),url("${savedHeaderPhoto}")`;
+    }
+    if (photoImage) {
+      photoImage.removeAttribute("style");
+      if (savedHeaderPhoto) {
+        photoImage.src = savedHeaderPhoto;
+        photoImage.style.display = "block";
+        photoImage.style.objectFit = photoMode === "cover" ? "cover" : "contain";
+      } else {
+        photoImage.removeAttribute("src");
+        photoImage.style.display = "none";
+      }
+    }
+    if (savedHeaderPhoto) {
+      clone.querySelectorAll(".geo-hero > :not(.geo-hero-photo-backdrop):not(.geo-hero-photo-main)").forEach(child => {
+        child.style.removeProperty("position");
+        child.style.removeProperty("z-index");
+      });
+    }
     if (!savedHeaderPhoto) {
       clone.querySelectorAll("#cShopName, #cShopSub").forEach(text => {
         text.style.removeProperty("text-shadow");
@@ -5982,18 +6518,29 @@ function buildOfflineCustomerReceiptHtml() {
     .qr-anim-wrap > div { position: relative; z-index: 1; }
   `;
   const headerPhotoCss = `
+    .geo-hero { position: relative; }
+    .geo-hero #cShopName { font-size: clamp(22px,6vw,27px) !important; font-weight: 900; line-height: 1.12; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
+    .geo-hero #cShopSub { margin-top: 3px; font-size: clamp(13.5px,3.8vw,16px) !important; font-weight: 800; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,.75); }
     .geo-hero.has-header-photo { position: relative; isolation: isolate; overflow: hidden; background-size: cover; background-position: center; }
+    .geo-hero-photo-backdrop, .geo-hero-photo-main { display: none; }
+    .geo-hero.has-header-photo .geo-hero-photo-backdrop { position: absolute; z-index: 0; display: block; inset: -18px; background-position: center; background-size: cover; background-repeat: no-repeat; filter: blur(18px) saturate(.92); opacity: .76; transform: scale(1.06); pointer-events: none; }
+    .geo-hero.has-header-photo .geo-hero-photo-main { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
     .geo-hero.has-header-photo::before {
-      content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(4,12,28,.68) 0%, rgba(4,12,28,.44) 46%, rgba(4,12,28,.78) 100%), radial-gradient(ellipse at center 40%, rgba(4,12,28,.12) 0%, rgba(4,12,28,.46) 82%);
+      content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg,rgba(6,18,45,.28) 0%,rgba(6,18,45,.30) 48%,rgba(6,18,45,.38) 100%);
     }
-    .geo-hero.has-header-photo > * { position: relative; z-index: 1; }
-    .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 0 16px rgba(0,0,0,.65); }
+    .geo-hero.has-header-photo::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center,transparent 48%,rgba(4,12,31,.22) 100%); }
+    .geo-hero.has-header-photo > :not(.geo-hero-photo-backdrop):not(.geo-hero-photo-main) { position: relative; z-index: 3; }
+    .geo-hero.has-header-photo #cShopName, .geo-hero.has-header-photo #cShopSub { text-shadow: 0 2px 6px rgba(0,0,0,.82), 0 0 14px rgba(0,0,0,.48); }
     .geo-hero.has-header-photo .banner-road {
-      background: rgba(5,14,30,.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255,255,255,.34); box-shadow: 0 4px 14px rgba(0,0,0,.35);
+      background: rgba(5,14,30,.36); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+      border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 4px 14px rgba(0,0,0,.3);
     }
     .geo-hero.has-header-photo .exhaust-txt { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+    .geo-hero.header-bg-mode-royal .geo-hero-photo-backdrop { background-image: linear-gradient(125deg,#1746a2 0%,#2563eb 38%,#0e7490 70%,#1e3a8a 100%) !important; background-size: 240% 240%; filter: none; opacity: 1; animation: headerRoyalDrift 18s ease-in-out infinite alternate; }
+    .geo-hero.header-bg-mode-dark .geo-hero-photo-backdrop { background-image: linear-gradient(135deg,#102a58 0%,#081a3a 52%,#020617 100%) !important; filter: none; opacity: 1; }
+    .geo-hero.header-bg-mode-dark::before { background: linear-gradient(180deg,rgba(6,18,45,.34) 0%,rgba(6,18,45,.36) 48%,rgba(6,18,45,.42) 100%); }
+    @keyframes headerRoyalDrift { to { background-position: 100% 85%; } }
   `;
   const giftCss = `
     @keyframes gift-lid-open {
@@ -6581,6 +7128,9 @@ function initUniversalFieldEyes(root) {
   });
 }
 
+initCamRoiControls();
+window.addEventListener("resize", resizeCamRois, { passive: true });
+
 </script>
 
 <!-- V8.5 OPTIONAL 15-SECOND SPOTLIGHT LIVE TOUR -->
@@ -6666,7 +7216,7 @@ function initUniversalFieldEyes(root) {
 <div class="lx-modal-bg" id="techMaintModal" onclick="if(event.target===this) closeTechConsole()">
   <div class="lx-modal-card" style="max-width:490px;" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.1)</strong>
+      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.2)</strong>
       <button type="button" class="nav-step-btn" onclick="closeTechConsole()">✕ סגור</button>
     </div>
 

@@ -1,5 +1,5 @@
-// LYNX PRO v9.1 — Service Worker (Cache-First + Stale-While-Revalidate)
-const CACHE_NAME = 'lynx-pro-v9.1';
+// LYNX PRO v9.2 — Service Worker (Cache-First + Stale-While-Revalidate)
+const CACHE_NAME = 'lynx-pro-v9.2';
 const PRECACHE_URLS = [
   './',
   './index.html',
