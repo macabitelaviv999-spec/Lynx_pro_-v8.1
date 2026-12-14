@@ -323,11 +323,15 @@
   .sheet { align-items: flex-end; }
   .sheet-body { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; background: #0d1d38; color: #f8fafc; border-top: 2.5px solid #38bdf8; border-radius: 22px 22px 0 0; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
   .modal-card { width: calc(100% - 26px); max-width: 430px; max-height: 90dvh; overflow-y: auto; background: #0d1d38; color: #f8fafc; border: 2px solid #38bdf8; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
-  .tabs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 10px 4px 0; overflow: visible; }
+  .tabs-row.management-banners-container { display: flex; flex-direction: column; gap: 12px; padding: 10px 4px 0; overflow: visible; }
   .tab-btn { padding: 8px 3px; border-radius: 9px; border: 1px solid rgba(148,184,235,0.26); background: rgba(255,255,255,0.06); color: #cbd5e1; font-size: 10.5px; font-weight: 800; cursor: pointer; }
-  .tabs-row .editor-tab-wrap { position: relative; min-width: 0; overflow: visible; }
-  .editor-tab-wrap > .tab-btn { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: center; gap: 3px; padding: 8px 3px; white-space: nowrap; }
-  .tab-btn.active { background: #2563eb; border-color: #93c5fd; color: #fff; }
+  .tabs-row .editor-tab-wrap.banner-pill { position: relative; display: flex; min-width: 0; min-height: 52px; align-items: center; justify-content: space-between; padding: 0; overflow: visible; box-sizing: border-box; border: 1px solid #e9ecef; border-radius: 12px; background-color: #f8f9fa; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+  .tabs-row .editor-tab-wrap > .tab-btn { display: flex; width: 100%; min-width: 0; min-height: 50px; align-items: center; justify-content: flex-start; gap: 10px; padding: 8px 14px; padding-inline-start: 50px; border: 0; border-radius: 11px; background: transparent; color: #212529; font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: start; white-space: normal; box-sizing: border-box; }
+  .tabs-row .editor-tab-wrap > .tab-btn.active { background: #2563eb; border: 1px solid #93c5fd; color: #fff; }
+  .banner-pill .banner-text { margin-inline-start: 0; color: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .banner-pill .info-icon-btn { position: absolute; z-index: 3; inset-inline-start: 12px; top: 50%; display: flex; width: 24px; height: 24px; flex-shrink: 0; align-items: center; justify-content: center; padding: 0; transform: translateY(-50%); border: 0; border-radius: 50%; background-color: #e2e8f0; color: #475569; font-size: .85rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background-color .2s, transform .2s; }
+  .banner-pill .info-icon-btn:hover { transform: translateY(-50%) scale(1.1); background-color: #cbd5e1; }
+  .banner-pill .info-icon-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
   .pane { display: none; flex-direction: column; gap: 9px; }
   .pane.active { display: flex; }
   .box-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(147,197,253,0.28); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; text-align: right; }
@@ -804,8 +808,6 @@
     50% { box-shadow: 0 0 14px rgba(0, 245, 160, 0.95), 0 0 20px rgba(0, 217, 245, 0.45), inset 0 0 9px rgba(0, 255, 213, 0.5); }
   }
   .oled-i-pulse { animation: oledPulse 2.4s ease-in-out infinite; }
-  .tabs-row .editor-tab-wrap > .editor-tab-help { position: absolute; z-index: 2; inset-inline-start: -4px; top: -7px; width: 17px !important; height: 17px !important; font-size: 10px !important; border-width: 1px !important; transform: none; }
-  .tabs-row .editor-tab-wrap:first-child > .editor-tab-help { inset-inline-start: auto; inset-inline-end: -4px; }
   .partner-section-help, .partner-add-help { width: 18px !important; height: 18px !important; font-size: 10.5px !important; }
   #partnersEdList .partner-field-help { position: absolute; z-index: 5; top: 50%; inset-inline-start: 5px; width: 34px !important; height: 34px !important; font-size: 16px !important; transform: translateY(-50%); }
   #partnersEdList .partner-field-help:hover, #partnersEdList .partner-field-help:active { transform: translateY(-50%) scale(1.1); }
@@ -1370,7 +1372,7 @@
 
     <div class="route-banner">
       <div style="font-size:16.5px;font-weight:900;"><span id="dispMyName">פרונט טכנו קאר</span> ⟵ <span style="color:var(--accent-gold);" id="dispPartner">צמיגי שלום</span></div>
-      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.4 Single-File PWA • אחדות דו-כיוונית</div>
+      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.5 Single-File PWA • אחדות דו-כיוונית</div>
     </div>
 
     <!-- SCREEN 1: HOME -->
@@ -1585,7 +1587,7 @@
   <div class="pc-side">
     <div class="pc-card" style="display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.4</div>
+        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.5</div>
         <div style="font-size:12px;color:var(--text-sub);" id="pcStatusSummary">קובץ יחיד • אופליין מלא</div>
       </div>
       <button class="t-btn t-btn-blue" onclick="window.open(location.href,'LYNX_FLOAT','width=450,height=810')">חלון צף</button>
@@ -1628,7 +1630,7 @@
 <!-- EULA -->
 <div class="overlay" id="eulaOverlay" style="z-index:115;">
   <div class="modal-card" style="text-align:right;">
-    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.4</div>
+    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.5</div>
     <div class="box-card" style="max-height:190px;overflow-y:auto;font-size:12.5px;line-height:1.5;">
       <strong>1. רישיון שימוש סגור:</strong> מיועד לשימוש העסק המורשה בלבד ללא העתקה או העברה.<br>
       <strong>2. חוק הספאם (תיקון 40):</strong> העסק אחראי להסכמת הלקוח; המערכת כוללת הסרה אוטומטית ורשימה שחורה.<br>
@@ -1772,12 +1774,12 @@
       <div style="font-size:15px;font-weight:900;">ניהול עסק (<span id="edSysId" style="color:#fde047;"></span>)</div>
       <button class="t-btn t-btn-green" onclick="saveAllEdits()">שמור ✓</button>
     </div>
-    <div class="tabs-row">
-      <div class="editor-tab-wrap"><button class="tab-btn active" id="edTabBiz" onclick="switchEdTab('biz')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-car"/></svg> עסק</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית עסק" title="הסבר על לשונית עסק" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtBiz')">i</button></div>
-      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabSms" onclick="switchEdTab('sms')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-sms"/></svg> SMS</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית SMS" title="הסבר על לשונית SMS" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSms')">i</button></div>
-      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabPartners" onclick="switchEdTab('partners')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-gift"/></svg> שותפים</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית שותפים" title="הסבר על לשונית שותפים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtPartners')">i</button></div>
-      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabStaff" onclick="switchEdTab('staff')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-users"/></svg> עובדים</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית עובדים" title="הסבר על לשונית עובדים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtStaff')">i</button></div>
-      <div class="editor-tab-wrap"><button class="tab-btn" id="edTabSec" onclick="switchEdTab('sec')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-lock"/></svg> אבטחה</button><button type="button" class="oled-i-btn oled-i-pulse editor-tab-help" aria-label="הסבר על לשונית אבטחה" title="הסבר על לשונית אבטחה" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSecurity')">i</button></div>
+    <div class="tabs-row management-banners-container">
+      <div class="editor-tab-wrap banner-pill"><button class="tab-btn active" id="edTabBiz" onclick="switchEdTab('biz')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-car"/></svg><span class="banner-text">עסק</span></button><button type="button" class="info-icon-btn editor-tab-help" aria-label="הסבר על לשונית עסק" title="הסבר על לשונית עסק" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtBiz')">i</button></div>
+      <div class="editor-tab-wrap banner-pill"><button class="tab-btn" id="edTabSms" onclick="switchEdTab('sms')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-sms"/></svg><span class="banner-text">SMS</span></button><button type="button" class="info-icon-btn editor-tab-help" aria-label="הסבר על לשונית SMS" title="הסבר על לשונית SMS" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSms')">i</button></div>
+      <div class="editor-tab-wrap banner-pill"><button class="tab-btn" id="edTabPartners" onclick="switchEdTab('partners')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-gift"/></svg><span class="banner-text">שותפים</span></button><button type="button" class="info-icon-btn editor-tab-help" aria-label="הסבר על לשונית שותפים" title="הסבר על לשונית שותפים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtPartners')">i</button></div>
+      <div class="editor-tab-wrap banner-pill"><button class="tab-btn" id="edTabStaff" onclick="switchEdTab('staff')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-users"/></svg><span class="banner-text">עובדים</span></button><button type="button" class="info-icon-btn editor-tab-help" aria-label="הסבר על לשונית עובדים" title="הסבר על לשונית עובדים" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtStaff')">i</button></div>
+      <div class="editor-tab-wrap banner-pill"><button class="tab-btn" id="edTabSec" onclick="switchEdTab('sec')"><svg class="ri ri-sm" aria-hidden="true"><use href="#ico-lock"/></svg><span class="banner-text">אבטחה</span></button><button type="button" class="info-icon-btn editor-tab-help" aria-label="הסבר על לשונית אבטחה" title="הסבר על לשונית אבטחה" onclick="event.stopPropagation();event.preventDefault();showFieldHelp('mgmtSecurity')">i</button></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">
       <button type="button" class="nav-step-btn" id="edPrevTabBtn" onclick="stepEdTab(-1)">◀ דף קודם</button>
@@ -3231,7 +3233,7 @@ const LynxEnforcer = (() => {
       { law: 1, title: "חוק 1: ליבת אופליין-פירסט (IndexedDB + SHA-256 + PIN)", detail: idbOk ? "IndexedDB + SHA-256 + PIN פעיל" : "גיבוי LS פעיל", ok: idbOk && typeof lynxSharedSha256 === "function" },
       { law: 2, title: "חוק 2: Optimistic UI + תור FIFO ברקע", detail: `ממתין: ${fifoSt.pending} • סונכרן: ${fifoSt.done}`, ok: fifoSt.failed === 0 },
       { law: 3, title: "חוק 3: ניהול ניווט עמוק + שחזור Session", detail: c.navInfo || "History + Session Restore פעיל", ok: true },
-      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.4`, ok: swSt.state !== "error" },
+      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.5`, ok: swSt.state !== "error" },
       { law: 5, title: "חוק 5: אחדות מבנית דו-כיוונית (מאסטר ↔ נגזרת)", detail: `v${busSt.schemaVersion} • rev #${busSt.busRev} • ${busSt.busBizCount} עסקים`, ok: busSt.schemaVersion === "9.1" && busSt.busRev > 0 },
       { law: 6, title: "חוק 6: תחזוקת טכנאים מבוקרת + לוגים", detail: `${typeof LynxLogger !== "undefined" ? LynxLogger.list("ALL").length : 0} לוגים (מוסתר קוד)`, ok: !!document.getElementById("techMaintModal") },
       { law: 7, title: "חוק 7: פרוטוקול קישורים (≤5 שורות) + Open Graph", detail: ogOk ? "3–4 שורות + OG 1200×630 ✓" : "חסר OG", ok: ogOk },
@@ -3242,7 +3244,7 @@ const LynxEnforcer = (() => {
     if (violations.length && typeof LynxLogger !== "undefined") {
       LynxLogger.add("ERROR", "ENFORCER", `Detected ${violations.length} architectural warnings`, violations.map(v => "L" + v.law).join(","));
     }
-    return { version: "9.4", allOk: violations.length === 0, violationsCount: violations.length, report };
+    return { version: "9.5", allOk: violations.length === 0, violationsCount: violations.length, report };
   }
   return { auditAll8Laws, auditAll9Laws: auditAll8Laws };
 })();
@@ -3328,8 +3330,8 @@ const LynxCloudDeploy = (() => {
         _cfg.lastEdgeStatus = "edge_verified";
         _cfg.edgeOrigin = j.origin || location.origin;
         save(true);
-        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.4");
-        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.4"})` };
+        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.5");
+        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.5"})` };
       }
     } catch(_) {}
     _cfg.lastEdgeStatus = "static_cf";
@@ -7773,7 +7775,7 @@ window.addEventListener("resize", resizeCamRois, { passive: true });
 <div class="lx-modal-bg" id="techMaintModal" onclick="if(event.target===this) closeTechConsole()">
   <div class="lx-modal-card" style="max-width:490px;" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.4)</strong>
+      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.5)</strong>
       <button type="button" class="nav-step-btn" onclick="closeTechConsole()">✕ סגור</button>
     </div>
 
