@@ -354,11 +354,15 @@
   .pin-dot.filled { background: #38bdf8; }
 
   /* CLIENT OVERLAY */
-  .client-overlay { position: fixed; inset: 0; z-index: 85; display: none; background: var(--bg-desktop); flex-direction: column; align-items: center; padding: 0 14px; overflow: visible; }
+  .client-overlay { position: fixed; inset: 0; z-index: 85; display: none; background: var(--bg-desktop); flex-direction: column; align-items: center; padding: 0 14px; overflow-x: hidden; overflow-y: hidden; touch-action: pan-y; }
   .client-overlay.show { display: flex; }
   .client-overlay.no-copy { user-select: none; -webkit-user-select: none; }
   .client-overlay:not(.customer-edge-to-edge) #clientTopCtrl { height: 5vh; flex: 0 0 5vh; margin: 0 !important; }
-  .client-frame { position: relative; isolation: isolate; width: auto; height: 95vh; max-width: 100%; aspect-ratio: 9 / 20; flex: 0 0 auto; min-height: 0; padding: 4px; background: linear-gradient(145deg, #f8fafc 0%, #94a3b8 18%, #64748b 48%, #e2e8f0 76%, #64748b 100%); border-radius: 32px; border: 1px solid #dbe3ec; box-shadow: 0 0 0 1px rgba(248,250,252,.7), 0 12px 28px rgba(0,0,0,.38), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -2px 4px rgba(15,23,42,.35); display: flex; flex-direction: column; overflow: visible; }
+  .client-frame { position: relative; isolation: isolate; width: auto; height: 95vh; max-width: 100%; aspect-ratio: 9 / 20; flex: 0 0 auto; min-height: 0; padding: 4px; background: linear-gradient(145deg, #f8fafc 0%, #94a3b8 18%, #64748b 48%, #e2e8f0 76%, #64748b 100%); border-radius: 32px; border: 1px solid #dbe3ec; box-shadow: 0 0 0 1px rgba(248,250,252,.7), 0 12px 28px rgba(0,0,0,.38), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -2px 4px rgba(15,23,42,.35); display: flex; flex-direction: column; overflow: visible; transform-origin: center top; will-change: transform; }
+  .client-frame.customer-zoom-pinch-active { transition: none !important; }
+  .client-frame.customer-zoom-spring { transition: transform 520ms cubic-bezier(0.34, 1.45, 0.64, 1); }
+  .client-overlay.customer-zoom-pinch-active,
+  .client-overlay.customer-zoom-pinch-active .client-frame { touch-action: none; }
   @media (max-aspect-ratio: 9 / 20) {
     .client-overlay:not(.customer-edge-to-edge) .client-frame { width: 100%; height: auto; max-height: 95vh; }
   }
@@ -1366,7 +1370,7 @@
 
     <div class="route-banner">
       <div style="font-size:16.5px;font-weight:900;"><span id="dispMyName">פרונט טכנו קאר</span> ⟵ <span style="color:var(--accent-gold);" id="dispPartner">צמיגי שלום</span></div>
-      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.3 Single-File PWA • אחדות דו-כיוונית</div>
+      <div style="font-size:11px;color:var(--text-sub);" id="routeCaption">v9.4 Single-File PWA • אחדות דו-כיוונית</div>
     </div>
 
     <!-- SCREEN 1: HOME -->
@@ -1581,7 +1585,7 @@
   <div class="pc-side">
     <div class="pc-card" style="display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.3</div>
+        <div style="font-size:15px;font-weight:900;">תחנת עבודה PC • טכנו קאר v9.4</div>
         <div style="font-size:12px;color:var(--text-sub);" id="pcStatusSummary">קובץ יחיד • אופליין מלא</div>
       </div>
       <button class="t-btn t-btn-blue" onclick="window.open(location.href,'LYNX_FLOAT','width=450,height=810')">חלון צף</button>
@@ -1624,7 +1628,7 @@
 <!-- EULA -->
 <div class="overlay" id="eulaOverlay" style="z-index:115;">
   <div class="modal-card" style="text-align:right;">
-    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.3</div>
+    <div style="font-size:18px;font-weight:900;text-align:center;">תנאי שימוש ופרטיות • LYNX PRO v9.4</div>
     <div class="box-card" style="max-height:190px;overflow-y:auto;font-size:12.5px;line-height:1.5;">
       <strong>1. רישיון שימוש סגור:</strong> מיועד לשימוש העסק המורשה בלבד ללא העתקה או העברה.<br>
       <strong>2. חוק הספאם (תיקון 40):</strong> העסק אחראי להסכמת הלקוח; המערכת כוללת הסרה אוטומטית ורשימה שחורה.<br>
@@ -3227,7 +3231,7 @@ const LynxEnforcer = (() => {
       { law: 1, title: "חוק 1: ליבת אופליין-פירסט (IndexedDB + SHA-256 + PIN)", detail: idbOk ? "IndexedDB + SHA-256 + PIN פעיל" : "גיבוי LS פעיל", ok: idbOk && typeof lynxSharedSha256 === "function" },
       { law: 2, title: "חוק 2: Optimistic UI + תור FIFO ברקע", detail: `ממתין: ${fifoSt.pending} • סונכרן: ${fifoSt.done}`, ok: fifoSt.failed === 0 },
       { law: 3, title: "חוק 3: ניהול ניווט עמוק + שחזור Session", detail: c.navInfo || "History + Session Restore פעיל", ok: true },
-      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.3`, ok: swSt.state !== "error" },
+      { law: 4, title: "חוק 4: Service Worker (Cache-First + SWR)", detail: `${swSt.state} (${swSt.cachedEntries} קבצים) v9.4`, ok: swSt.state !== "error" },
       { law: 5, title: "חוק 5: אחדות מבנית דו-כיוונית (מאסטר ↔ נגזרת)", detail: `v${busSt.schemaVersion} • rev #${busSt.busRev} • ${busSt.busBizCount} עסקים`, ok: busSt.schemaVersion === "9.1" && busSt.busRev > 0 },
       { law: 6, title: "חוק 6: תחזוקת טכנאים מבוקרת + לוגים", detail: `${typeof LynxLogger !== "undefined" ? LynxLogger.list("ALL").length : 0} לוגים (מוסתר קוד)`, ok: !!document.getElementById("techMaintModal") },
       { law: 7, title: "חוק 7: פרוטוקול קישורים (≤5 שורות) + Open Graph", detail: ogOk ? "3–4 שורות + OG 1200×630 ✓" : "חסר OG", ok: ogOk },
@@ -3238,7 +3242,7 @@ const LynxEnforcer = (() => {
     if (violations.length && typeof LynxLogger !== "undefined") {
       LynxLogger.add("ERROR", "ENFORCER", `Detected ${violations.length} architectural warnings`, violations.map(v => "L" + v.law).join(","));
     }
-    return { version: "9.3", allOk: violations.length === 0, violationsCount: violations.length, report };
+    return { version: "9.4", allOk: violations.length === 0, violationsCount: violations.length, report };
   }
   return { auditAll8Laws, auditAll9Laws: auditAll8Laws };
 })();
@@ -3324,8 +3328,8 @@ const LynxCloudDeploy = (() => {
         _cfg.lastEdgeStatus = "edge_verified";
         _cfg.edgeOrigin = j.origin || location.origin;
         save(true);
-        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.3");
-        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.3"})` };
+        if (typeof LynxLogger !== "undefined") LynxLogger.add("INFO", "CF", "Cloudflare Edge verified", j.version || "9.4");
+        return { ok: true, mode: "edge_verified", detail: `Cloudflare Edge מאומת (v${j.version || "9.4"})` };
       }
     } catch(_) {}
     _cfg.lastEdgeStatus = "static_cf";
@@ -4634,6 +4638,168 @@ function currentNavState() {
   return navLog[navPtr] || navLog[0];
 }
 
+const customerViewZoom = {
+  scale: 1,
+  startScale: 1,
+  startDistance: 0,
+  returnTimer: null,
+  settleTimer: null,
+  pinchActive: false,
+  pinchMoveBound: false,
+  listenersBound: false
+};
+function customerZoomFrame() {
+  return document.querySelector("#clientOverlay .client-frame");
+}
+function clampCustomerZoom(scale) {
+  return Math.max(1, Math.min(1.07, scale));
+}
+function readCustomerZoomScale(frame) {
+  const transform = getComputedStyle(frame).transform;
+  const match = transform.match(/^matrix(3d)?\(([^)]+)\)$/);
+  if (!match) return customerViewZoom.scale;
+  const values = match[2].split(",");
+  const scale = Number(values[0]);
+  return Number.isFinite(scale) ? clampCustomerZoom(scale) : customerViewZoom.scale;
+}
+function customerZoomTransform(scale) {
+  return `translateZ(0) scale(${scale})`;
+}
+function interruptCustomerZoomSpring() {
+  const frame = customerZoomFrame();
+  if (!frame || !frame.classList.contains("customer-zoom-spring")) return;
+  const scale = readCustomerZoomScale(frame);
+  clearTimeout(customerViewZoom.settleTimer);
+  customerViewZoom.settleTimer = null;
+  frame.classList.remove("customer-zoom-spring");
+  customerViewZoom.scale = scale;
+  frame.style.transform = scale > 1 ? customerZoomTransform(scale) : "";
+}
+function scheduleCustomerZoomReturn() {
+  clearTimeout(customerViewZoom.returnTimer);
+  customerViewZoom.returnTimer = null;
+  if (customerViewZoom.pinchActive || customerViewZoom.scale <= 1) return;
+  customerViewZoom.returnTimer = setTimeout(() => {
+    customerViewZoom.returnTimer = null;
+    const frame = customerZoomFrame();
+    const overlay = document.getElementById("clientOverlay");
+    if (!frame || !overlay || !overlay.classList.contains("show") || customerViewZoom.pinchActive) return;
+    frame.classList.add("customer-zoom-spring");
+    customerViewZoom.scale = 1;
+    frame.style.transform = customerZoomTransform(1);
+    customerViewZoom.settleTimer = setTimeout(() => {
+      customerViewZoom.settleTimer = null;
+      if (customerViewZoom.scale === 1 && !customerViewZoom.pinchActive) {
+        frame.style.transform = "";
+        frame.classList.remove("customer-zoom-spring");
+      }
+    }, 560);
+  }, 10000);
+}
+function noteCustomerZoomActivity() {
+  const overlay = document.getElementById("clientOverlay");
+  if (!overlay || !overlay.classList.contains("show")) return;
+  interruptCustomerZoomSpring();
+  scheduleCustomerZoomReturn();
+}
+function customerPinchDistance(touches) {
+  const dx = touches[0].clientX - touches[1].clientX;
+  const dy = touches[0].clientY - touches[1].clientY;
+  return Math.hypot(dx, dy);
+}
+function handleCustomerPinchMove(event) {
+  if (!customerViewZoom.pinchActive) return;
+  if (event.touches.length !== 2) {
+    finishCustomerPinch();
+    return;
+  }
+  if (event.cancelable) event.preventDefault();
+  const distance = customerPinchDistance(event.touches);
+  if (customerViewZoom.startDistance > 0 && distance > 0) {
+    customerViewZoom.scale = clampCustomerZoom(customerViewZoom.startScale * distance / customerViewZoom.startDistance);
+    const frame = customerZoomFrame();
+    if (frame) frame.style.transform = customerZoomTransform(customerViewZoom.scale);
+  }
+}
+function beginCustomerPinch(event) {
+  if (event.touches.length !== 2) return;
+  const overlay = document.getElementById("clientOverlay");
+  const frame = customerZoomFrame();
+  if (!overlay || !frame || !overlay.classList.contains("show")) return;
+  clearTimeout(customerViewZoom.returnTimer);
+  customerViewZoom.returnTimer = null;
+  customerViewZoom.pinchActive = true;
+  customerViewZoom.startScale = customerViewZoom.scale;
+  customerViewZoom.startDistance = customerPinchDistance(event.touches);
+  overlay.classList.add("customer-zoom-pinch-active");
+  frame.classList.remove("customer-zoom-spring");
+  frame.classList.add("customer-zoom-pinch-active");
+  if (!customerViewZoom.pinchMoveBound) {
+    overlay.addEventListener("touchmove", handleCustomerPinchMove, { passive: false });
+    customerViewZoom.pinchMoveBound = true;
+  }
+}
+function finishCustomerPinch() {
+  const overlay = document.getElementById("clientOverlay");
+  const frame = customerZoomFrame();
+  if (!customerViewZoom.pinchActive) return;
+  customerViewZoom.pinchActive = false;
+  if (overlay) {
+    overlay.classList.remove("customer-zoom-pinch-active");
+    if (customerViewZoom.pinchMoveBound) {
+      overlay.removeEventListener("touchmove", handleCustomerPinchMove);
+      customerViewZoom.pinchMoveBound = false;
+    }
+  }
+  if (frame) frame.classList.remove("customer-zoom-pinch-active");
+  scheduleCustomerZoomReturn();
+}
+function bindCustomerViewZoom() {
+  const overlay = document.getElementById("clientOverlay");
+  if (!overlay || customerViewZoom.listenersBound) return;
+  overlay.addEventListener("touchstart", event => {
+    noteCustomerZoomActivity();
+    beginCustomerPinch(event);
+  }, { passive: true });
+  overlay.addEventListener("touchmove", noteCustomerZoomActivity, { passive: true });
+  overlay.addEventListener("touchend", event => {
+    noteCustomerZoomActivity();
+    if (customerViewZoom.pinchActive && event.touches.length < 2) finishCustomerPinch();
+  }, { passive: true });
+  overlay.addEventListener("touchcancel", () => {
+    noteCustomerZoomActivity();
+    finishCustomerPinch();
+  }, { passive: true });
+  ["pointerdown", "pointermove", "pointerup", "click", "wheel"].forEach(type =>
+    overlay.addEventListener(type, noteCustomerZoomActivity, { passive: true, capture: true })
+  );
+  overlay.addEventListener("scroll", noteCustomerZoomActivity, { passive: true, capture: true });
+  customerViewZoom.listenersBound = true;
+}
+function resetCustomerViewZoom() {
+  clearTimeout(customerViewZoom.returnTimer);
+  clearTimeout(customerViewZoom.settleTimer);
+  customerViewZoom.returnTimer = null;
+  customerViewZoom.settleTimer = null;
+  customerViewZoom.pinchActive = false;
+  const overlay = document.getElementById("clientOverlay");
+  const frame = customerZoomFrame();
+  if (overlay) {
+    overlay.classList.remove("customer-zoom-pinch-active");
+    if (customerViewZoom.pinchMoveBound) {
+      overlay.removeEventListener("touchmove", handleCustomerPinchMove);
+      customerViewZoom.pinchMoveBound = false;
+    }
+  }
+  if (frame) {
+    frame.classList.remove("customer-zoom-pinch-active", "customer-zoom-spring");
+    frame.style.transform = "";
+  }
+  customerViewZoom.scale = 1;
+  customerViewZoom.startScale = 1;
+  customerViewZoom.startDistance = 0;
+}
+
 function syncNavControls() {
   const st = currentNavState();
   const curId = st.view || "screenHome";
@@ -4659,6 +4825,7 @@ function syncNavControls() {
 function applyNavState(st) {
   if (!st) return;
   const id = st.view || "screenHome";
+  if (id !== "clientOverlay") resetCustomerViewZoom();
   if (id !== "clientOverlay") clearRoadBannerReplay();
   const screens = ["screenHome","screenScan","screenReceiptCam","screenKeypad","screenTrial30","screenTrial30Send"];
   const ovs = ["sendOverlay","editorSheet","histSheet","helpSheet","trafficSheet","reportSheet","clientOverlay"];
@@ -6622,6 +6789,8 @@ function partnerOfferMarkup(value) {
   return html + escapeHtml(offer.slice(lastIndex));
 }
 function openClientPage(overrideObj) {
+  resetCustomerViewZoom();
+  bindCustomerViewZoom();
   const baseBiz = cur();
   const v = overrideObj || clientCtx.viewOverride || null;
   const biz = v ? Object.assign({}, baseBiz, v.biz || {}) : baseBiz;
@@ -7075,6 +7244,7 @@ async function shareOfflineCustomerReceipt() {
   downloadOfflineCustomerReceipt(html);
 }
 function exitExternalClientPreview() {
+  resetCustomerViewZoom();
   if (history.replaceState) { try { history.replaceState({}, document.title, location.pathname); } catch(e) {} }
   document.getElementById("clientTopCtrl").style.display = "flex";
   document.getElementById("cOwnerReturnBtn").style.display = "none";
@@ -7603,7 +7773,7 @@ window.addEventListener("resize", resizeCamRois, { passive: true });
 <div class="lx-modal-bg" id="techMaintModal" onclick="if(event.target===this) closeTechConsole()">
   <div class="lx-modal-card" style="max-width:490px;" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.3)</strong>
+      <strong style="font-size:15.5px;color:#38bdf8;">🛠️ ממשק תחזוקת טכנאים מבוקר (v9.4)</strong>
       <button type="button" class="nav-step-btn" onclick="closeTechConsole()">✕ סגור</button>
     </div>
 

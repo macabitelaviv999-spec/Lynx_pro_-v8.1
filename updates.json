@@ -1,7 +1,7 @@
 {
-  "version": "9.3",
+  "version": "9.4",
   "banner_active": false,
-  "banner_he": "✨ גרסה 9.3 (סיורים חיים ושיפורי דף לקוח) זמינה",
-  "banner_en": "✨ LYNX PRO v9.3 (live tours and customer page improvements) ready",
+  "banner_he": "✨ גרסה 9.4 (תקריב מגע בדף הלקוח) זמינה",
+  "banner_en": "✨ LYNX PRO v9.4 (customer view pinch zoom) ready",
   "suspended_ids": []
 }
